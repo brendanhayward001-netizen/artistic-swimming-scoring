@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live results</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="topbar"><h1 id="comp">Live results</h1><div class="spacer"></div><span class="muted small" id="upd"></span></div>
+<div style="max-width:760px;margin:16px auto" id="list"></div>
+<script type="module">
+import { $, esc, api, fmtTime, fmtClock } from "/common.js";
+async function load() {
+  try {
+    const d = await api("/api/public/index");
+    $("#comp").textContent = d.competition.name + " · Live results";
+    $("#list").innerHTML = d.events.map((e) => {
+      const v = e.versions.at(-1);
+      return `<div class="card" style="margin-bottom:10px;display:flex;align-items:center;gap:12px">
+        <div style="flex:1"><strong>${esc(e.title)}</strong><br><span class="muted small">${v ? `Version ${v.version} · ${fmtTime(v.publishedAt)}` : "Not published yet"}</span></div>
+        ${v ? `<a href="/results?event=${encodeURIComponent(e.id)}&v=${v.version}"><button class="primary">Results</button></a>` : `<span class="pill grey">In progress</span>`}
+      </div>`;
+    }).join("");
+    $("#upd").textContent = "Updated " + fmtClock(new Date().toISOString());
+  } catch { $("#upd").textContent = "Can't reach the results server, retrying…"; }
+}
+load(); setInterval(load, 15000);
+</script>
+</body>
+</html>
