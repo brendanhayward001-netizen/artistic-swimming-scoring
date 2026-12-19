@@ -79,3 +79,8 @@ test("eligibility: Novice swimmer is unranked in the open 12 & Under event (NAG 
   // and she still ranks 1st in Novice 12U
   assert.equal(scoreEvent(events[0].entries, events[0].figures, RULE_SETS["figures-5-judges"])[0].rank, 1);
 });
+
+test("penalties cannot take a total below 0", () => {
+  const res = scoreEvent([{ name: "x", marks: [["0.1", "0.1", "0.1", "0.1", "0.1"]], penalties: [{ points: "2.0" }] }], [{ name: "A", dd: "2.0" }], RULE_SETS["figures-5-judges"]);
+  assert.equal(res[0].total.toFixed(4), "0.0000");
+});

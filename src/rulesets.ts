@@ -28,7 +28,7 @@ export interface FiguresRuleSet {
   /** Decimal places for printed totals, and rounding mode for all rounding. */
   totalPlaces: number;
   rounding: RoundingMode;
-  /** A total below zero after penalties is shown as zero. (Assumed, not yet seen on a sheet.) */
+  /** A total below zero after penalties is shown as zero (confirmed by Brendan 2026-12-19). */
   floorTotalAtZero: boolean;
 }
 
