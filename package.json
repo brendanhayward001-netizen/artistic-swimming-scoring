@@ -1,0 +1,12 @@
+{
+  "name": "as-scoring-engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Artistic swimming scoring engine (figures first). Exact arithmetic, configurable rule sets.",
+  "scripts": {
+    "test": "node --test \"test/*.test.ts\"",
+    "verify:nag2026": "node scripts/verify-nag2026-figures.ts"
+  },
+  "engines": { "node": ">=22.18" }
+}
