@@ -1,7 +1,8 @@
 // HTTP server for the figures prototype. No dependencies: node:http only, so the
 // laptop needs nothing but Node and works with no internet at all.
 
-import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
+import { createServer, type IncomingMessage, type ServerResponse, type RequestListener } from "node:http";
+import { createServer as createHttpsServer } from "node:https";
 import { readFile } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -12,12 +13,20 @@ const TYPES: Record<string, string> = {
   ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
   ".json": "application/json", ".svg": "image/svg+xml", ".webmanifest": "application/manifest+json",
 };
-const PAGES: Record<string, string> = { "/": "index.html", "/judge": "judge.html", "/recorder": "recorder.html", "/results": "results.html", "/live": "live.html" };
+const PAGES: Record<string, string> = { "/": "index.html", "/tablet-setup": "tablet-setup.html", "/judge": "judge.html", "/recorder": "recorder.html", "/results": "results.html", "/live": "live.html" };
 
-export function createApp(store: Store) {
-  return createServer(async (req, res) => {
+export interface AppOptions {
+  /** Serve https with this certificate and key (PEM). */
+  tls?: { cert: Buffer; key: Buffer };
+  /** The competition certificate authority, offered for download at /competition-ca.crt. */
+  caCert?: Buffer;
+}
+
+export function createApp(store: Store, opts: AppOptions = {}) {
+  const handler: RequestListener = async (req, res) => {
     try {
       const url = new URL(req.url ?? "/", "http://x");
+      if (url.pathname === "/competition-ca.crt") return sendCa(res, opts.caCert);
       if (url.pathname.startsWith("/api/")) return await api(store, req, res, url);
       return await serveStatic(url.pathname, res);
     } catch (e) {
@@ -25,7 +34,30 @@ export function createApp(store: Store) {
       console.error(e);
       send(res, 500, { error: String((e as Error)?.message ?? e) });
     }
+  };
+  return opts.tls ? createHttpsServer(opts.tls, handler) : createServer(handler);
+}
+
+/**
+ * Plain-http companion when the main server is https: tablets that don't trust the
+ * certificate yet can fetch it here (/tablet-setup), everything else is sent to https.
+ */
+export function createSetupApp(httpsPort: number, caCert: Buffer) {
+  return createServer(async (req, res) => {
+    const url = new URL(req.url ?? "/", "http://x");
+    if (url.pathname === "/competition-ca.crt") return sendCa(res, caCert);
+    if (url.pathname === "/tablet-setup" || url.pathname === "/tablet-setup.html") return serveStatic("/tablet-setup.html", res);
+    if (url.pathname === "/style.css") return serveStatic("/style.css", res);
+    const host = (req.headers.host ?? "localhost").replace(/:\d+$/, "");
+    res.writeHead(302, { location: `https://${host}:${httpsPort}${url.pathname}${url.search}` });
+    res.end();
   });
+}
+
+function sendCa(res: ServerResponse, ca?: Buffer) {
+  if (!ca) return send(res, 404, { error: "this server has no certificate authority; see README (https)" });
+  res.writeHead(200, { "content-type": "application/x-x509-ca-cert", "content-disposition": 'attachment; filename="competition-ca.crt"' });
+  res.end(ca);
 }
 
 async function api(store: Store, req: IncomingMessage, res: ServerResponse, url: URL) {

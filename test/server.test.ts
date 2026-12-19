@@ -27,10 +27,10 @@ const call = async (method: string, path: string, body?: unknown, token?: string
 };
 
 test("bad marks are rejected", async () => {
-  const { body: { token } } = await call("POST", "/api/login", { role: "judge", eventId: "fig-novice-12u", figure: 0, seat: 1, pin: "0000" });
-  const r = await call("POST", "/api/judge/marks", { submissions: [{ submissionId: "x1", entryId: "nope", value: "5.0" }, { submissionId: "x2", entryId: "fig-novice-12u-1", value: "10.5" }] }, token);
-  assert.deepEqual(r.body.results.map((x: any) => x.status), ["rejected", "rejected"]);
-  const wrongPin = await call("POST", "/api/login", { role: "judge", eventId: "fig-novice-12u", figure: 0, seat: 1, pin: "9999" });
+  const { body: { token } } = await call("POST", "/api/login", { role: "judge", eventId: "fig-novice-12u", seat: 1, pin: "0000" });
+  const r = await call("POST", "/api/judge/marks", { submissions: [{ submissionId: "x1", entryId: "nope", figure: 0, value: "5.0" }, { submissionId: "x2", entryId: "fig-novice-12u-1", figure: 0, value: "10.5" }, { submissionId: "x3", entryId: "fig-novice-12u-1", figure: 4, value: "5.0" }] }, token);
+  assert.deepEqual(r.body.results.map((x: any) => x.status), ["rejected", "rejected", "rejected"]);
+  const wrongPin = await call("POST", "/api/login", { role: "judge", eventId: "fig-novice-12u", seat: 1, pin: "9999" });
   assert.equal(wrongPin.status, 401);
 });
 
@@ -41,21 +41,21 @@ test("cannot publish while marks are missing", async () => {
   assert.match(r.body.error, /missing/);
 });
 
-test("20+ tablets over a flaky network: every mark lands once, published sheets match ISS", async () => {
+test("21 tablets (one per judge seat) over a flaky network: every mark lands once, published sheets match ISS", async () => {
   const report = await simulate(base, { drop: 0.4 });
-  assert.ok(report.tablets >= 60, `tablets ${report.tablets}`);
+  assert.ok(report.tablets === 21, `tablets ${report.tablets}`);
   assert.ok(report.dropped > 0, "the fake network should have dropped some requests");
   assert.deepEqual(report.mismatches, []);
 });
 
 test("a judge cannot overwrite a confirmed mark; resending the same submission is fine", async () => {
-  const { body: { token } } = await call("POST", "/api/login", { role: "judge", eventId: "fig-novice-12u", figure: 0, seat: 1, pin: "0000" });
+  const { body: { token } } = await call("POST", "/api/login", { role: "judge", eventId: "fig-novice-12u", seat: 1, pin: "0000" });
   const lineup = (await call("GET", "/api/judge/lineup", undefined, token)).body;
   const en = lineup.entries[0];
-  const mine = lineup.myMarks[en.id];
-  const again = await call("POST", "/api/judge/marks", { submissions: [{ submissionId: mine.submissionId, entryId: en.id, value: mine.value }] }, token);
+  const mine = lineup.myMarks[`0|${en.id}`];
+  const again = await call("POST", "/api/judge/marks", { submissions: [{ submissionId: mine.submissionId, entryId: en.id, figure: 0, value: mine.value }] }, token);
   assert.equal(again.body.results[0].status, "accepted");
-  const change = await call("POST", "/api/judge/marks", { submissions: [{ submissionId: "new-id", entryId: en.id, value: "9.9" }] }, token);
+  const change = await call("POST", "/api/judge/marks", { submissions: [{ submissionId: "new-id", entryId: en.id, figure: 0, value: "9.9" }] }, token);
   assert.equal(change.body.results[0].status, "conflict");
 });
 
@@ -99,7 +99,7 @@ test("scratched entries stay on the sheet, unranked, and don't move others", asy
     ["LEO Leyla", "scratched", null, null],
   ]);
   // Scratched swimmers can't be sent marks from a tablet.
-  const { body: { token: jt } } = await call("POST", "/api/login", { role: "judge", eventId: "fig-novice-13o", figure: 0, seat: 1, pin: "0000" });
+  const { body: { token: jt } } = await call("POST", "/api/login", { role: "judge", eventId: "fig-novice-13o", seat: 1, pin: "0000" });
   const lineup = (await call("GET", "/api/judge/lineup", undefined, jt)).body;
   assert.equal(lineup.entries.find((e: any) => e.name === "LEO Leyla").scratched, true);
 });

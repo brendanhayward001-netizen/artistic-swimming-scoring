@@ -127,11 +127,11 @@ function renderTablets() {
   const el = $("#tablets");
   if (!el || !data) return;
   const ev = data.events.find((e) => e.id === active);
-  // Latest login per figure+seat for this event.
+  // Latest login per seat for this event.
   const bySeat = new Map();
-  for (const t of data.tablets.filter((t) => t.eventId === active).sort((a, b) => a.lastSeen.localeCompare(b.lastSeen))) bySeat.set(`${t.figure}|${t.seat}`, t);
-  el.innerHTML = [...bySeat.values()].sort((a, b) => a.figure - b.figure || a.seat - b.seat).map((t) =>
-    `<div><span>F${t.figure + 1} J${t.seat} ${esc(t.name)}</span><span class="pill ${t.online ? "ok" : "bad"}">${t.online ? "online" : `last seen ${fmtClock(t.lastSeen)}`}</span></div>`).join("")
+  for (const t of data.tablets.filter((t) => t.eventId === active).sort((a, b) => a.lastSeen.localeCompare(b.lastSeen))) bySeat.set(t.seat, t);
+  el.innerHTML = [...bySeat.values()].sort((a, b) => a.seat - b.seat).map((t) =>
+    `<div><span>J${t.seat} ${esc(t.name)}</span><span class="pill ${t.online ? "ok" : "bad"}">${t.online ? "online" : `last seen ${fmtClock(t.lastSeen)}`}</span></div>`).join("")
     || `<span class="muted">No judges logged in for ${esc(ev?.title ?? "this event")}.</span>`;
 }
 

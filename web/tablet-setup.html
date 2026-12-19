@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set up a judge tablet</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="login card" style="max-width:620px">
+  <h1>Set up a judge tablet (once)</h1>
+  <p>The judge screen uses a secure connection so it keeps working if the tablet loses Wi-Fi and reloads. The tablet needs to trust this competition's certificate. You only do this once per tablet.</p>
+  <ol>
+    <li><a href="/competition-ca.crt"><button class="primary" style="width:auto;margin:6px 0">Download certificate</button></a></li>
+    <li>Open <strong>Settings → Security (or Security &amp; privacy) → More security settings → Encryption &amp; credentials → Install a certificate → CA certificate</strong>. The exact path varies by Android version; searching Settings for "CA certificate" finds it.</li>
+    <li>Tap <strong>Install anyway</strong>, then pick <strong>competition-ca.crt</strong> from Downloads. Android may ask you to set a screen lock first.</li>
+    <li>Open the judge screen: <a id="judge" href="#">judge screen</a>. Then in Chrome's menu choose <strong>Add to Home screen</strong> so judges can open it full screen.</li>
+  </ol>
+  <p class="muted small">The certificate only lets this tablet recognise the competition laptop. It is not used for anything on the internet.</p>
+</div>
+<script>
+  const a = document.getElementById("judge");
+  a.href = `https://${location.hostname}:8443/judge`;
+  a.textContent = a.href;
+</script>
+</body>
+</html>

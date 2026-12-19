@@ -57,7 +57,7 @@ export interface AuditRec {
   reason?: string;
 }
 
-export interface Session { token: string; role: "judge" | "recorder"; name: string; eventId?: string; figure?: number; seat?: number; device?: string; createdAt: string; lastSeen: string }
+export interface Session { token: string; role: "judge" | "recorder"; name: string; eventId?: string; seat?: number; device?: string; createdAt: string; lastSeen: string }
 
 export interface PublishedVersion { version: number; publishedAt: string; publishedBy: string; note?: string; auditSeq: number; sheet: SheetSnapshot }
 
@@ -186,14 +186,13 @@ export class Store {
     } else if (body.role === "judge") {
       if (String(body.pin) !== s.judgePin) throw new StoreError("wrong PIN", 401);
       const ev = this.event(body.eventId);
-      const figure = Number(body.figure), seat = Number(body.seat);
-      if (!(figure >= 0 && figure < ev.figures.length)) throw new StoreError("choose a figure");
+      const seat = Number(body.seat);
       if (!(seat >= 1 && seat <= this.rules(ev).judges)) throw new StoreError("choose a judge seat");
       const name = ev.judges[seat - 1] || `Judge ${seat}`;
-      session = { token: randomUUID(), role: "judge", name, eventId: ev.id, figure, seat, device, createdAt: now(), lastSeen: now() };
+      session = { token: randomUUID(), role: "judge", name, eventId: ev.id, seat, device, createdAt: now(), lastSeen: now() };
     } else throw new StoreError("unknown role");
     s.sessions[session.token] = session;
-    this.log({ who: session.name, action: "login", eventId: session.eventId, detail: session.role === "judge" ? `Judge J${session.seat} logged in for figure ${session.figure! + 1} (${device})` : `Recorder logged in (${device})` });
+    this.log({ who: session.name, action: "login", eventId: session.eventId, detail: session.role === "judge" ? `Judge J${session.seat} logged in (${device})` : `Recorder logged in (${device})` });
     this.save();
     return session;
   }
@@ -209,15 +208,18 @@ export class Store {
 
   lineup(sess: Session) {
     const ev = this.event(sess.eventId!);
+    // One panel judges every figure, so the tablet gets all of them. Keyed "figure|entryId".
     const myMarks: Record<string, { value: string; submissionId: string; source: string }> = {};
-    for (const en of ev.entries) {
-      const m = this.state.marks[markKey(ev.id, en.id, sess.figure!, sess.seat!)];
-      if (m) myMarks[en.id] = { value: m.value, submissionId: m.submissionId, source: m.source };
-    }
+    ev.figures.forEach((_, f) => {
+      for (const en of ev.entries) {
+        const m = this.state.marks[markKey(ev.id, en.id, f, sess.seat!)];
+        if (m) myMarks[`${f}|${en.id}`] = { value: m.value, submissionId: m.submissionId, source: m.source };
+      }
+    });
     return {
       competition: this.state.competition,
       event: { id: ev.id, title: ev.title },
-      figure: { index: sess.figure!, ...ev.figures[sess.figure!] },
+      figures: ev.figures,
       seat: sess.seat!, judge: sess.name,
       entries: [...ev.entries].sort(byDraw).map((e) => ({ id: e.id, name: e.name, club: e.club, draw: e.draw, scratched: e.scratched })),
       myMarks,
@@ -229,7 +231,7 @@ export class Store {
    * (a tablet that lost the reply just resends): duplicates are acknowledged, not doubled.
    * A judge cannot overwrite a mark the server already holds; that needs the recorder.
    */
-  submitMarks(sess: Session, subs: { submissionId: string; entryId: string; value: string; enteredAt?: string }[]) {
+  submitMarks(sess: Session, subs: { submissionId: string; entryId: string; figure: number; value: string; enteredAt?: string }[]) {
     const ev = this.event(sess.eventId!);
     const results = [];
     let changed = false;
@@ -237,7 +239,9 @@ export class Store {
       try {
         if (!sub.submissionId) throw new StoreError("missing submission id");
         const en = this.entry(ev, sub.entryId);
-        const key = markKey(ev.id, en.id, sess.figure!, sess.seat!);
+        const figure = Number(sub.figure);
+        if (!(Number.isInteger(figure) && figure >= 0 && figure < ev.figures.length)) throw new StoreError("no such figure");
+        const key = markKey(ev.id, en.id, figure, sess.seat!);
         const existing = this.state.marks[key];
         if (existing?.submissionId === sub.submissionId) { results.push({ submissionId: sub.submissionId, status: "accepted", value: existing.value }); continue; }
         if (existing) {

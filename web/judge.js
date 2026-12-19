@@ -10,13 +10,14 @@ const LS = {
 
 let session = LS.get("judge.session", null);
 let lineup = LS.get("judge.lineup", null);
-let outbox = LS.get("judge.outbox", []);   // [{submissionId, eventId, figure, seat, entryId, value, enteredAt}]
-let notes = LS.get("judge.notes", {});     // entryId -> message about a mark the server did not accept
+let outbox = LS.get("judge.outbox", []);   // [{submissionId, eventId, seat, figure, entryId, value, enteredAt}]
+let notes = LS.get("judge.notes", {});     // "figure|entryId" -> message about a mark the server did not accept
+let fig = LS.get("judge.fig", 0);          // figure being judged; one panel judges every figure
 let current = null, whole = null, tenth = null;
 let lastContact = 0, lastFail = 0, sending = false, needLogin = false;
 
 const app = $("#app");
-const mine = (o) => session && o.eventId === session.eventId && o.figure === session.figure && o.seat === session.seat;
+const mine = (o) => session && o.eventId === session.eventId && o.seat === session.seat;
 const saveOutbox = () => LS.set("judge.outbox", outbox);
 
 if ("serviceWorker" in navigator && window.isSecureContext) navigator.serviceWorker.register("/sw.js").catch(() => {});
@@ -38,7 +39,6 @@ async function showLogin(msg = "") {
     <div class="muted">${esc(setup.competition.name)}</div>
     ${pending ? `<p class="pill warn">${pending} mark(s) on this tablet still waiting to be sent. Log in to the same seat to send them.</p>` : ""}
     <label>Event</label><select id="ev">${setup.events.map((e) => `<option value="${esc(e.id)}">${esc(e.title)}</option>`).join("")}</select>
-    <label>Figure</label><select id="fig"></select>
     <label>Judge seat</label><select id="seat"></select>
     <label>PIN</label><input id="pin" type="password" inputmode="numeric" autocomplete="off">
     <button class="primary">Start judging</button>
@@ -46,16 +46,15 @@ async function showLogin(msg = "") {
   </form>`;
   const fill = () => {
     const ev = setup.events.find((e) => e.id === $("#ev").value);
-    $("#fig").innerHTML = ev.figures.map((f, i) => `<option value="${i}">${i + 1}. ${esc(f.name)} (DD ${esc(f.dd)})</option>`).join("");
     $("#seat").innerHTML = Array.from({ length: ev.seats }, (_, i) => `<option value="${i + 1}">J${i + 1} ${esc(ev.judges[i] ?? "")}</option>`).join("");
   };
   $("#ev").onchange = fill; fill();
   $("#f").onsubmit = async (e) => {
     e.preventDefault();
     try {
-      const r = await api("/api/login", { method: "POST", body: { role: "judge", eventId: $("#ev").value, figure: Number($("#fig").value), seat: Number($("#seat").value), pin: $("#pin").value } });
+      const r = await api("/api/login", { method: "POST", body: { role: "judge", eventId: $("#ev").value, seat: Number($("#seat").value), pin: $("#pin").value } });
       session = r; LS.set("judge.session", r); needLogin = false;
-      lineup = null; current = null;
+      lineup = null; current = null; fig = 0; LS.set("judge.fig", 0);
       await refreshLineup();
       render();
     } catch (err) { $("#err").textContent = err.message; }
@@ -77,16 +76,16 @@ async function flush() {
   if (sending || !batch.length || needLogin) return;
   sending = true;
   try {
-    const { results } = await api("/api/judge/marks", { method: "POST", token: session.token, body: { submissions: batch.map(({ submissionId, entryId, value, enteredAt }) => ({ submissionId, entryId, value, enteredAt })) } });
+    const { results } = await api("/api/judge/marks", { method: "POST", token: session.token, body: { submissions: batch.map(({ submissionId, entryId, figure, value, enteredAt }) => ({ submissionId, entryId, figure, value, enteredAt })) } });
     lastContact = Date.now();
     for (const r of results) {
       const item = outbox.find((o) => o.submissionId === r.submissionId);
       if (!item) continue;
       if (r.status === "accepted") {
-        lineup.myMarks[item.entryId] = { value: r.value, submissionId: r.submissionId, source: "tablet" };
-        delete notes[item.entryId];
+        lineup.myMarks[`${item.figure}|${item.entryId}`] = { value: r.value, submissionId: r.submissionId, source: "tablet" };
+        delete notes[`${item.figure}|${item.entryId}`];
       } else {
-        notes[item.entryId] = `Your ${item.value} was not accepted: ${r.message}`;
+        notes[`${item.figure}|${item.entryId}`] = `Your ${item.value} was not accepted: ${r.message}`;
       }
       outbox = outbox.filter((o) => o !== item);   // accepted, or refused for good: either way stop resending
     }
@@ -103,17 +102,20 @@ setInterval(() => updateStatus(), 1000);
 
 // ---------- scoring screen ----------
 
-function markOf(entryId) {
-  const pending = outbox.find((o) => mine(o) && o.entryId === entryId);
+function markOf(entryId, f = fig) {
+  const pending = outbox.find((o) => mine(o) && o.figure === f && o.entryId === entryId);
   if (pending) return { value: pending.value, state: "pending" };
-  const m = lineup?.myMarks?.[entryId];
+  const m = lineup?.myMarks?.[`${f}|${entryId}`];
   if (m) return { value: m.value, state: m.source === "recorder" ? "recorder" : "confirmed" };
   return null;
 }
 
-function nextUnscored() {
-  return lineup.entries.find((e) => !e.scratched && !markOf(e.id))?.id ?? null;
+function nextUnscored(f = fig) {
+  return lineup.entries.find((e) => !e.scratched && !markOf(e.id, f))?.id ?? null;
 }
+const swimming = () => lineup.entries.filter((e) => !e.scratched);
+const doneCount = (f) => swimming().filter((e) => markOf(e.id, f)).length;
+function setFig(f) { fig = f; LS.set("judge.fig", f); current = nextUnscored() ?? lineup.entries[0]?.id; whole = tenth = null; render(); }
 
 function updateStatus() {
   const el = $("#status");
@@ -129,7 +131,9 @@ function updateStatus() {
 
 function render() {
   if (!session || !lineup) return;
+  if (!(fig >= 0 && fig < lineup.figures.length)) fig = 0;
   if (!current || !lineup.entries.some((e) => e.id === current)) current = nextUnscored() ?? lineup.entries[0]?.id;
+  const figDone = swimming().length > 0 && doneCount(fig) === swimming().length;
   const en = lineup.entries.find((e) => e.id === current);
   const m = en && markOf(en.id);
   const value = whole === null ? "" : `${whole}.${tenth ?? "_"}`;
@@ -138,11 +142,15 @@ function render() {
 
   app.innerHTML = `
   <div class="topbar">
-    <h1>${esc(lineup.event.title)} · Fig ${lineup.figure.index + 1}: ${esc(lineup.figure.name)} <span class="muted">DD ${esc(lineup.figure.dd)}</span></h1>
+    <h1>${esc(lineup.event.title)}</h1>
     <span class="pill grey">J${lineup.seat} ${esc(lineup.judge)}</span>
     <div class="spacer"></div><span id="status"></span>
     <button id="logout">Log out</button>
   </div>
+  <div class="figtabs">${lineup.figures.map((f, i) => {
+    const done = doneCount(i), all = swimming().length;
+    return `<button data-fig="${i}" class="${i === fig ? "active" : ""}"><strong>${i + 1}. ${esc(f.name)}</strong> <span class="muted">DD ${esc(f.dd)}</span><br><span class="pill ${done === all ? "ok" : "grey"}">${done}/${all}</span></button>`;
+  }).join("")}</div>
   <div class="judge">
     <div class="card swimmers">
       ${lineup.entries.map((e) => {
@@ -151,7 +159,7 @@ function render() {
         return `<div class="swimmer ${e.id === current ? "current" : ""} ${e.scratched ? "scratched" : ""}" data-id="${esc(e.id)}">
           <div class="draw">${e.draw ?? "–"}</div>
           <div class="who"><div>${esc(e.name)}</div><div>${e.scratched ? "Scratched" : esc(e.club)}</div></div>
-          ${notes[e.id] ? `<span class="pill bad">!</span>` : ""}${icon}<div class="mark">${mk ? esc(mk.value) : ""}</div>
+          ${notes[`${fig}|${e.id}`] ? `<span class="pill bad">!</span>` : ""}${icon}<div class="mark">${mk ? esc(mk.value) : ""}</div>
         </div>`;
       }).join("")}
     </div>
@@ -165,8 +173,10 @@ function render() {
       ${en.scratched ? `<div class="card"><span class="pill grey">Scratched</span> This swimmer is not swimming.</div>` : m ? `
         <div class="display">${esc(m.value)}</div>
         <div class="state-line">${stateText(m)}. To change it, ask the chief recorder.</div>
-        ${notes[en.id] ? `<div class="pill bad">${esc(notes[en.id])}</div>` : ""}
-        <button class="primary send" id="next">Next swimmer</button>
+        ${notes[`${fig}|${en.id}`] ? `<div class="pill bad">${esc(notes[`${fig}|${en.id}`])}</div>` : ""}
+        ${figDone && fig + 1 < lineup.figures.length
+          ? `<button class="primary send" id="nextfig">Figure ${fig + 1} done · go to figure ${fig + 2}</button>`
+          : figDone ? `<div class="pill ok">All figures done for this event.</div>` : `<button class="primary send" id="next">Next swimmer</button>`}
       ` : `
         <div class="display ${value ? "" : "empty"}">${value || "0.0"}</div>
         <div class="keys whole">${Array.from({ length: 11 }, (_, i) => `<button data-w="${i}" class="${whole === i ? "on" : ""}">${i}</button>`).join("")}</div>
@@ -180,9 +190,11 @@ function render() {
   app.querySelectorAll(".swimmer").forEach((row) => row.onclick = () => { current = row.dataset.id; whole = tenth = null; render(); });
   app.querySelectorAll("[data-w]").forEach((b) => b.onclick = () => { whole = Number(b.dataset.w); if (whole === 10) tenth = 0; render(); });
   app.querySelectorAll("[data-t]").forEach((b) => b.onclick = () => { tenth = Number(b.dataset.t); render(); });
+  app.querySelectorAll("[data-fig]").forEach((b) => b.onclick = () => setFig(Number(b.dataset.fig)));
+  if ($("#nextfig")) $("#nextfig").onclick = () => setFig(fig + 1);
   if ($("#next")) $("#next").onclick = () => { current = nextUnscored() ?? current; render(); };
   if ($("#send")) $("#send").onclick = () => {
-    outbox.push({ submissionId: uuid(), eventId: session.eventId, figure: session.figure, seat: session.seat, entryId: en.id, value: `${whole}.${tenth}`, enteredAt: new Date().toISOString() });
+    outbox.push({ submissionId: uuid(), eventId: session.eventId, figure: fig, seat: session.seat, entryId: en.id, value: `${whole}.${tenth}`, enteredAt: new Date().toISOString() });
     saveOutbox();                      // on the tablet before anything goes over Wi-Fi
     whole = tenth = null;
     current = nextUnscored() ?? current;

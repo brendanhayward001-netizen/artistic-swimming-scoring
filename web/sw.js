@@ -1,6 +1,6 @@
 // Keeps the judge screen loadable with no Wi-Fi. Browsers only run service
 // workers on https or localhost; see README for the pool network setup.
-const CACHE = "judge-v1";
+const CACHE = "judge-v2";
 const SHELL = ["/judge", "/judge.js", "/common.js", "/style.css", "/manifest.webmanifest", "/icon.svg"];
 self.addEventListener("install", (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));

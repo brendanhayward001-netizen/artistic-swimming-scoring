@@ -30,17 +30,17 @@ export async function simulate(base: string, opts: { drop?: number; pin?: string
   for (const ev of data.events) {
     const sev = setup.events.find((e: any) => e.id === ev.id);
     if (!sev) continue;
-    for (let f = 0; f < ev.figures.length; f++) {
-      for (let seat = 1; seat <= sev.seats; seat++) {
+    // One panel judges every figure: one tablet per seat, working through figure 1, then 2, ...
+    for (let seat = 1; seat <= sev.seats; seat++) {
         report.tablets++;
         tablets.push((async () => {
-          const { token } = await post("/api/login", { role: "judge", eventId: ev.id, figure: f, seat, pin: opts.pin ?? "0000" });
+          const { token } = await post("/api/login", { role: "judge", eventId: ev.id, seat, pin: opts.pin ?? "0000" });
           const lineup = await (await fetch(`${base}/api/judge/lineup`, { headers: { authorization: `Bearer ${token}` } })).json();
           // Outbox: each mark gets its id once, when the judge enters it, and keeps it across retries.
           const outbox = new Map<string, any>();
-          for (const en of lineup.entries) {
+          for (let f = 0; f < ev.figures.length; f++) for (const en of lineup.entries) {
             const src = ev.entries.find((x: any) => x.name === en.name);
-            outbox.set(randomUUID(), { entryId: en.id, value: src.marks[f][seat - 1], enteredAt: new Date().toISOString() });
+            outbox.set(randomUUID(), { entryId: en.id, figure: f, value: src.marks[f][seat - 1], enteredAt: new Date().toISOString() });
             report.marks++;
             // Send whatever is unconfirmed after each new mark, like the tablet does.
             await flush(outbox, token);
@@ -52,7 +52,6 @@ export async function simulate(base: string, opts: { drop?: number; pin?: string
             await flush(outbox, token);
           }
         })());
-      }
     }
   }
 
