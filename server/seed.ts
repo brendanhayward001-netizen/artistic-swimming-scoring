@@ -38,6 +38,7 @@ export function seedNag2026(store: Store, opts: { withMarks?: boolean; eventIds?
       store.state.marks[`${e.id}|${e.id}-${i + 1}|${f}|${s + 1}`] = { value: v, submissionId: `seed-${e.id}-${i}-${f}-${s}`, source: "tablet", by: `J${s + 1} (seed)`, enteredAt: new Date().toISOString(), receivedAt: new Date().toISOString() };
     })));
   }
+  store.ensureJudgePins();
   store.log({ who: "system", action: "seed", detail: `Loaded ${picked.length} NAG 2026 figures events${opts.withMarks ? " with all printed marks" : ""}` });
   store.save();
   return data;

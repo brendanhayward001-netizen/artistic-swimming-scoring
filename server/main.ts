@@ -66,5 +66,5 @@ if (https) {
 
 function footer() {
   console.log(`Judge tablets: /judge   Chief recorder: /recorder   Live results: /live`);
-  console.log(`Judge PIN ${store.state.judgePin}, recorder PIN ${store.state.recorderPin} (change in ${join(dataDir, "state.json")})`);
+  console.log(`Recorder PIN ${store.state.recorderPin} (change in ${join(dataDir, "state.json")}). Each judge's own PIN is on the recorder screen.`);
 }
