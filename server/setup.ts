@@ -6,9 +6,9 @@
 
 import { createHash, randomUUID } from "node:crypto";
 import { ROUTINE_PRESETS, ROUTINE_RULE_SETS, RULE_SETS, applyEligibility, elementType } from "../src/index.ts";
-import type { ArtisticComponent, ElementType, FigureDef } from "../src/index.ts";
+import type { AcrobaticKind, ArtisticComponent, ElementType, FigureDef } from "../src/index.ts";
 import { StoreError } from "./errors.ts";
-import { PANELS, checkRoutineShape } from "./routine-event.ts";
+import { PANELS, checkRoutineShape, routineRules } from "./routine-event.ts";
 import type { Panel, RoutineEntry, RoutineEvent } from "./routine-event.ts";
 import { isRoutine, judgeKey, judgeNames, requireReason } from "./store.ts";
 import type { Entry, FiguresEvent, ScoringEvent, Session, Store } from "./store.ts";
@@ -60,7 +60,7 @@ const started = (store: Store, ev: ScoringEvent) => ev.versions.length > 0 || ha
 
 const stamp = (v: unknown) => createHash("sha1").update(JSON.stringify(v)).digest("hex").slice(0, 12);
 const detailsOf = (ev: ScoringEvent) => (isRoutine(ev)
-  ? { title: ev.title, novice: ev.novice, sync: ev.panels.S.length > 0, elementFactors: ev.elementFactors, artisticFactors: ev.artisticFactors }
+  ? { title: ev.title, novice: ev.novice, sync: ev.panels.S.length > 0, acrobatics: ev.acrobatics ?? "", elementFactors: ev.elementFactors, artisticFactors: ev.artisticFactors }
   : { title: ev.title, novice: ev.novice, ruleSet: ev.ruleSet, figures: ev.figures });
 const panelOf = (ev: ScoringEvent) => (isRoutine(ev) ? ev.panels : ev.judges);
 const entriesOf = (ev: ScoringEvent) => (ev.entries as Entry[]).map((e) => [e.id, e.name, e.club, e.draw]);
@@ -83,7 +83,10 @@ export function readiness(ev: ScoringEvent): { todo: string[]; notes: string[] }
       else if (empty.length) notes.push(`${PANELS[p]} ${empty.join(", ")} empty: the average of the other judges is used`);
     }
     if (ev.panels.S.some((n) => !n)) todo.push(`${s(ev.panels.S.filter((n) => !n).length, "Synchronisation judge")} missing`);
-    if (!ev.panels.D.some(Boolean)) todo.push("No difficulty controller");
+    const controllers = ev.panels.D.filter(Boolean).length, votes = routineRules(ev).baseMarkVotes;
+    if (controllers < votes) todo.push(`At least ${votes} difficulty controllers needed`);
+    else if (controllers < ev.panels.D.length) notes.push(`${s(ev.panels.D.length - controllers, "difficulty seat")} empty: a base mark still needs ${votes} controllers to agree`);
+    if (ev.elementFactors.ACRO !== undefined && !ev.acrobatics) todo.push("Say whether acrobatics are pair or team");
   } else {
     const empty = ev.judges.flatMap((n, i) => (n ? [] : [`J${i + 1}`]));
     if (empty.length) todo.push(`No judge for ${empty.join(", ")}`);
@@ -192,7 +195,10 @@ function readFactors(b: any) {
   for (const t of ELEMENT_TYPES) if (String(b.elementFactors?.[t] ?? "").trim()) elementFactors[t] = decimal(b.elementFactors[t], `${t} factor`, 99);
   if (!Object.keys(elementFactors).length) throw new StoreError("enter a factor for at least one element type");
   const artisticFactors = Object.fromEntries(COMPONENTS.map((c) => [c, decimal(b.artisticFactors?.[c], `${c} factor`, 99)])) as Record<ArtisticComponent, string>;
-  return { elementFactors, artisticFactors };
+  if (elementFactors.ACRO === undefined) return { elementFactors, artisticFactors };
+  // The base mark of an acrobatic depends on it.
+  if (b.acrobatics !== "pair" && b.acrobatics !== "team") throw new StoreError("this event has a factor for ACRO, so say whether its acrobatics are pair or team");
+  return { elementFactors, artisticFactors, acrobatics: b.acrobatics as AcrobaticKind };
 }
 
 const resize = (names: string[], n: number) => Array.from({ length: n }, (_, i) => names[i] ?? "");
@@ -245,7 +251,7 @@ export function saveEvent(store: Store, sess: Session, b: any): { id: string; me
 }
 
 function describeChange(a: Record<string, unknown>, b: Record<string, unknown>) {
-  const show = (v: any): string => (Array.isArray(v) ? v.map((f) => `${f.name} ${f.dd}`).join(", ") : typeof v === "object" ? Object.entries(v).map(([k, x]) => `${k} ${x}`).join(", ") : typeof v === "boolean" ? (v ? "yes" : "no") : String(v));
+  const show = (v: any): string => (Array.isArray(v) ? v.map((f) => `${f.name} ${f.dd}`).join(", ") : typeof v === "object" ? Object.entries(v).map(([k, x]) => `${k} ${x}`).join(", ") : typeof v === "boolean" ? (v ? "yes" : "no") : String(v) || "none");
   const label: Record<string, string> = { elementFactors: "element factors", artisticFactors: "artistic factors", ruleSet: "panel", sync: "synchronisation" };
   return Object.keys(b).filter((k) => JSON.stringify(a[k]) !== JSON.stringify(b[k])).map((k) => `${label[k] ?? k} ${show(a[k])} -> ${show(b[k])}`).join("; ");
 }
@@ -381,6 +387,7 @@ export function saveCoachCard(store: Store, sess: Session, b: any) {
   const elements = list(b.elements, "elements").map((el, i) => {
     const code = elementCode(el?.code);
     if (ev.elementFactors[elementType(code)] === undefined) throw new StoreError(`element ${i + 1}: ${code} is not used in this event (it has no factor for ${elementType(code)})`);
+    if (code === "ACRO" && !ev.acrobatics) throw new StoreError("first say in the event details whether acrobatics are pair or team");
     return { code, dd: decimal(el?.dd, `DD of element ${i + 1} (${code})`, 100) };
   });
   if (JSON.stringify(elements) === JSON.stringify(en.elements)) throw new StoreError("nothing changed");

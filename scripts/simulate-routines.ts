@@ -1,7 +1,7 @@
 // Simulates every routine panel at NAG 2026 (elements, Artistic Impression,
 // synchronisation, difficulty) sending cards over a network that drops requests.
-// Then the recorder fixes up what the tablets can't send, publishes each event, and
-// every printed value on the sheet is compared with ISS.
+// On every element one controller disagrees with the other two, so 2 of 3 decides.
+// Then the recorder publishes each event, and every printed value on the sheet is compared with ISS.
 //
 //   node server/main.ts --data /tmp/sim --seed-nag2026        (in one terminal)
 //   node scripts/simulate-routines.ts http://localhost:8080 [--drop 0.3]
@@ -11,6 +11,11 @@ import { nagRoutines, printedCard } from "../server/seed.ts";
 import type { Panel } from "../server/routine-event.ts";
 
 export interface RoutineSimReport { tablets: number; cards: number; requests: number; dropped: number; compared: number; mismatches: string[] }
+
+/** What this seat sends: the printed marks, except that a different controller is outvoted on each element. */
+function cardFor(src: any, panel: Panel, seat: number): string[] {
+  return printedCard(src, panel, seat).map((v, i) => (panel === "D" && i % 3 === seat - 1 ? (v === "base" ? "confirmed" : "base") : v));
+}
 
 export async function simulateRoutines(base: string, opts: { drop?: number; recorderPin?: string } = {}): Promise<RoutineSimReport> {
   const drop = opts.drop ?? 0.3;
@@ -43,7 +48,7 @@ export async function simulateRoutines(base: string, opts: { drop?: number; reco
     };
     for (const en of lineup.entries.filter((e: any) => !e.scratched)) {
       const src = ev.entries.find((x: any) => x.name === en.name);
-      outbox.set(randomUUID(), { entryId: en.id, values: printedCard(src, panel, seat), enteredAt: new Date().toISOString() });
+      outbox.set(randomUUID(), { entryId: en.id, values: cardFor(src, panel, seat), enteredAt: new Date().toISOString() });
       report.cards++;
       await flush();
     }
@@ -56,20 +61,13 @@ export async function simulateRoutines(base: string, opts: { drop?: number; reco
 
   await Promise.all(loaded.flatMap((ev) => {
     const seats: [Panel, number, string][] = [];
-    for (const [panel, key] of [["E", "elements"], ["A", "artisticImpression"], ["S", "synchronisation"]] as const) {
+    for (const [panel, key] of [["E", "elements"], ["A", "artisticImpression"], ["S", "synchronisation"], ["D", "difficulty"]] as const) {
       (ev.judges[key] ?? []).forEach((n: string, i: number) => { if (n !== "Judge AVERAGE") seats.push([panel, i + 1, n]); });
     }
-    seats.push(["D", 2, ev.judges.difficulty[1]]);   // any one of the three sends the agreed card
     return seats.map(([p, s, n]) => tablet(ev, p, s, n));
   }));
 
   for (const ev of loaded) {
-    // The one base mark at NAG that was not the usual value is a recorder entry.
-    const { entries } = (await call("/api/recorder/state", rec)).events.find((e: any) => e.id === ev.id);
-    for (const x of ev.entries) {
-      const changes = (x.elements ?? []).flatMap((el: any, k: number) => (el.baseMarkDd ? [{ slot: `D${k}`, value: `base:${el.baseMarkDd}` }] : []));
-      if (changes.length) await call("/api/recorder/correct-card", rec, { eventId: ev.id, entryId: entries.find((e: any) => e.name === x.name).id, seat: 1, changes, reason: "As on the ISS printout" });
-    }
     const { version } = await call("/api/recorder/publish", rec, { eventId: ev.id });
     const sheet = await call(`/api/public/sheet?event=${ev.id}&v=${version}`);
     for (const x of ev.entries) compare(ev.title, x, sheet.event.entries.find((e: any) => e.name === x.name));

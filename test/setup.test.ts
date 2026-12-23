@@ -57,7 +57,7 @@ test("the factors offered for new routine events are the ones used at NAG 2026",
   const used = new Set<string>();
   for (const ev of nagRoutines()) {
     const same = (a: any, b: any) => Object.keys({ ...a, ...b }).every((k) => a[k] === b[k]);
-    const p = ROUTINE_PRESETS.find((x) => same(x.elementFactors, ev.elementFactors) && same(x.artisticFactors, ev.artisticFactors) && x.sync === !!ev.judges.synchronisation);
+    const p = ROUTINE_PRESETS.find((x) => same(x.elementFactors, ev.elementFactors) && same(x.artisticFactors, ev.artisticFactors) && x.sync === !!ev.judges.synchronisation && x.acrobatics === ev.acrobatics);
     assert.ok(p, `no preset for ${ev.title}`);
     used.add(p.id);
   }
@@ -77,7 +77,7 @@ test("NAG 2026 typed in through setup, judged on tablets and published: matches 
   assert.match(messages[0], /MASHANDUDZE Matida is set to not rank in Age Group 12 & Under Figures/);
   for (const e of nagRoutines()) {
     const { id } = await enter(
-      { kind: "routine", title: e.title, novice: e.title.startsWith("Novice"), sync: !!e.judges.synchronisation, elementFactors: e.elementFactors, artisticFactors: e.artisticFactors },
+      { kind: "routine", title: e.title, novice: e.title.startsWith("Novice"), sync: !!e.judges.synchronisation, elementFactors: e.elementFactors, artisticFactors: e.artisticFactors, acrobatics: e.acrobatics },
       { E: seat(e.judges.elements), A: seat(e.judges.artisticImpression), S: seat(e.judges.synchronisation), D: e.judges.difficulty }, e.entries);
     const ev = await event(id);
     for (const x of e.entries) {
@@ -176,6 +176,35 @@ test("wrong input is refused with nothing changed", async () => {
   assert.equal(store.state.events.length, count);
   for (const bad of ["", "TRE", "LIFT", "__proto__"]) assert.throws(() => elementCode(bad));
   assert.deepEqual(["tre 4B", "hyb", "acro", "cho hy", "TRE2"].map(elementCode), ["TRE4b", "HYBRID", "ACRO", "ChoHY", "TRE2"]);
+});
+
+test("difficulty needs two controllers, and an event with ACRO must say pair or team", async () => {
+  const details = { kind: "routine", title: "Checks duet", sync: true, elementFactors: { ACRO: "1.1" }, artisticFactors: { choreography: "1", performance: "1", transitions: "1" } };
+  await refused("setup/event", details, /pair or team/);
+  const { id } = await ok("setup/event", { ...details, acrobatics: "pair" });
+  const E = ["a", "b", "c", "d", "e"], A = ["f", "g", "h", "i", "j"], S = ["k", "l"];
+  const seat = async (D: string[]) => { await ok("setup/panel", { id, stamp: (await event(id)).stamps.panel, panel: { E, A, S, D } }); return event(id); };
+  assert.ok((await seat(["m", "", ""])).todo.includes("At least 2 difficulty controllers needed"));
+  let ev = await seat(["m", "n", ""]);
+  assert.deepEqual(ev.todo, ["No routines"]);
+  assert.match(ev.notes[0], /1 difficulty seat empty/);
+  await ok("setup/entries", { id, stamp: ev.stamps.entries, entries: [{ name: "Pair", draw: 1 }] });
+  ev = await event(id);
+  await ok("setup/coach-card", { id, entryId: ev.entries[0].id, stamp: ev.entries[0].stamp, elements: [{ code: "ACRO", dd: "2" }] });
+
+  // Both controllers send their own card; two base marks give the pair base mark.
+  for (const [seat, name] of [[1, "M"], [2, "N"]] as const) {
+    const { body: { token } } = await call("POST", "/api/login", { role: "judge", eventId: id, panel: "D", seat, pin: store.state.judgePins[name] });
+    await call("POST", "/api/judge/cards", { submissions: [{ submissionId: `d${seat}`, entryId: ev.entries[0].id, values: ["base"] }] }, token);
+  }
+  const view = async () => (await call("GET", "/api/recorder/state", undefined, rec)).body.events.find((e: any) => e.id === id).entries[0].routine.elements[0];
+  assert.equal((await view()).awardedDd, "0.1");
+  // Marks from seat 2 alone also protect the element.
+  await refused("setup/coach-card", { id, entryId: ev.entries[0].id, stamp: (await event(id)).entries[0].stamp, elements: [], reason: "Test" }, /already has marks/);
+  // Correcting pair to team rescores.
+  ev = await event(id);
+  await ok("setup/event", { id, stamp: ev.stamps.details, ...ev.details, acrobatics: "team", reason: "It is a team" });
+  assert.equal((await view()).awardedDd, "0.5");
 });
 
 test("the Novice rule doesn't undo a recorder's decision on a later save", async () => {

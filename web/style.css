@@ -202,7 +202,7 @@ table.detail td.base { color: var(--bad); font-weight: 700; }
 .fields { display: flex; flex-wrap: wrap; gap: 0 12px; }
 .fields > div { flex: 1 1 150px; }
 .fields > .grow { flex: 5 1 320px; }
-.fields input, .fields select, #preset { width: 100%; }
+.fields input, .fields select, #preset, #acro { width: 100%; }
 label.check { display: flex; align-items: center; gap: 8px; color: var(--ink); font-size: 15px; }
 label.check input { width: 18px; height: 18px; }
 .choice { display: flex; gap: 8px; margin: 10px 0 4px; }

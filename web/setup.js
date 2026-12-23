@@ -175,6 +175,7 @@ function detailsCard(el, ev) {
       ${kind === "figures" ? `<div class="cardhead"><h3>Figures</h3><div class="spacer"></div>${COPY}</div><div id="figs"></div>` : `
         ${ev ? "" : `<label for="preset">Type of routine (fills in the factors used at NAG 2026)</label><select id="preset"><option value="">Choose a type, or enter the factors yourself</option>${presets.map((p) => `<option value="${p.id}">${esc(p.label)}</option>`).join("")}</select>`}
         <label class="check"><input type="checkbox" id="sync" ${d.sync ? "checked" : ""}> Has synchronisation judges (duets and teams)</label>
+        <label for="acro">Acrobatics (sets the base mark for an ACRO element)</label><select id="acro">${[["", "None in this event"], ["pair", "Pair (duets)"], ["team", "Team"]].map(([v, l]) => `<option value="${v}" ${v === (d.acrobatics ?? "") ? "selected" : ""}>${l}</option>`).join("")}</select>
         <h3>Element factors</h3><p class="muted small">Leave a factor blank if that element isn't used in this event.</p>
         <div class="fields">${Object.entries(ELEMENT_LABELS).map(([k, l]) => factor("ef", k, l, d.elementFactors?.[k])).join("")}</div>
         <h3>Artistic Impression factors</h3>
@@ -182,7 +183,7 @@ function detailsCard(el, ev) {
     save: () => ({
       kind, stamp, title: $("#title", el).value, novice: $("#novice", el).checked,
       ...(kind === "figures" ? { ruleSet: $("#ruleset", el).value, figures: grid.rows().map(({ name, dd }) => ({ name, dd })) } : {
-        sync: $("#sync", el).checked,
+        sync: $("#sync", el).checked, acrobatics: $("#acro", el).value,
         elementFactors: Object.fromEntries([...el.querySelectorAll("[data-ef]")].map((i) => [i.dataset.ef, i.value])),
         artisticFactors: Object.fromEntries([...el.querySelectorAll("[data-af]")].map((i) => [i.dataset.af, i.value])),
       }),
@@ -198,6 +199,7 @@ function detailsCard(el, ev) {
     const p = presets.find((x) => x.id === e.target.value);
     if (!p) return;
     $("#sync", el).checked = p.sync;
+    $("#acro", el).value = p.acrobatics ?? "";
     el.querySelectorAll("[data-ef]").forEach((i) => { i.value = p.elementFactors[i.dataset.ef] ?? ""; });
     el.querySelectorAll("[data-af]").forEach((i) => { i.value = p.artisticFactors[i.dataset.af]; });
   };
@@ -214,7 +216,7 @@ function panelCard(el, ev) {
     tools: COPY, path: "panel",
     body: `<datalist id="judgenames">${state.judges.map((j) => `<option value="${esc(j.name)}">`).join("")}</datalist>
       ${routine ? `<div class="panels">${Object.entries(ev.panel).filter(([, names]) => names.length).map(([p, names]) => `<div><h3>${PANEL_NAMES[p]}</h3>${seats(p, names)}</div>`).join("")}</div>
-        <p class="muted small">An empty Elements or Artistic Impression seat uses the average of the other judges. The difficulty controllers agree on one card and any of them can send it.</p>`
+        <p class="muted small">An empty Elements or Artistic Impression seat uses the average of the other judges. Each difficulty controller sends their own card, and a base mark needs at least 2 of them. The third seat can be empty.</p>`
       : `<div class="panels">${`<div>${seats("F", ev.panel)}</div>`}</div><p class="muted small">This panel judges every figure in the event.</p>`}`,
     save: () => ({ stamp, panel: routine ? Object.fromEntries(Object.keys(PANEL_NAMES).map((p) => [p, read(p)])) : read("F") }),
   });

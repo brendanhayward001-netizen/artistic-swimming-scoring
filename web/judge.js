@@ -105,7 +105,7 @@ async function flush() {
       if (routine) {
         const key = `card|${item.entryId}`;
         if (r.status === "accepted") {
-          if (who === session && lineup) lineup.cards[item.entryId] = { values: item.values, submissionId: r.submissionId, by: session.name };
+          if (who === session && lineup) lineup.cards[item.entryId] = { values: item.values, submissionId: r.submissionId };
           delete notes[key];
         } else {
           notes[key] = `Your card was not accepted: ${r.message}`;
@@ -244,7 +244,7 @@ function topbar(who) {
 function routineContext() {
   return {
     app, session, lineup, notes,
-    topbar: topbar(`${lineup.panelName}${lineup.panel === "D" ? "" : ` J${lineup.seat}`} · ${lineup.judge}`),
+    topbar: topbar(`${lineup.panelName} ${lineup.panel === "D" ? "" : "J"}${lineup.seat} · ${lineup.judge}`),
     cardOf(entryId) {
       const pending = outbox.find((o) => mine(o) && o.entryId === entryId);
       if (pending) return { values: pending.values, state: "pending" };

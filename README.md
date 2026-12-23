@@ -54,13 +54,15 @@ until "Send", after which only the chief recorder can change it, with a reason.
 - **Artistic Impression**: Choreography & Musicality, Performance, Transitions.
 - **Synchronisation** (duets and teams): tap for each small, obvious or major error.
   One total per routine per judge, as ISS prints it.
-- **Difficulty**: confirm each element or give it the base mark. The three controllers
-  decide together and send one card between them, from any of their tablets.
+- **Difficulty**: each of the three controllers confirms each element or gives it the base
+  mark, on their own card. An element gets the base mark when at least 2 of them say so
+  (`baseMarkVotes` in the rule set; Courtney Musson, 2026-12-23).
 
 On the recorder screen, click a mark to correct it, or a judge's button to enter a whole
 card (for example from paper). `AVG` uses the average of the other judges, and a seat
-with no judge does that by itself. A base mark other than the usual value can only be
-set here. If a tablet's card arrives after the recorder entered marks for that judge,
+with no judge does that by itself. A missing difficulty controller is entered as "No
+decision"; the other two must then agree for a base mark, and with fewer than two
+decisions the event can't be published. If a tablet's card arrives after the recorder entered marks for that judge,
 the recorder's marks stay and any difference goes in the audit trail.
 
 The rules for routines are in `server/routine-event.ts`.
@@ -73,8 +75,9 @@ Uses the chief recorder login. Each card on the screen saves on its own.
 2. **Add event**: figures (each with its DD, and 5, 6 or 7 judges) or a technical or free
    routine. Choosing the type of routine fills in the factors used at NAG 2026
    (`src/presets.ts`); check them against the rules, or type others.
+   If the event has acrobatics, say whether they are pair or team: the base mark differs.
 3. **Judges**: a name per seat. New judges get a PIN, shown on the recorder screen. An empty
-   Elements or Artistic Impression seat uses the average of the other judges.
+   Elements or Artistic Impression seat uses the average of the other judges. Difficulty needs at least 2 controllers.
 4. **Entries**: name, club and draw, typed or pasted from Excel. Draw lots numbers them at random.
 5. **Coach cards** (routines): elements in order with the declared DD, typed or pasted.
 
@@ -139,7 +142,8 @@ NAG 2026 booklet matches (`npm run verify:nag2026`).
 
 1. Element = middle 3 of 5 marks averaged x DD x element factor. If the technical
    controllers do not confirm the element, the base mark replaces the DD
-   (`baseMark: true`): 0 for a TRE, 0.5 for a hybrid or acrobatic.
+   (`baseMark: true`): 0 for a TRE, 0.5 for a hybrid or team
+   acrobatic, 0.1 for a pair acrobatic (duets; confirmed by Courtney Musson).
 2. Artistic Impression component = middle 3 of 5 averaged x 3 x component factor.
 3. Synchronisation = average of the 2 judges' error counts x 0.1 / 0.5 / 3.0. The
    deduction stops at the elements score, so it can cancel the elements but never
@@ -177,8 +181,6 @@ official booklet, plus the senior tech solo sheet as printed before its correcti
 (photo 15). That correction happened because one judge's quarter points had been
 rounded to one decimal (6.25 as 6.3); the engine refuses such marks. Two sheets hold
 marks that are not quarter points, so they set `markStep` to be re-scored as printed.
-In the Youth mixed duet, one acrobatic has a base mark of 0.1 instead of 0.5
-(`baseMarkDd`); whether that was right is an open question.
 
 ## Entry status
 

@@ -12,7 +12,7 @@ export function resetRoutineScreen() { current = null; row = null; whole = null;
 const COMPONENTS = ["Choreography & Musicality", "Performance", "Transitions"];
 const ERRORS = ["Small", "Obvious", "Major"];
 const KINDS = ["small", "obvious", "major"];
-const PROMPT = { E: "Mark each element", A: "Mark the three components", S: "Tap for every error you see", D: "Confirm each element, or give it the base mark" };
+const PROMPT = { E: "Mark each element", A: "Mark the three components", S: "Tap for every error you see", D: "Your own decision on each element" };
 
 /** ctx: { app, session, lineup, notes, topbar, cardOf(entryId), send(entryId, values), afterRender() } */
 export function renderRoutine(ctx) {
@@ -26,7 +26,7 @@ export function renderRoutine(ctx) {
   const card = en && ctx.cardOf(en.id);
   const rows = !en ? [] : panel === "A" ? COMPONENTS : panel === "S" ? ERRORS : en.elements.map((el) => el.code);
 
-  const key = `${session.eventId}|${panel}${panel === "D" ? 1 : session.seat}|${current}`;
+  const key = `${session.eventId}|${panel}${session.seat}|${current}`;
   const blank = () => rows.map(() => (panel === "S" ? "0" : null));
   const values = card ? card.values : drafts[key]?.length === rows.length ? drafts[key] : blank();
   const setValues = (v) => { drafts[key] = v; localStorage.setItem(DRAFTS, JSON.stringify(drafts)); };
@@ -35,7 +35,7 @@ export function renderRoutine(ctx) {
   const left = values.filter((v) => v === null).length;
   const started = !card && !!drafts[key]?.some((v) => v !== null && v !== "0");
   const note = notes[`card|${current}`] ?? card?.note;
-  const show = (v) => (v === null || v === undefined ? "" : v === "AVG" ? "avg" : v === "confirmed" ? "Confirmed" : v.startsWith("base") ? "Base mark" : v);
+  const show = (v) => (v === null || v === undefined ? "" : v === "AVG" ? "avg" : v === "confirmed" ? "Confirmed" : v === "base" ? "Base mark" : v === "absent" ? "No decision" : v);
 
   const list = lineup.entries.map((e) => {
     const c = ctx.cardOf(e.id);
@@ -47,7 +47,7 @@ export function renderRoutine(ctx) {
   }).join("");
 
   const nextUp = card && next();
-  const stateText = card && (card.state === "pending" ? "Saved on this tablet, sending…" : `Received by the recorder ✓${panel === "D" ? ` Sent by ${esc(card.by)}.` : ""}`);
+  const stateText = card && (card.state === "pending" ? "Saved on this tablet, sending…" : `Received by the recorder ✓`);
   const foot = card ? `
       <div class="state-line">${stateText} To change it, ask the chief recorder.</div>
       ${nextUp ? `<button class="primary send" id="next">Next routine: ${nextUp.draw ?? ""} ${esc(nextUp.name)}</button>` : `<div class="pill ok">All routines done for this event.</div>`}`
@@ -141,6 +141,6 @@ function dropDraft(key) { delete drafts[key]; localStorage.setItem(DRAFTS, JSON.
 
 /** A card the server refused goes back to being a draft, so nothing keyed is lost. */
 export function restoreDraft(item) {
-  drafts[`${item.eventId}|${item.panel}${item.panel === "D" ? 1 : item.seat}|${item.entryId}`] ??= item.values;
+  drafts[`${item.eventId}|${item.panel}${item.seat}|${item.entryId}`] ??= item.values;
   localStorage.setItem(DRAFTS, JSON.stringify(drafts));
 }
