@@ -3,9 +3,12 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Artistic swimming scoring engine (figures first). Exact arithmetic, configurable rule sets.",
+  "description": "Artistic swimming scoring: engine (exact arithmetic, configurable rule sets) and figures prototype (judge tablets + chief recorder).",
   "scripts": {
     "test": "node --test \"test/*.test.ts\"",
+    "start": "node server/main.ts",
+    "demo": "node server/main.ts --data data-demo --seed-nag2026 --force",
+    "simulate": "node scripts/simulate-tablets.ts",
     "verify:nag2026": "node scripts/verify-nag2026-figures.ts"
   },
   "engines": { "node": ">=22.18" }
