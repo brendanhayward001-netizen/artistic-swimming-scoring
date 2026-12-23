@@ -1,0 +1,3469 @@
+{
+ "source": "NAG 2026 official ISS results booklet (printed 19 Dec 2026, after corrections), parsed from its text layer. The before-correction sheet is transcribed by hand from printout photo 15.",
+ "events": [
+  {
+   "id": "rtn-senior-wa-women-solo-technical",
+   "title": "Senior WA Women Solo Technical",
+   "source": "booklet",
+   "printed": "2026-12-19T16:30:24",
+   "date": "2026-12-15",
+   "ruleSet": "routines-wa-5-judges",
+   "judges": {
+    "elements": [
+     "Wendy BUITENDAG",
+     "Lucille PEQUENO",
+     "Yolanda DLAMINI",
+     "Kerry NORDEN",
+     "Dalia ABDIN"
+    ],
+    "artisticImpression": [
+     "Kelly SLOLEY",
+     "Moira NORDEN",
+     "Nino GAMZARDIA",
+     "Renata KOZENA",
+     "Anna RINGLEROVA"
+    ]
+   },
+   "elementFactors": {
+    "TRE": "1.00",
+    "HYBRID": "0.20"
+   },
+   "artisticFactors": {
+    "choreography": "1.40",
+    "performance": "1.20",
+    "transitions": "1.40"
+   },
+   "entries": [
+    {
+     "rank": 1,
+     "draw": 1,
+     "club": "BARRACUDAS SYNCHRONISED SWIMMING CLUB",
+     "name": "VEGTER MAHARAJ Xera",
+     "elements": [
+      {
+       "code": "TRE1a",
+       "dd": "2.700",
+       "marks": ["6.75", "7.75", "5.75", "5.75", "6.00"],
+       "baseMark": true
+      },
+      {
+       "code": "HYBRID",
+       "dd": "13.65",
+       "marks": ["7.25", "7.00", "6.25", "6.25", "6.25"]
+      },
+      {
+       "code": "TRE4b",
+       "dd": "3.500",
+       "marks": ["6.50", "7.25", "5.50", "6.50", "6.50"]
+      },
+      {
+       "code": "TRE2",
+       "dd": "3.500",
+       "marks": ["6.75", "7.50", "5.75", "6.50", "5.75"]
+      },
+      {
+       "code": "TRE3a",
+       "dd": "3.100",
+       "marks": ["7.00", "6.75", "5.25", "6.00", "5.75"]
+      },
+      {
+       "code": "TRE5a",
+       "dd": "2.500",
+       "marks": ["6.50", "6.50", "5.00", "5.50", "5.25"]
+      }
+     ],
+     "artisticImpression": {
+      "choreography": ["6.50", "6.75", "6.75", "7.00", "6.00"],
+      "performance": ["6.75", "7.25", "6.50", "6.75", "5.50"],
+      "transitions": ["6.25", "7.00", "5.75", "6.50", "5.75"]
+     },
+     "printed": {
+      "elementScores": ["0.0000", "17.7450", "22.7500", "22.1667", "19.1167", "14.3750"],
+      "elementsTotal": "96.1533",
+      "total": "174.0533",
+      "awardedDd": "26.250",
+      "declaredDd": "28.950",
+      "artisticScores": {
+       "choreography": "28.0000",
+       "performance": "24.0000",
+       "transitions": "25.9000"
+      },
+      "artisticTotal": "77.9000"
+     }
+    },
+    {
+     "rank": 2,
+     "draw": 2,
+     "club": "BARRACUDAS SYNCHRONISED SWIMMING CLUB",
+     "name": "MACDONALD Skye",
+     "elements": [
+      {
+       "code": "TRE1a",
+       "dd": "2.700",
+       "marks": ["6.50", "6.75", "6.25", "5.50", "6.25"],
+       "baseMark": true
+      },
+      {
+       "code": "HYBRID",
+       "dd": "13.05",
+       "marks": ["7.00", "5.75", "6.00", "6.25", "6.00"],
+       "baseMark": true
+      },
+      {
+       "code": "TRE2",
+       "dd": "3.500",
+       "marks": ["7.75", "7.00", "5.75", "6.00", "6.00"]
+      },
+      {
+       "code": "TRE3b",
+       "dd": "2.600",
+       "marks": ["6.25", "7.00", "5.25", "6.00", "6.25"]
+      },
+      {
+       "code": "TRE5a",
+       "dd": "2.500",
+       "marks": ["5.50", "6.50", "5.00", "5.75", "6.00"]
+      },
+      {
+       "code": "TRE4a",
+       "dd": "3.600",
+       "marks": ["6.50", "7.00", "5.50", "6.00", "5.75"]
+      }
+     ],
+     "artisticImpression": {
+      "choreography": ["7.00", "7.25", "6.50", "6.25", "6.25"],
+      "performance": ["7.00", "7.50", "5.75", "5.75", "6.25"],
+      "transitions": ["7.25", "6.75", "7.00", "5.75", "6.00"]
+     },
+     "printed": {
+      "elementScores": ["0.0000", "0.6083", "22.1667", "16.0333", "14.3750", "21.9000"],
+      "elementsTotal": "75.0833",
+      "total": "153.1833",
+      "awardedDd": "12.700",
+      "declaredDd": "27.950",
+      "artisticScores": {
+       "choreography": "27.6500",
+       "performance": "22.8000",
+       "transitions": "27.6500"
+      },
+      "artisticTotal": "78.1000"
+     }
+    }
+   ]
+  },
+  {
+   "id": "rtn-senior-wa-women-solo-technical-before-correction",
+   "title": "Senior WA Women Solo Technical (printed 16 Dec, before correction)",
+   "source": "photo 15",
+   "printed": "2026-12-16T13:00",
+   "date": "2026-12-15",
+   "ruleSet": "routines-wa-5-judges",
+   "judges": {
+    "elements": [
+     "Wendy BUITENDAG",
+     "Lucille PEQUENO",
+     "Yolanda DLAMINI",
+     "Kerry NORDEN",
+     "Dalia ABDIN"
+    ],
+    "artisticImpression": [
+     "Kelly SLOLEY",
+     "Moira NORDEN",
+     "Nino GAMZARDIA",
+     "Renata KOZENA",
+     "Anna RINGLEROVA"
+    ]
+   },
+   "elementFactors": {
+    "TRE": "1.00",
+    "HYBRID": "0.20"
+   },
+   "artisticFactors": {
+    "choreography": "1.40",
+    "performance": "1.20",
+    "transitions": "1.40"
+   },
+   "entries": [
+    {
+     "rank": 1,
+     "draw": 1,
+     "club": "BARRACUDAS SYNCHRONISED SWIMMING CLUB",
+     "name": "VEGTER MAHARAJ Xera",
+     "elements": [
+      {
+       "code": "TRE1a",
+       "dd": "2.700",
+       "marks": ["6.75", "7.75", "5.75", "5.75", "6.00"],
+       "baseMark": true
+      },
+      {
+       "code": "HYBRID",
+       "dd": "13.65",
+       "marks": ["7.25", "7.00", "6.25", "6.25", "6.30"]
+      },
+      {
+       "code": "TRE4b",
+       "dd": "3.500",
+       "marks": ["6.50", "7.25", "5.55", "6.50", "6.50"]
+      },
+      {
+       "code": "TRE2",
+       "dd": "3.500",
+       "marks": ["6.75", "7.50", "5.75", "6.50", "5.80"]
+      },
+      {
+       "code": "TRE3a",
+       "dd": "3.100",
+       "marks": ["7.00", "6.75", "5.25", "6.00", "5.80"]
+      },
+      {
+       "code": "TRE5a",
+       "dd": "2.500",
+       "marks": ["6.50", "6.50", "5.00", "5.50", "5.30"]
+      }
+     ],
+     "artisticImpression": {
+      "choreography": ["6.50", "6.75", "6.75", "7.00", "6.00"],
+      "performance": ["6.75", "7.25", "6.50", "6.75", "5.50"],
+      "transitions": ["6.25", "7.00", "5.75", "6.50", "5.75"]
+     },
+     "printed": {
+      "elementScores": ["0.0000", "17.7905", "22.7500", "22.2250", "19.1683", "14.4167"],
+      "elementsTotal": "96.3505",
+      "total": "174.2505",
+      "awardedDd": "26.250",
+      "declaredDd": "28.950",
+      "artisticScores": {
+       "choreography": "28.0000",
+       "performance": "24.0000",
+       "transitions": "25.9000"
+      },
+      "artisticTotal": "77.9000"
+     }
+    },
+    {
+     "rank": 2,
+     "draw": 2,
+     "club": "BARRACUDAS SYNCHRONISED SWIMMING CLUB",
+     "name": "MACDONALD Skye",
+     "elements": [
+      {
+       "code": "TRE1a",
+       "dd": "2.700",
+       "marks": ["6.50", "6.75", "6.25", "5.50", "6.30"],
+       "baseMark": true
+      },
+      {
+       "code": "HYBRID",
+       "dd": "13.05",
+       "marks": ["7.00", "5.75", "6.00", "6.25", "6.00"],
+       "baseMark": true
+      },
+      {
+       "code": "TRE2",
+       "dd": "3.500",
+       "marks": ["7.75", "7.00", "5.75", "6.00", "6.00"]
+      },
+      {
+       "code": "TRE3b",
+       "dd": "2.600",
+       "marks": ["6.25", "7.00", "5.25", "6.00", "6.30"]
+      },
+      {
+       "code": "TRE5a",
+       "dd": "2.500",
+       "marks": ["5.50", "6.50", "5.00", "5.75", "6.00"]
+      },
+      {
+       "code": "TRE4a",
+       "dd": "3.600",
+       "marks": ["6.50", "7.00", "5.50", "6.00", "5.80"]
+      }
+     ],
+     "artisticImpression": {
+      "choreography": ["7.00", "7.25", "6.50", "6.25", "6.25"],
+      "performance": ["7.00", "7.50", "5.75", "5.75", "6.25"],
+      "transitions": ["7.25", "6.75", "7.00", "5.75", "6.00"]
+     },
+     "printed": {
+      "elementScores": ["0.0000", "0.6083", "22.1667", "16.0767", "14.3750", "21.9600"],
+      "elementsTotal": "75.1867",
+      "total": "153.2867",
+      "awardedDd": "12.700",
+      "declaredDd": "27.950",
+      "artisticScores": {
+       "choreography": "27.6500",
+       "performance": "22.8000",
+       "transitions": "27.6500"
+      },
+      "artisticTotal": "78.1000"
+     }
+    }
+   ],
+   "supersededBy": "rtn-senior-wa-women-solo-technical",
+   "markStep": "0.05",
+   "note": "J5 element marks had been rounded to one decimal (6.25 as 6.3, 5.75 as 5.8, 5.25 as 5.3) and one J3 mark was 5.55. The corrected sheet has quarter points."
+  },
+  {
+   "id": "rtn-junior-wa-women-solo-technical",
+   "title": "Junior WA Women Solo Technical",
+   "source": "booklet",
+   "printed": "2026-12-19T16:30:25",
+   "date": "2026-12-15",
+   "ruleSet": "routines-wa-5-judges",
+   "judges": {
+    "elements": [
+     "Wendy BUITENDAG",
+     "Lucille PEQUENO",
+     "Yolanda DLAMINI",
+     "Kerry NORDEN",
+     "Dalia ABDIN"
+    ],
+    "artisticImpression": [
+     "Kelly SLOLEY",
+     "Moira NORDEN",
+     "Nino GAMZARDIA",
+     "Judge AVERAGE",
+     "Anna RINGLEROVA"
+    ]
+   },
+   "elementFactors": {
+    "TRE": "1.00",
+    "HYBRID": "0.20"
+   },
+   "artisticFactors": {
+    "choreography": "1.40",
+    "performance": "1.20",
+    "transitions": "1.40"
+   },
+   "entries": [
+    {
+     "rank": 1,
+     "draw": 2,
+     "club": "AQUANOVA AQUATIC CLUB",
+     "name": "BUITENDAG Tori",
+     "elements": [
+      {
+       "code": "TRE4a",
+       "dd": "3.600",
+       "marks": ["6.50", "6.75", "5.75", "7.00", "6.00"]
+      },
+      {
+       "code": "TRE3a",
+       "dd": "3.100",
+       "marks": ["6.00", "5.75", "5.25", "6.50", "6.00"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "6.100",
+       "marks": ["6.50", "6.00", "6.25", "6.25", "6.25"]
+      },
+      {
+       "code": "TRE5a",
+       "dd": "2.500",
+       "marks": ["6.00", "5.75", "5.50", "6.25", "6.00"]
+      },
+      {
+       "code": "TRE2",
+       "dd": "3.500",
+       "marks": ["6.25", "5.75", "5.25", "6.50", "5.50"]
+      },
+      {
+       "code": "TRE1a",
+       "dd": "2.700",
+       "marks": ["6.50", "5.75", "6.00", "6.00", "5.50"]
+      }
+     ],
+     "artisticImpression": {
+      "choreography": ["7.00", "6.25", "6.75", "6.50", "5.50"],
+      "performance": ["6.75", "6.25", "7.00", "6.25", "5.25"],
+      "transitions": ["6.50", "6.00", "6.75", "6.25", "5.75"]
+     },
+     "printed": {
+      "elementScores": ["23.1000", "18.3417", "7.6250", "14.7917", "20.4167", "15.9750"],
+      "elementsTotal": "100.2500",
+      "total": "176.9000",
+      "awardedDd": "21.500",
+      "declaredDd": "21.500",
+      "artisticScores": {
+       "choreography": "27.3000",
+       "performance": "23.1000",
+       "transitions": "26.2500"
+      },
+      "artisticTotal": "76.6500"
+     }
+    },
+    {
+     "rank": 2,
+     "draw": 1,
+     "club": "BARRACUDAS SYNCHRONISED SWIMMING CLUB",
+     "name": "MALAN Kenzie",
+     "elements": [
+      {
+       "code": "TRE1b",
+       "dd": "2.000",
+       "marks": ["6.25", "7.00", "6.25", "7.00", "6.75"],
+       "baseMark": true
+      },
+      {
+       "code": "TRE3a",
+       "dd": "3.100",
+       "marks": ["6.00", "6.50", "6.00", "6.50", "6.25"]
+      },
+      {
+       "code": "TRE4a",
+       "dd": "3.600",
+       "marks": ["6.50", "6.50", "5.75", "7.00", "6.50"]
+      },
+      {
+       "code": "TRE2",
+       "dd": "3.500",
+       "marks": ["6.00", "6.00", "5.25", "6.75", "6.25"]
+      },
+      {
+       "code": "TRE5a",
+       "dd": "2.500",
+       "marks": ["5.75", "6.00", "5.50", "6.00", "6.50"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "4.400",
+       "marks": ["5.75", "6.50", "5.00", "6.50", "6.00"]
+      }
+     ],
+     "artisticImpression": {
+      "choreography": ["7.00", "6.75", "7.25", "6.75", "6.00"],
+      "performance": ["7.25", "7.00", "7.50", "7.00", "6.00"],
+      "transitions": ["6.75", "6.50", "6.75", "6.50", "6.25"]
+     },
+     "printed": {
+      "elementScores": ["0.0000", "19.3750", "23.4000", "21.2917", "14.7917", "5.3533"],
+      "elementsTotal": "84.2117",
+      "total": "166.0617",
+      "awardedDd": "17.100",
+      "declaredDd": "19.100",
+      "artisticScores": {
+       "choreography": "28.7000",
+       "performance": "25.5000",
+       "transitions": "27.6500"
+      },
+      "artisticTotal": "81.8500"
+     }
+    },
+    {
+     "rank": 3,
+     "draw": 5,
+     "club": "AQUANOVA AQUATIC CLUB",
+     "name": "VINE Marin",
+     "elements": [
+      {
+       "code": "TRE3b",
+       "dd": "2.600",
+       "marks": ["6.00", "6.00", "6.00", "5.50", "5.75"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "5.450",
+       "marks": ["6.25", "5.25", "5.50", "5.50", "5.50"]
+      },
+      {
+       "code": "TRE4a",
+       "dd": "3.600",
+       "marks": ["5.50", "5.00", "5.75", "5.25", "5.25"]
+      },
+      {
+       "code": "TRE1b",
+       "dd": "2.000",
+       "marks": ["5.75", "5.75", "5.00", "5.25", "5.25"]
+      },
+      {
+       "code": "TRE5b",
+       "dd": "2.200",
+       "marks": ["6.00", "5.50", "5.25", "5.50", "4.75"]
+      },
+      {
+       "code": "TRE2",
+       "dd": "3.500",
+       "marks": ["5.75", "5.00", "5.75", "4.50", "4.75"]
+      }
+     ],
+     "artisticImpression": {
+      "choreography": ["6.00", "5.50", "6.75", "6.00", "5.25"],
+      "performance": ["5.75", "5.25", "7.00", "5.75", "5.00"],
+      "transitions": ["5.75", "5.50", "6.75", "5.75", "5.00"]
+     },
+     "printed": {
+      "elementScores": ["15.3833", "5.9950", "19.2000", "10.8333", "11.9167", "18.0833"],
+      "elementsTotal": "81.4117",
+      "total": "149.8117",
+      "awardedDd": "19.350",
+      "declaredDd": "19.350",
+      "artisticScores": {
+       "choreography": "24.5000",
+       "performance": "20.1000",
+       "transitions": "23.8000"
+      },
+      "artisticTotal": "68.4000"
+     }
+    },
+    {
+     "rank": 4,
+     "draw": 4,
+     "club": "BARRACUDAS SYNCHRONISED SWIMMING CLUB",
+     "name": "WILLIAMS Fatima",
+     "elements": [
+      {
+       "code": "HYBRID",
+       "dd": "6.050",
+       "marks": ["5.50", "5.75", "5.00", "5.00", "5.75"]
+      },
+      {
+       "code": "TRE3a",
+       "dd": "3.100",
+       "marks": ["5.75", "5.75", "5.25", "5.00", "5.75"]
+      },
+      {
+       "code": "TRE5a",
+       "dd": "2.500",
+       "marks": ["6.00", "5.50", "4.75", "5.00", "5.50"]
+      },
+      {
+       "code": "TRE4a",
+       "dd": "3.600",
+       "marks": ["5.50", "5.75", "5.50", "5.25", "5.50"]
+      },
+      {
+       "code": "TRE2",
+       "dd": "3.500",
+       "marks": ["5.00", "5.50", "5.75", "4.75", "5.25"]
+      },
+      {
+       "code": "TRE1b",
+       "dd": "2.000",
+       "marks": ["6.00", "6.25", "5.50", "5.00", "5.00"],
+       "baseMark": true
+      }
+     ],
+     "artisticImpression": {
+      "choreography": ["5.75", "5.25", "5.50", "5.50", "5.50"],
+      "performance": ["5.50", "5.00", "5.75", "5.50", "5.25"],
+      "transitions": ["6.25", "5.25", "5.25", "5.50", "5.25"]
+     },
+     "printed": {
+      "elementScores": ["6.5542", "17.3083", "13.3333", "19.8000", "18.3750", "0.0000"],
+      "elementsTotal": "75.3708",
+      "total": "140.3708",
+      "awardedDd": "18.750",
+      "declaredDd": "20.750",
+      "artisticScores": {
+       "choreography": "23.1000",
+       "performance": "19.5000",
+       "transitions": "22.4000"
+      },
+      "artisticTotal": "65.0000"
+     }
+    },
+    {
+     "rank": 5,
+     "draw": 7,
+     "club": "AQUANOVA AQUATIC CLUB",
+     "name": "MTONGANA Oni",
+     "elements": [
+      {
+       "code": "TRE3b",
+       "dd": "2.600",
+       "marks": ["4.75", "4.25", "4.50", "5.25", "4.75"]
+      },
+      {
+       "code": "TRE1b",
+       "dd": "2.000",
+       "marks": ["5.25", "5.00", "5.00", "5.75", "5.25"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "3.700",
+       "marks": ["4.75", "4.00", "4.25", "5.00", "4.50"],
+       "baseMark": true
+      },
+      {
+       "code": "TRE4a",
+       "dd": "3.600",
+       "marks": ["4.75", "4.00", "4.75", "5.25", "4.25"]
+      },
+      {
+       "code": "TRE5b",
+       "dd": "2.200",
+       "marks": ["4.50", "4.00", "4.50", "4.75", "4.00"]
+      },
+      {
+       "code": "TRE2",
+       "dd": "3.500",
+       "marks": ["4.25", "3.75", "4.00", "4.75", "4.00"]
+      }
+     ],
+     "artisticImpression": {
+      "choreography": ["5.25", "5.25", "6.50", "5.25", "4.25"],
+      "performance": ["5.50", "5.25", "6.75", "5.50", "4.75"],
+      "transitions": ["5.00", "5.25", "5.50", "5.00", "4.00"]
+     },
+     "printed": {
+      "elementScores": ["12.1333", "10.3333", "0.4500", "16.5000", "9.5333", "14.2917"],
+      "elementsTotal": "63.2417",
+      "total": "126.1417",
+      "awardedDd": "14.400",
+      "declaredDd": "17.600",
+      "artisticScores": {
+       "choreography": "22.0500",
+       "performance": "19.5000",
+       "transitions": "21.3500"
+      },
+      "artisticTotal": "62.9000"
+     }
+    },
+    {
+     "rank": 6,
+     "draw": 6,
+     "club": "BARRACUDAS SYNCHRONISED SWIMMING CLUB",
+     "name": "MALAN Jadi",
+     "elements": [
+      {
+       "code": "TRE1a",
+       "dd": "2.700",
+       "marks": ["5.75", "6.75", "5.50", "5.50", "5.50"],
+       "baseMark": true
+      },
+      {
+       "code": "TRE5a",
+       "dd": "2.500",
+       "marks": ["6.25", "7.00", "5.75", "5.75", "5.75"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "8.000",
+       "marks": ["6.00", "6.75", "5.25", "5.75", "6.00"]
+      },
+      {
+       "code": "TRE3a",
+       "dd": "3.100",
+       "marks": ["6.25", "6.00", "6.00", "5.75", "6.00"]
+      },
+      {
+       "code": "TRE4a",
+       "dd": "3.600",
+       "marks": ["5.50", "6.00", "5.75", "5.75", "5.50"],
+       "baseMark": true
+      },
+      {
+       "code": "TRE2",
+       "dd": "3.500",
+       "marks": ["5.25", "6.00", "5.00", "5.25", "4.75"],
+       "baseMark": true
+      }
+     ],
+     "artisticImpression": {
+      "choreography": ["6.75", "6.00", "7.00", "6.50", "5.75"],
+      "performance": ["7.00", "6.25", "6.75", "6.50", "5.50"],
+      "transitions": ["7.00", "6.25", "6.75", "6.50", "5.50"]
+     },
+     "printed": {
+      "elementScores": ["0.0000", "14.7917", "9.4667", "18.6000", "0.0000", "0.0000"],
+      "elementsTotal": "42.8583",
+      "total": "120.5083",
+      "awardedDd": "13.600",
+      "declaredDd": "23.400",
+      "artisticScores": {
+       "choreography": "26.9500",
+       "performance": "23.4000",
+       "transitions": "27.3000"
+      },
+      "artisticTotal": "77.6500"
+     }
+    },
+    {
+     "rank": 7,
+     "draw": 3,
+     "club": "AQUABEAR SWIMMING CLUB",
+     "name": "DELL-ROBERTSON Kim",
+     "elements": [
+      {
+       "code": "TRE1b",
+       "dd": "2.000",
+       "marks": ["5.00", "5.00", "5.00", "4.75", "5.25"]
+      },
+      {
+       "code": "TRE3b",
+       "dd": "2.600",
+       "marks": ["5.00", "4.50", "4.00", "4.25", "4.75"]
+      },
+      {
+       "code": "TRE4b",
+       "dd": "3.500",
+       "marks": ["4.75", "4.50", "4.50", "4.50", "4.00"]
+      },
+      {
+       "code": "TRE2",
+       "dd": "3.500",
+       "marks": ["4.25", "4.25", "4.50", "3.75", "3.75"]
+      },
+      {
+       "code": "TRE5b",
+       "dd": "2.200",
+       "marks": ["5.00", "4.00", "3.75", "4.00", "4.50"],
+       "baseMark": true
+      },
+      {
+       "code": "HYBRID",
+       "dd": "2.100",
+       "marks": ["4.75", "4.75", "4.25", "4.75", "4.25"]
+      }
+     ],
+     "artisticImpression": {
+      "choreography": ["4.75", "5.75", "5.75", "5.25", "4.50"],
+      "performance": ["5.25", "5.50", "5.50", "5.25", "4.75"],
+      "transitions": ["4.50", "5.50", "5.00", "4.75", "4.25"]
+     },
+     "printed": {
+      "elementScores": ["10.0000", "11.7000", "15.7500", "14.2917", "0.0000", "1.9250"],
+      "elementsTotal": "53.6667",
+      "total": "114.8667",
+      "awardedDd": "13.700",
+      "declaredDd": "15.900",
+      "artisticScores": {
+       "choreography": "22.0500",
+       "performance": "19.2000",
+       "transitions": "19.9500"
+      },
+      "artisticTotal": "61.2000"
+     }
+    }
+   ]
+  },
+  {
+   "id": "rtn-senior-wa-women-duet-technical",
+   "title": "Senior WA Women Duet Technical",
+   "source": "booklet",
+   "printed": "2026-12-19T16:30:26",
+   "date": "2026-12-15",
+   "ruleSet": "routines-wa-5-judges",
+   "judges": {
+    "elements": [
+     "Wendy BUITENDAG",
+     "Judge AVERAGE",
+     "Dalia ABDIN",
+     "Kerry NORDEN",
+     "Iva SIMENC"
+    ],
+    "artisticImpression": [
+     "Kelly SLOLEY",
+     "Moira NORDEN",
+     "Jana MCDONNELL",
+     "Nino GAMZARDIA",
+     "Anna RINGLEROVA"
+    ],
+    "synchronisation": [
+     "Lucille PEQUENO",
+     "Florencia CARDILE"
+    ]
+   },
+   "elementFactors": {
+    "ACRO": "1.30",
+    "HYBRID": "0.15",
+    "TRE": "1.10"
+   },
+   "artisticFactors": {
+    "choreography": "1.60",
+    "performance": "1.40",
+    "transitions": "1.60"
+   },
+   "entries": [
+    {
+     "rank": 1,
+     "draw": 1,
+     "club": "BARRACUDAS SYNCHRONISED SWIMMING CLUB",
+     "name": "MALAN Jadi / MALAN Kenzie",
+     "elements": [
+      {
+       "code": "ACRO",
+       "dd": "1.100",
+       "marks": ["7.75", "8.00", "8.00", "7.00", "8.75"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "7.200",
+       "marks": ["6.25", "6.25", "6.25", "6.25", "6.25"]
+      },
+      {
+       "code": "TRE2a",
+       "dd": "2.500",
+       "marks": ["6.50", "6.25", "5.75", "6.25", "6.50"],
+       "baseMark": true
+      },
+      {
+       "code": "TRE4a",
+       "dd": "3.400",
+       "marks": ["6.50", "6.25", "5.50", "6.75", "6.00"]
+      },
+      {
+       "code": "TRE5a",
+       "dd": "2.700",
+       "marks": ["6.75", "6.25", "5.75", "6.00", "6.25"]
+      },
+      {
+       "code": "TRE3",
+       "dd": "3.600",
+       "marks": ["7.00", "6.25", "5.50", "6.75", "5.75"]
+      },
+      {
+       "code": "TRE1a",
+       "dd": "2.300",
+       "marks": ["6.25", "6.00", "5.75", "5.75", "6.00"]
+      }
+     ],
+     "artisticImpression": {
+      "choreography": ["7.00", "7.25", "6.75", "7.25", "6.25"],
+      "performance": ["6.75", "7.00", "6.50", "7.50", "6.00"],
+      "transitions": ["6.75", "6.75", "6.00", "7.00", "5.75"]
+     },
+     "printed": {
+      "elementScores": ["11.3208", "6.7500", "0.0000", "23.3750", "18.3150", "24.7500", "14.9692"],
+      "elementsTotal": "99.4800",
+      "total": "186.8800",
+      "awardedDd": "20.300",
+      "declaredDd": "22.800",
+      "artisticScores": {
+       "choreography": "33.6000",
+       "performance": "28.3500",
+       "transitions": "31.2000"
+      },
+      "artisticTotal": "93.1500",
+      "syncScores": {
+       "small": "3.2500",
+       "obvious": "2.5000",
+       "major": "0.0000"
+      },
+      "syncDeduction": "5.7500"
+     },
+     "syncErrors": {
+      "small": [24, 41],
+      "obvious": [2, 8],
+      "major": [0, 0]
+     }
+    }
+   ]
+  },
+  {
+   "id": "rtn-youth-wa-mixed-duet-free",
+   "title": "Youth WA Mixed Duet Free",
+   "source": "booklet",
+   "printed": "2026-12-19T16:30:26",
+   "date": "2026-12-15",
+   "ruleSet": "routines-wa-5-judges",
+   "judges": {
+    "elements": [
+     "Wendy BUITENDAG",
+     "Judge AVERAGE",
+     "Dalia ABDIN",
+     "Kerry NORDEN",
+     "Iva SIMENC"
+    ],
+    "artisticImpression": [
+     "Kelly SLOLEY",
+     "Moira NORDEN",
+     "Jana MCDONNELL",
+     "Nino GAMZARDIA",
+     "Anna RINGLEROVA"
+    ],
+    "synchronisation": [
+     "Lucille PEQUENO",
+     "Florencia CARDILE"
+    ]
+   },
+   "elementFactors": {
+    "HYBRID": "0.15",
+    "ACRO": "0.70",
+    "ChoHY": "2.00"
+   },
+   "artisticFactors": {
+    "choreography": "1.40",
+    "performance": "1.20",
+    "transitions": "2.20"
+   },
+   "entries": [
+    {
+     "rank": 1,
+     "draw": 1,
+     "club": "BARRACUDAS SYNCHRONISED SWIMMING CLUB",
+     "name": "FINCHAM Alasdair J / SIDAKI Mbali",
+     "elements": [
+      {
+       "code": "HYBRID",
+       "dd": "5.850",
+       "marks": ["5.25", "5.25", "5.25", "5.00", "5.25"]
+      },
+      {
+       "code": "ACRO",
+       "dd": "1.500",
+       "marks": ["6.50", "6.50", "7.25", "6.25", "6.00"],
+       "baseMark": true,
+       "baseMarkDd": "0.100"
+      },
+      {
+       "code": "HYBRID",
+       "dd": "6.200",
+       "marks": ["5.75", "5.25", "5.00", "5.00", "5.50"],
+       "baseMark": true
+      },
+      {
+       "code": "ACRO",
+       "dd": "1.300",
+       "marks": ["6.50", "5.75", "6.00", "5.25", "5.50"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "3.400",
+       "marks": ["5.50", "5.00", "4.75", "4.75", "5.00"],
+       "baseMark": true
+      },
+      {
+       "code": "ChoHY",
+       "dd": "1.000",
+       "marks": ["5.25", "5.00", "5.25", "4.25", "5.00"]
+      }
+     ],
+     "artisticImpression": {
+      "choreography": ["5.25", "5.50", "6.25", "7.00", "5.00"],
+      "performance": ["6.00", "5.75", "5.50", "7.50", "5.25"],
+      "transitions": ["5.50", "5.50", "5.75", "7.25", "5.00"]
+     },
+     "printed": {
+      "elementScores": ["4.6069", "0.4492", "0.3938", "5.2325", "0.3688", "10.1667"],
+      "elementsTotal": "21.2177",
+      "total": "92.1177",
+      "awardedDd": "9.250",
+      "declaredDd": "19.250",
+      "artisticScores": {
+       "choreography": "23.8000",
+       "performance": "20.7000",
+       "transitions": "36.8500"
+      },
+      "artisticTotal": "81.3500",
+      "syncScores": {
+       "small": "3.4500",
+       "obvious": "7.0000",
+       "major": "0.0000"
+      },
+      "syncDeduction": "10.4500"
+     },
+     "syncErrors": {
+      "small": [24, 45],
+      "obvious": [4, 24],
+      "major": [0, 0]
+     }
+    }
+   ]
+  },
+  {
+   "id": "rtn-senior-wa-team-technical",
+   "title": "Senior WA Team Technical",
+   "source": "booklet",
+   "printed": "2026-12-19T16:30:33",
+   "date": "2026-12-15",
+   "ruleSet": "routines-wa-5-judges",
+   "judges": {
+    "elements": [
+     "Kelly SLOLEY",
+     "Lucille PEQUENO",
+     "Dalia ABDIN",
+     "Anna RINGLEROVA",
+     "Kerry NORDEN"
+    ],
+    "artisticImpression": [
+     "Moira NORDEN",
+     "Yolanda DLAMINI",
+     "Judge AVERAGE",
+     "Nino GAMZARDIA",
+     "Jana MCDONNELL"
+    ],
+    "synchronisation": [
+     "Wendy BUITENDAG",
+     "Zuzana ZAKOVAL"
+    ]
+   },
+   "elementFactors": {
+    "TRE": "1.20",
+    "ACRO": "0.50",
+    "HYBRID": "0.15"
+   },
+   "artisticFactors": {
+    "choreography": "1.60",
+    "performance": "1.40",
+    "transitions": "1.60"
+   },
+   "entries": [
+    {
+     "rank": 1,
+     "draw": 2,
+     "club": "AQUANOVA AQUATIC CLUB",
+     "name": "AQUANOVA AQUATIC CLUB",
+     "elements": [
+      {
+       "code": "TRE2b",
+       "dd": "2.600",
+       "marks": ["5.50", "5.25", "5.25", "5.00", "5.25"]
+      },
+      {
+       "code": "TRE1b",
+       "dd": "1.900",
+       "marks": ["5.75", "5.00", "5.00", "4.50", "5.50"]
+      },
+      {
+       "code": "ACRO",
+       "dd": "2.000",
+       "marks": ["6.00", "5.00", "6.00", "5.00", "6.25"]
+      },
+      {
+       "code": "ACRO",
+       "dd": "1.650",
+       "marks": ["5.75", "5.00", "4.75", "5.00", "5.25"]
+      },
+      {
+       "code": "TRE5b",
+       "dd": "3.200",
+       "marks": ["5.50", "5.25", "4.75", "5.25", "5.50"]
+      },
+      {
+       "code": "TRE3a",
+       "dd": "2.100",
+       "marks": ["5.50", "5.50", "4.50", "5.00", "5.00"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "2.350",
+       "marks": ["5.75", "5.75", "5.00", "5.25", "5.50"]
+      },
+      {
+       "code": "TRE4b",
+       "dd": "2.300",
+       "marks": ["5.25", "5.50", "4.25", "5.00", "4.75"]
+      }
+     ],
+     "artisticImpression": {
+      "choreography": ["5.75", "5.25", "5.75", "7.25", "4.50"],
+      "performance": ["5.50", "5.00", "5.50", "6.75", "4.75"],
+      "transitions": ["5.50", "4.75", "5.25", "6.75", "4.25"]
+     },
+     "printed": {
+      "elementScores": ["16.3800", "11.7800", "5.6667", "4.1938", "20.4800", "13.0200", "1.9388", "13.8000"],
+      "elementsTotal": "87.2592",
+      "total": "140.2592",
+      "awardedDd": "18.100",
+      "declaredDd": "18.100",
+      "artisticScores": {
+       "choreography": "26.8000",
+       "performance": "22.4000",
+       "transitions": "24.8000"
+      },
+      "artisticTotal": "74.0000",
+      "syncScores": {
+       "small": "3.2500",
+       "obvious": "10.2500",
+       "major": "6.0000"
+      },
+      "syncDeduction": "19.5000"
+     },
+     "penalties": [
+      {
+       "element": 1,
+       "points": "1.50"
+      }
+     ],
+     "syncErrors": {
+      "small": [45, 20],
+      "obvious": [16, 25],
+      "major": [2, 2]
+     },
+     "members": [
+      "BERNDT Olivia",
+      "BUITENDAG Tori",
+      "MTONGANA Oni",
+      "SAM Mischka",
+      "STERLING Mackenzie",
+      "VINE Marin"
+     ]
+    },
+    {
+     "rank": 2,
+     "draw": 1,
+     "club": "BARRACUDAS SYNCHRONISED SWIMMING CLUB",
+     "name": "BARRACUDAS SYNCHRONISED SWIMMING CLUB",
+     "elements": [
+      {
+       "code": "ACRO",
+       "dd": "1.325",
+       "marks": ["6.25", "6.75", "7.25", "6.50", "7.00"],
+       "baseMark": true
+      },
+      {
+       "code": "ACRO",
+       "dd": "2.225",
+       "marks": ["6.00", "6.50", "7.00", "5.50", "7.00"]
+      },
+      {
+       "code": "TRE5b",
+       "dd": "3.200",
+       "marks": ["6.25", "5.75", "6.25", "5.25", "5.75"]
+      },
+      {
+       "code": "TRE2a",
+       "dd": "2.800",
+       "marks": ["5.25", "5.75", "5.75", "5.00", "5.00"]
+      },
+      {
+       "code": "TRE1a",
+       "dd": "2.200",
+       "marks": ["6.00", "6.25", "5.75", "5.00", "5.25"],
+       "baseMark": true
+      },
+      {
+       "code": "TRE3a",
+       "dd": "2.100",
+       "marks": ["5.50", "6.00", "5.50", "5.50", "5.00"],
+       "baseMark": true
+      },
+      {
+       "code": "TRE4a",
+       "dd": "2.400",
+       "marks": ["5.75", "6.50", "5.25", "5.25", "5.75"],
+       "baseMark": true
+      },
+      {
+       "code": "HYBRID",
+       "dd": "2.950",
+       "marks": ["5.50", "6.00", "5.50", "5.25", "5.25"]
+      }
+     ],
+     "artisticImpression": {
+      "choreography": ["6.50", "5.50", "6.00", "6.75", "4.75"],
+      "performance": ["6.00", "5.50", "5.75", "6.75", "5.00"],
+      "transitions": ["6.25", "5.25", "5.75", "6.60", "4.50"]
+     },
+     "printed": {
+      "elementScores": ["1.6875", "7.2313", "22.7200", "17.9200", "0.0000", "0.0000", "0.0000", "2.3969"],
+      "elementsTotal": "51.9556",
+      "total": "110.3056",
+      "awardedDd": "11.675",
+      "declaredDd": "19.200",
+      "artisticScores": {
+       "choreography": "28.8000",
+       "performance": "24.1500",
+       "transitions": "27.6000"
+      },
+      "artisticTotal": "80.5500",
+      "syncScores": {
+       "small": "3.4500",
+       "obvious": "11.7500",
+       "major": "6.0000"
+      },
+      "syncDeduction": "21.2000"
+     },
+     "penalties": [
+      {
+       "element": 1,
+       "points": "1.00"
+      }
+     ],
+     "syncErrors": {
+      "small": [39, 30],
+      "obvious": [27, 20],
+      "major": [2, 2]
+     },
+     "members": [
+      "AZRAN Jordana",
+      "GRAHAM Carys",
+      "MALAN Kenzie",
+      "SCHENK Rebecca",
+      "VEGTER MAHARAJ Xera",
+      "WILLIAMS Fatima",
+      "MALAN Jadi [R]"
+     ]
+    }
+   ],
+   "note": "Barracudas, Transitions, J4 is printed 6.60, which is not a quarter point. It is the cancelled high mark, so the score is not affected.",
+   "markStep": "0.05"
+  },
+  {
+   "id": "rtn-novice-12-and-under-women-solo-free",
+   "title": "Novice 12 & Under Women Solo Free",
+   "source": "booklet",
+   "printed": "2026-12-19T16:49:42",
+   "date": "2026-12-16",
+   "ruleSet": "routines-wa-5-judges",
+   "judges": {
+    "elements": [
+     "Moira NORDEN",
+     "Lucille PEQUENO",
+     "Sarah CLARK",
+     "Dalia ABDIN",
+     "Lina KAMAL"
+    ],
+    "artisticImpression": [
+     "Kelly SLOLEY",
+     "Rachel TAYLOR",
+     "Courtney MUSSON",
+     "Zuzana ZAKOVAL",
+     "Dinara IBRAGIMOVA"
+    ]
+   },
+   "elementFactors": {
+    "HYBRID": "0.20"
+   },
+   "artisticFactors": {
+    "choreography": "0.70",
+    "performance": "0.70",
+    "transitions": "1.20"
+   },
+   "entries": [
+    {
+     "rank": 1,
+     "draw": 1,
+     "club": "BARRACUDAS SYNCHRONISED SWIMMING CLUB",
+     "name": "MASHANDUDZE Matida",
+     "elements": [
+      {
+       "code": "HYBRID",
+       "dd": "1.400",
+       "marks": ["3.75", "4.50", "3.50", "3.50", "3.00"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "1.200",
+       "marks": ["4.00", "3.75", "3.25", "3.25", "3.00"],
+       "baseMark": true
+      },
+      {
+       "code": "HYBRID",
+       "dd": "1.150",
+       "marks": ["3.75", "3.50", "3.00", "3.50", "3.50"]
+      }
+     ],
+     "artisticImpression": {
+      "choreography": ["4.50", "5.25", "4.00", "4.50", "4.00"],
+      "performance": ["4.25", "4.50", "4.25", "4.25", "4.25"],
+      "transitions": ["4.25", "5.00", "3.50", "4.75", "4.00"]
+     },
+     "printed": {
+      "elementScores": ["1.0033", "0.3417", "0.8050"],
+      "elementsTotal": "2.1500",
+      "total": "35.7750",
+      "awardedDd": "3.050",
+      "declaredDd": "3.750",
+      "artisticScores": {
+       "choreography": "9.1000",
+       "performance": "8.9250",
+       "transitions": "15.6000"
+      },
+      "artisticTotal": "33.6250"
+     }
+    }
+   ]
+  },
+  {
+   "id": "rtn-novice-13-and-over-women-solo-free",
+   "title": "Novice 13 & Over Women Solo Free",
+   "source": "booklet",
+   "printed": "2026-12-19T16:49:50",
+   "date": "2026-12-16",
+   "ruleSet": "routines-wa-5-judges",
+   "judges": {
+    "elements": [
+     "Moira NORDEN",
+     "Lucille PEQUENO",
+     "Sarah CLARK",
+     "Dalia ABDIN",
+     "Lina KAMAL"
+    ],
+    "artisticImpression": [
+     "Kelly SLOLEY",
+     "Rachel TAYLOR",
+     "Courtney MUSSON",
+     "Zuzana ZAKOVAL",
+     "Dinara IBRAGIMOVA"
+    ]
+   },
+   "elementFactors": {
+    "HYBRID": "0.20"
+   },
+   "artisticFactors": {
+    "choreography": "0.70",
+    "performance": "0.70",
+    "transitions": "1.20"
+   },
+   "entries": [
+    {
+     "rank": 1,
+     "draw": 2,
+     "club": "BARRACUDAS SYNCHRONISED SWIMMING CLUB",
+     "name": "LEO Leyla",
+     "elements": [
+      {
+       "code": "HYBRID",
+       "dd": "3.100",
+       "marks": ["4.25", "5.50", "4.50", "3.75", "4.25"],
+       "baseMark": true
+      },
+      {
+       "code": "HYBRID",
+       "dd": "1.800",
+       "marks": ["4.25", "5.00", "4.25", "4.25", "4.50"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "1.650",
+       "marks": ["4.00", "4.75", "4.50", "4.00", "4.50"]
+      }
+     ],
+     "artisticImpression": {
+      "choreography": ["5.00", "4.25", "4.50", "5.25", "5.25"],
+      "performance": ["4.75", "4.75", "4.50", "6.00", "5.50"],
+      "transitions": ["4.75", "5.25", "4.00", "5.50", "5.25"]
+     },
+     "printed": {
+      "elementScores": ["0.4333", "1.5600", "1.4300"],
+      "elementsTotal": "3.4233",
+      "total": "42.5483",
+      "awardedDd": "3.950",
+      "declaredDd": "6.550",
+      "artisticScores": {
+       "choreography": "10.3250",
+       "performance": "10.5000",
+       "transitions": "18.3000"
+      },
+      "artisticTotal": "39.1250"
+     }
+    }
+   ]
+  },
+  {
+   "id": "rtn-age-group-12-and-under-women-solo-free",
+   "title": "Age Group 12 & Under Women Solo Free",
+   "source": "booklet",
+   "printed": "2026-12-19T16:30:35",
+   "date": "2026-12-16",
+   "ruleSet": "routines-wa-5-judges",
+   "judges": {
+    "elements": [
+     "Moira NORDEN",
+     "Lucille PEQUENO",
+     "Sarah CLARK",
+     "Dalia ABDIN",
+     "Lina KAMAL"
+    ],
+    "artisticImpression": [
+     "Kelly SLOLEY",
+     "Rachel TAYLOR",
+     "Courtney MUSSON",
+     "Zuzana ZAKOVAL",
+     "Dinara IBRAGIMOVA"
+    ]
+   },
+   "elementFactors": {
+    "HYBRID": "0.20"
+   },
+   "artisticFactors": {
+    "choreography": "0.70",
+    "performance": "0.70",
+    "transitions": "1.20"
+   },
+   "entries": [
+    {
+     "rank": 1,
+     "draw": 3,
+     "club": "AQUANOVA AQUATIC CLUB",
+     "name": "DU PLESSIS Ellie",
+     "elements": [
+      {
+       "code": "HYBRID",
+       "dd": "2.550",
+       "marks": ["4.75", "5.00", "5.25", "5.00", "5.00"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "2.600",
+       "marks": ["4.50", "4.75", "4.50", "4.75", "4.50"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "1.600",
+       "marks": ["4.50", "5.25", "4.75", "4.75", "4.75"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "2.000",
+       "marks": ["4.50", "5.00", "5.00", "5.00", "5.00"]
+      }
+     ],
+     "artisticImpression": {
+      "choreography": ["5.25", "4.75", "5.25", "5.50", "5.75"],
+      "performance": ["4.50", "5.25", "5.00", "6.00", "5.50"],
+      "transitions": ["5.00", "4.50", "5.00", "5.50", "5.75"]
+     },
+     "printed": {
+      "elementScores": ["2.5500", "2.3833", "1.5200", "2.0000"],
+      "elementsTotal": "8.4533",
+      "total": "49.2783",
+      "awardedDd": "8.750",
+      "declaredDd": "8.750",
+      "artisticScores": {
+       "choreography": "11.2000",
+       "performance": "11.0250",
+       "transitions": "18.6000"
+      },
+      "artisticTotal": "40.8250"
+     }
+    },
+    {
+     "rank": 2,
+     "draw": 2,
+     "club": "AQUANOVA AQUATIC CLUB",
+     "name": "BUITENDAG Lacey",
+     "elements": [
+      {
+       "code": "HYBRID",
+       "dd": "2.800",
+       "marks": ["4.75", "5.00", "5.00", "5.00", "4.75"],
+       "baseMark": true
+      },
+      {
+       "code": "HYBRID",
+       "dd": "2.200",
+       "marks": ["4.50", "5.00", "5.25", "4.50", "4.75"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "3.050",
+       "marks": ["4.75", "5.25", "4.75", "4.75", "4.50"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "1.400",
+       "marks": ["4.50", "4.75", "4.50", "4.75", "4.50"]
+      }
+     ],
+     "artisticImpression": {
+      "choreography": ["5.50", "5.75", "5.25", "5.00", "5.50"],
+      "performance": ["4.50", "4.50", "4.50", "4.50", "5.25"],
+      "transitions": ["5.00", "4.00", "4.75", "4.75", "5.00"]
+     },
+     "printed": {
+      "elementScores": ["0.4917", "2.0900", "2.8975", "1.2833"],
+      "elementsTotal": "6.7625",
+      "total": "44.9875",
+      "awardedDd": "7.150",
+      "declaredDd": "9.450",
+      "artisticScores": {
+       "choreography": "11.3750",
+       "performance": "9.4500",
+       "transitions": "17.4000"
+      },
+      "artisticTotal": "38.2250"
+     }
+    },
+    {
+     "rank": 3,
+     "draw": 1,
+     "club": "BARRACUDAS SYNCHRONISED SWIMMING CLUB",
+     "name": "WALKER Penelope",
+     "elements": [
+      {
+       "code": "HYBRID",
+       "dd": "3.000",
+       "marks": ["4.00", "5.00", "4.75", "4.75", "4.00"],
+       "baseMark": true
+      },
+      {
+       "code": "HYBRID",
+       "dd": "1.400",
+       "marks": ["3.75", "4.75", "4.75", "4.25", "4.25"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "1.650",
+       "marks": ["4.00", "4.00", "4.25", "4.50", "4.00"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "2.100",
+       "marks": ["3.75", "4.00", "4.25", "4.25", "4.25"]
+      }
+     ],
+     "artisticImpression": {
+      "choreography": ["5.00", "5.50", "5.00", "5.00", "5.00"],
+      "performance": ["4.50", "4.50", "4.25", "5.25", "4.75"],
+      "transitions": ["5.00", "4.75", "4.75", "5.00", "4.25"]
+     },
+     "printed": {
+      "elementScores": ["0.4500", "1.2367", "1.3475", "1.7500"],
+      "elementsTotal": "4.7842",
+      "total": "42.3092",
+      "awardedDd": "5.650",
+      "declaredDd": "8.150",
+      "artisticScores": {
+       "choreography": "10.5000",
+       "performance": "9.6250",
+       "transitions": "17.4000"
+      },
+      "artisticTotal": "37.5250"
+     }
+    }
+   ]
+  },
+  {
+   "id": "rtn-youth-wa-women-solo-free",
+   "title": "Youth WA Women Solo Free",
+   "source": "booklet",
+   "printed": "2026-12-19T16:30:36",
+   "date": "2026-12-16",
+   "ruleSet": "routines-wa-5-judges",
+   "judges": {
+    "elements": [
+     "Moira NORDEN",
+     "Anna RINGLEROVA",
+     "Dinara IBRAGIMOVA",
+     "Sarah CLARK",
+     "Katrin EGGINBERGER"
+    ],
+    "artisticImpression": [
+     "Kelly SLOLEY",
+     "Lucille PEQUENO",
+     "Kerry NORDEN",
+     "Iva SIMENC",
+     "Jana MCDONNELL"
+    ]
+   },
+   "elementFactors": {
+    "HYBRID": "0.20"
+   },
+   "artisticFactors": {
+    "choreography": "0.70",
+    "performance": "0.70",
+    "transitions": "1.20"
+   },
+   "entries": [
+    {
+     "rank": 1,
+     "draw": 4,
+     "club": "BARRACUDAS SYNCHRONISED SWIMMING CLUB",
+     "name": "PARKER Leila",
+     "elements": [
+      {
+       "code": "HYBRID",
+       "dd": "6.550",
+       "marks": ["5.25", "5.00", "6.00", "6.00", "6.00"],
+       "baseMark": true
+      },
+      {
+       "code": "HYBRID",
+       "dd": "4.500",
+       "marks": ["5.25", "4.75", "5.50", "5.50", "6.00"],
+       "baseMark": true
+      },
+      {
+       "code": "HYBRID",
+       "dd": "5.000",
+       "marks": ["5.25", "5.00", "5.25", "5.50", "5.75"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "2.900",
+       "marks": ["5.25", "4.75", "5.75", "5.75", "5.75"],
+       "baseMark": true
+      }
+     ],
+     "artisticImpression": {
+      "choreography": ["6.00", "5.50", "5.50", "6.25", "6.00"],
+      "performance": ["5.50", "5.25", "5.00", "6.50", "5.75"],
+      "transitions": ["6.50", "5.75", "5.75", "6.25", "5.75"]
+     },
+     "printed": {
+      "elementScores": ["0.5750", "0.5417", "5.3333", "0.5583"],
+      "elementsTotal": "7.0083",
+      "total": "52.1083",
+      "awardedDd": "6.500",
+      "declaredDd": "18.950",
+      "artisticScores": {
+       "choreography": "12.2500",
+       "performance": "11.5500",
+       "transitions": "21.3000"
+      },
+      "artisticTotal": "45.1000"
+     }
+    },
+    {
+     "rank": 2,
+     "draw": 2,
+     "club": "AQUANOVA AQUATIC CLUB",
+     "name": "KRIEL Anais",
+     "elements": [
+      {
+       "code": "HYBRID",
+       "dd": "2.600",
+       "marks": ["5.25", "6.00", "6.00", "5.75", "6.25"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "3.500",
+       "marks": ["5.00", "5.25", "5.50", "5.25", "5.75"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "2.100",
+       "marks": ["4.75", "5.50", "5.50", "6.00", "5.50"],
+       "baseMark": true
+      },
+      {
+       "code": "HYBRID",
+       "dd": "2.450",
+       "marks": ["5.00", "5.00", "5.25", "5.50", "5.50"]
+      }
+     ],
+     "artisticImpression": {
+      "choreography": ["5.50", "5.50", "4.50", "6.00", "5.25"],
+      "performance": ["6.00", "5.75", "5.25", "6.50", "5.50"],
+      "transitions": ["5.50", "5.25", "4.50", "5.75", "4.50"]
+     },
+     "printed": {
+      "elementScores": ["3.0767", "3.7333", "0.5500", "2.5725"],
+      "elementsTotal": "9.9325",
+      "total": "51.6825",
+      "awardedDd": "9.050",
+      "declaredDd": "10.650",
+      "artisticScores": {
+       "choreography": "11.3750",
+       "performance": "12.0750",
+       "transitions": "18.3000"
+      },
+      "artisticTotal": "41.7500"
+     }
+    },
+    {
+     "rank": 3,
+     "draw": 1,
+     "club": "BARRACUDAS SYNCHRONISED SWIMMING CLUB",
+     "name": "SIDAKI Mbali",
+     "elements": [
+      {
+       "code": "HYBRID",
+       "dd": "5.150",
+       "marks": ["5.50", "5.25", "5.50", "5.50", "6.00"],
+       "baseMark": true
+      },
+      {
+       "code": "HYBRID",
+       "dd": "5.250",
+       "marks": ["5.25", "5.00", "5.00", "5.75", "5.50"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "6.050",
+       "marks": ["5.00", "4.75", "5.50", "5.25", "5.75"],
+       "baseMark": true
+      },
+      {
+       "code": "HYBRID",
+       "dd": "3.150",
+       "marks": ["5.25", "5.00", "4.75", "5.50", "5.25"],
+       "baseMark": true
+      }
+     ],
+     "artisticImpression": {
+      "choreography": ["5.75", "6.00", "5.00", "5.50", "6.00"],
+      "performance": ["5.50", "5.25", "5.75", "5.25", "5.50"],
+      "transitions": ["5.75", "5.50", "5.50", "5.50", "5.25"]
+     },
+     "printed": {
+      "elementScores": ["0.5500", "5.5125", "0.5250", "0.5167"],
+      "elementsTotal": "7.1042",
+      "total": "50.3542",
+      "awardedDd": "6.750",
+      "declaredDd": "19.600",
+      "artisticScores": {
+       "choreography": "12.0750",
+       "performance": "11.3750",
+       "transitions": "19.8000"
+      },
+      "artisticTotal": "43.2500"
+     }
+    },
+    {
+     "rank": 4,
+     "draw": 3,
+     "club": "AQUANOVA AQUATIC CLUB",
+     "name": "NEPGEN Zoe",
+     "elements": [
+      {
+       "code": "HYBRID",
+       "dd": "3.450",
+       "marks": ["5.25", "5.25", "5.50", "5.25", "5.50"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "1.650",
+       "marks": ["4.75", "4.75", "5.25", "5.00", "5.25"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "2.450",
+       "marks": ["4.75", "4.75", "4.75", "4.75", "5.00"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "2.950",
+       "marks": ["4.75", "4.50", "4.50", "4.75", "4.75"]
+      }
+     ],
+     "artisticImpression": {
+      "choreography": ["5.75", "5.00", "4.50", "5.50", "4.75"],
+      "performance": ["5.25", "5.00", "4.50", "5.25", "4.50"],
+      "transitions": ["5.75", "4.75", "4.50", "5.50", "4.00"]
+     },
+     "printed": {
+      "elementScores": ["3.6800", "1.6500", "2.3275", "2.7533"],
+      "elementsTotal": "10.4108",
+      "total": "49.1108",
+      "awardedDd": "10.500",
+      "declaredDd": "10.500",
+      "artisticScores": {
+       "choreography": "10.6750",
+       "performance": "10.3250",
+       "transitions": "17.7000"
+      },
+      "artisticTotal": "38.7000"
+     }
+    },
+    {
+     "rank": 5,
+     "draw": 5,
+     "club": "AQUANOVA AQUATIC CLUB",
+     "name": "GONYA Qhamisa",
+     "elements": [
+      {
+       "code": "HYBRID",
+       "dd": "2.150",
+       "marks": ["4.50", "4.50", "4.50", "4.75", "5.25"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "2.150",
+       "marks": ["4.50", "5.00", "4.75", "4.75", "4.75"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "2.200",
+       "marks": ["4.25", "4.75", "4.50", "4.50", "4.50"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "1.800",
+       "marks": ["4.25", "4.25", "4.75", "4.25", "4.50"]
+      }
+     ],
+     "artisticImpression": {
+      "choreography": ["4.50", "5.25", "4.75", "5.00", "4.50"],
+      "performance": ["5.50", "5.50", "5.00", "5.00", "4.50"],
+      "transitions": ["4.25", "5.25", "4.25", "4.75", "3.75"]
+     },
+     "printed": {
+      "elementScores": ["1.9708", "2.0425", "1.9800", "1.5600"],
+      "elementsTotal": "7.5533",
+      "total": "44.2783",
+      "awardedDd": "8.300",
+      "declaredDd": "8.300",
+      "artisticScores": {
+       "choreography": "9.9750",
+       "performance": "10.8500",
+       "transitions": "15.9000"
+      },
+      "artisticTotal": "36.7250"
+     }
+    },
+    {
+     "rank": 6,
+     "draw": 6,
+     "club": "AQUABEAR SWIMMING CLUB",
+     "name": "HIBBERT Jemima",
+     "elements": [
+      {
+       "code": "HYBRID",
+       "dd": "1.450",
+       "marks": ["5.25", "4.75", "4.25", "5.75", "5.50"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "1.500",
+       "marks": ["5.25", "5.00", "5.00", "5.25", "5.00"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "2.600",
+       "marks": ["5.00", "4.25", "4.25", "5.00", "5.00"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "1.350",
+       "marks": ["4.75", "4.50", "4.75", "4.50", "4.50"],
+       "baseMark": true
+      }
+     ],
+     "artisticImpression": {
+      "choreography": ["4.75", "5.00", "4.50", "5.75", "4.25"],
+      "performance": ["5.00", "5.00", "4.50", "5.50", "4.75"],
+      "transitions": ["5.00", "5.00", "5.00", "5.75", "3.75"]
+     },
+     "printed": {
+      "elementScores": ["1.4983", "1.5250", "2.4700", "0.4583"],
+      "elementsTotal": "5.9517",
+      "total": "44.2517",
+      "awardedDd": "6.050",
+      "declaredDd": "6.900",
+      "artisticScores": {
+       "choreography": "9.9750",
+       "performance": "10.3250",
+       "transitions": "18.0000"
+      },
+      "artisticTotal": "38.3000"
+     }
+    }
+   ]
+  },
+  {
+   "id": "rtn-youth-male-men-solo-free",
+   "title": "Youth Male Men Solo Free",
+   "source": "booklet",
+   "printed": "2026-12-19T16:30:37",
+   "date": "2026-12-16",
+   "ruleSet": "routines-wa-5-judges",
+   "judges": {
+    "elements": [
+     "Moira NORDEN",
+     "Anna RINGLEROVA",
+     "Dinara IBRAGIMOVA",
+     "Sarah CLARK",
+     "Katrin EGGINBERGER"
+    ],
+    "artisticImpression": [
+     "Kelly SLOLEY",
+     "Lucille PEQUENO",
+     "Kerry NORDEN",
+     "Iva SIMENC",
+     "Jana MCDONNELL"
+    ]
+   },
+   "elementFactors": {
+    "HYBRID": "0.20"
+   },
+   "artisticFactors": {
+    "choreography": "0.70",
+    "performance": "0.70",
+    "transitions": "1.20"
+   },
+   "entries": [
+    {
+     "rank": 1,
+     "draw": 1,
+     "club": "BARRACUDAS SYNCHRONISED SWIMMING CLUB",
+     "name": "FINCHAM Alasdair J",
+     "elements": [
+      {
+       "code": "HYBRID",
+       "dd": "4.200",
+       "marks": ["5.25", "6.25", "5.50", "5.75", "5.75"],
+       "baseMark": true
+      },
+      {
+       "code": "HYBRID",
+       "dd": "6.250",
+       "marks": ["5.25", "5.75", "5.50", "5.50", "5.50"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "3.750",
+       "marks": ["5.00", "5.00", "4.25", "5.00", "5.00"],
+       "baseMark": true
+      },
+      {
+       "code": "HYBRID",
+       "dd": "3.400",
+       "marks": ["5.00", "5.00", "4.25", "5.00", "5.00"],
+       "baseMark": true
+      }
+     ],
+     "artisticImpression": {
+      "choreography": ["5.00", "5.50", "5.00", "6.00", "5.25"],
+      "performance": ["4.75", "5.00", "4.50", "5.50", "5.00"],
+      "transitions": ["4.75", "5.00", "5.00", "5.75", "4.75"]
+     },
+     "printed": {
+      "elementScores": ["0.5667", "6.8750", "0.5000", "0.5000"],
+      "elementsTotal": "8.4417",
+      "total": "47.4917",
+      "awardedDd": "7.750",
+      "declaredDd": "17.600",
+      "artisticScores": {
+       "choreography": "11.0250",
+       "performance": "10.3250",
+       "transitions": "17.7000"
+      },
+      "artisticTotal": "39.0500"
+     }
+    }
+   ]
+  },
+  {
+   "id": "rtn-junior-wa-women-solo-free",
+   "title": "Junior WA Women Solo Free",
+   "source": "booklet",
+   "printed": "2026-12-19T16:30:37",
+   "date": "2026-12-16",
+   "ruleSet": "routines-wa-5-judges",
+   "judges": {
+    "elements": [
+     "Moira NORDEN",
+     "Anna RINGLEROVA",
+     "Dinara IBRAGIMOVA",
+     "Sarah CLARK",
+     "Katrin EGGINBERGER"
+    ],
+    "artisticImpression": [
+     "Kelly SLOLEY",
+     "Lucille PEQUENO",
+     "Kerry NORDEN",
+     "Iva SIMENC",
+     "Jana MCDONNELL"
+    ]
+   },
+   "elementFactors": {
+    "HYBRID": "0.30",
+    "ChoHY": "5.40"
+   },
+   "artisticFactors": {
+    "choreography": "1.60",
+    "performance": "1.30",
+    "transitions": "2.50"
+   },
+   "entries": [
+    {
+     "rank": 1,
+     "draw": 1,
+     "club": "BARRACUDAS SYNCHRONISED SWIMMING CLUB",
+     "name": "MALAN Jadi",
+     "elements": [
+      {
+       "code": "HYBRID",
+       "dd": "7.500",
+       "marks": ["5.75", "5.50", "6.25", "6.00", "6.25"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "5.550",
+       "marks": ["5.75", "5.00", "5.50", "5.75", "6.00"],
+       "baseMark": true
+      },
+      {
+       "code": "HYBRID",
+       "dd": "6.200",
+       "marks": ["6.00", "5.00", "5.25", "6.25", "6.00"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "6.550",
+       "marks": ["5.75", "5.25", "4.75", "6.00", "5.75"],
+       "baseMark": true
+      },
+      {
+       "code": "ChoHY",
+       "dd": "1.000",
+       "marks": ["5.75", "4.75", "4.50", "5.75", "5.75"]
+      }
+     ],
+     "artisticImpression": {
+      "choreography": ["6.25", "6.00", "6.00", "6.25", "5.75"],
+      "performance": ["6.50", "6.00", "5.50", "6.00", "6.00"],
+      "transitions": ["5.75", "6.25", "6.00", "6.00", "5.75"]
+     },
+     "printed": {
+      "elementScores": ["13.5000", "0.8500", "10.6950", "0.8375", "29.2500"],
+      "elementsTotal": "55.1325",
+      "total": "152.1075",
+      "awardedDd": "15.700",
+      "declaredDd": "26.800",
+      "artisticScores": {
+       "choreography": "29.2000",
+       "performance": "23.4000",
+       "transitions": "44.3750"
+      },
+      "artisticTotal": "96.9750"
+     }
+    },
+    {
+     "rank": 2,
+     "draw": 3,
+     "club": "BARRACUDAS SYNCHRONISED SWIMMING CLUB",
+     "name": "MALAN Kenzie",
+     "elements": [
+      {
+       "code": "HYBRID",
+       "dd": "7.100",
+       "marks": ["6.25", "5.75", "6.25", "6.50", "6.50"],
+       "baseMark": true
+      },
+      {
+       "code": "HYBRID",
+       "dd": "4.650",
+       "marks": ["6.00", "6.00", "5.50", "6.75", "6.25"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "5.700",
+       "marks": ["6.25", "5.25", "5.25", "7.00", "5.75"],
+       "baseMark": true
+      },
+      {
+       "code": "HYBRID",
+       "dd": "3.850",
+       "marks": ["6.25", "5.50", "5.50", "7.00", "6.00"]
+      },
+      {
+       "code": "ChoHY",
+       "dd": "1.000",
+       "marks": ["6.00", "5.25", "5.25", "6.50", "5.75"]
+      }
+     ],
+     "artisticImpression": {
+      "choreography": ["6.75", "5.75", "6.25", "6.75", "5.50"],
+      "performance": ["7.00", "6.25", "6.25", "6.50", "5.75"],
+      "transitions": ["6.25", "6.00", "6.25", "6.50", "5.75"]
+     },
+     "printed": {
+      "elementScores": ["0.9500", "8.4863", "0.8625", "6.8338", "30.6000"],
+      "elementsTotal": "47.7325",
+      "total": "148.6825",
+      "awardedDd": "10.500",
+      "declaredDd": "22.300",
+      "artisticScores": {
+       "choreography": "30.0000",
+       "performance": "24.7000",
+       "transitions": "46.2500"
+      },
+      "artisticTotal": "100.9500"
+     }
+    },
+    {
+     "rank": 3,
+     "draw": 2,
+     "club": "AQUANOVA AQUATIC CLUB",
+     "name": "MTONGANA Oni",
+     "elements": [
+      {
+       "code": "HYBRID",
+       "dd": "4.400",
+       "marks": ["5.50", "5.00", "5.25", "5.75", "5.75"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "3.300",
+       "marks": ["5.25", "4.25", "4.75", "5.25", "5.50"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "3.450",
+       "marks": ["4.75", "4.00", "4.50", "5.50", "5.00"]
+      },
+      {
+       "code": "ChoHY",
+       "dd": "1.000",
+       "marks": ["5.00", "4.25", "4.25", "5.25", "5.25"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "1.500",
+       "marks": ["4.75", "3.75", "4.00", "4.75", "4.75"]
+      }
+     ],
+     "artisticImpression": {
+      "choreography": ["4.50", "5.00", "4.75", "5.00", "5.00"],
+      "performance": ["4.25", "5.25", "5.25", "5.50", "4.50"],
+      "transitions": ["4.50", "5.00", "5.25", "4.75", "4.75"]
+     },
+     "printed": {
+      "elementScores": ["7.2600", "5.0325", "4.9163", "26.1000", "2.0250"],
+      "elementsTotal": "45.3338",
+      "total": "124.6838",
+      "awardedDd": "13.650",
+      "declaredDd": "13.650",
+      "artisticScores": {
+       "choreography": "23.6000",
+       "performance": "19.5000",
+       "transitions": "36.2500"
+      },
+      "artisticTotal": "79.3500"
+     }
+    },
+    {
+     "rank": null,
+     "draw": 4,
+     "club": "AQUABEAR SWIMMING CLUB",
+     "name": "DELL-ROBERTSON Kim",
+     "printed": {
+      "total": "0.0000"
+     },
+     "scratched": true
+    }
+   ]
+  },
+  {
+   "id": "rtn-senior-wa-women-solo-free",
+   "title": "Senior WA Women Solo Free",
+   "source": "booklet",
+   "printed": "2026-12-19T16:30:37",
+   "date": "2026-12-16",
+   "ruleSet": "routines-wa-5-judges",
+   "judges": {
+    "elements": [
+     "Moira NORDEN",
+     "Anna RINGLEROVA",
+     "Dinara IBRAGIMOVA",
+     "Sarah CLARK",
+     "Katrin EGGINBERGER"
+    ],
+    "artisticImpression": [
+     "Kelly SLOLEY",
+     "Lucille PEQUENO",
+     "Kerry NORDEN",
+     "Iva SIMENC",
+     "Jana MCDONNELL"
+    ]
+   },
+   "elementFactors": {
+    "HYBRID": "0.30",
+    "ChoHY": "5.40"
+   },
+   "artisticFactors": {
+    "choreography": "1.60",
+    "performance": "1.30",
+    "transitions": "2.50"
+   },
+   "entries": [
+    {
+     "rank": 1,
+     "draw": 1,
+     "club": "BARRACUDAS SYNCHRONISED SWIMMING CLUB",
+     "name": "VEGTER MAHARAJ Xera",
+     "elements": [
+      {
+       "code": "HYBRID",
+       "dd": "5.200",
+       "marks": ["6.75", "6.00", "6.50", "6.75", "6.75"]
+      },
+      {
+       "code": "ChoHY",
+       "dd": "1.000",
+       "marks": ["6.75", "6.50", "5.50", "6.50", "6.50"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "6.800",
+       "marks": ["6.50", "6.25", "5.25", "6.50", "6.25"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "6.000",
+       "marks": ["6.50", "5.25", "5.00", "6.25", "5.75"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "5.500",
+       "marks": ["6.50", "6.25", "5.25", "6.25", "6.25"],
+       "baseMark": true
+      }
+     ],
+     "artisticImpression": {
+      "choreography": ["6.50", "6.75", "6.50", "7.00", "6.25"],
+      "performance": ["6.75", "6.25", "6.00", "6.25", "6.00"],
+      "transitions": ["6.75", "6.25", "6.25", "6.25", "6.00"]
+     },
+     "printed": {
+      "elementScores": ["10.4000", "35.1000", "12.9200", "10.3500", "0.9375"],
+      "elementsTotal": "69.7075",
+      "total": "172.2325",
+      "awardedDd": "19.500",
+      "declaredDd": "24.500",
+      "artisticScores": {
+       "choreography": "31.6000",
+       "performance": "24.0500",
+       "transitions": "46.8750"
+      },
+      "artisticTotal": "102.5250"
+     }
+    }
+   ]
+  },
+  {
+   "id": "rtn-novice-12-and-under-women-duet-free",
+   "title": "Novice 12 & Under Women Duet Free",
+   "source": "booklet",
+   "printed": "2026-12-19T16:49:34",
+   "date": "2026-12-16",
+   "ruleSet": "routines-wa-5-judges",
+   "judges": {
+    "elements": [
+     "Moira NORDEN",
+     "Dinara IBRAGIMOVA",
+     "Nino GAMZARDIA",
+     "Jana MCDONNELL",
+     "Anna RINGLEROVA"
+    ],
+    "artisticImpression": [
+     "Kelly SLOLEY",
+     "Kerry NORDEN",
+     "Katrin EGGINBERGER",
+     "Lina KAMAL",
+     "Dalia ABDIN"
+    ],
+    "synchronisation": [
+     "Courtney MUSSON",
+     "Lucille PEQUENO"
+    ]
+   },
+   "elementFactors": {
+    "HYBRID": "0.20",
+    "ACRO": "1.10"
+   },
+   "artisticFactors": {
+    "choreography": "0.80",
+    "performance": "0.80",
+    "transitions": "1.30"
+   },
+   "entries": [
+    {
+     "rank": 1,
+     "draw": 1,
+     "club": "AQUABEAR SWIMMING CLUB",
+     "name": "SCHKOLNE Limkhitha / HAYWARD Emily",
+     "elements": [
+      {
+       "code": "HYBRID",
+       "dd": "0.700",
+       "marks": ["4.00", "3.75", "4.50", "4.00", "3.50"],
+       "baseMark": true
+      },
+      {
+       "code": "ACRO",
+       "dd": "0.500",
+       "marks": ["3.75", "3.50", "3.50", "4.00", "5.00"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "1.450",
+       "marks": ["3.75", "3.50", "3.00", "2.75", "3.00"],
+       "baseMark": true
+      },
+      {
+       "code": "HYBRID",
+       "dd": "0.600",
+       "marks": ["4.00", "3.75", "3.75", "3.25", "2.75"]
+      }
+     ],
+     "artisticImpression": {
+      "choreography": ["4.25", "3.75", "4.75", "3.25", "3.00"],
+      "performance": ["3.75", "4.00", "4.00", "3.00", "3.00"],
+      "transitions": ["4.00", "3.50", "4.25", "3.00", "3.00"]
+     },
+     "printed": {
+      "elementScores": ["0.3917", "2.0625", "0.3167", "0.4300"],
+      "elementsTotal": "3.2008",
+      "total": "31.2500",
+      "awardedDd": "2.100",
+      "declaredDd": "3.250",
+      "artisticScores": {
+       "choreography": "9.0000",
+       "performance": "8.6000",
+       "transitions": "13.6500"
+      },
+      "artisticTotal": "31.2500",
+      "syncScores": {
+       "small": "1.3500",
+       "obvious": "10.5000",
+       "major": "3.0000"
+      },
+      "syncDeduction": "3.2008"
+     },
+     "syncErrors": {
+      "small": [14, 13],
+      "obvious": [25, 17],
+      "major": [1, 1]
+     }
+    }
+   ]
+  },
+  {
+   "id": "rtn-novice-13-and-over-women-duet-free",
+   "title": "Novice 13 & Over Women Duet Free",
+   "source": "booklet",
+   "printed": "2026-12-19T16:49:28",
+   "date": "2026-12-16",
+   "ruleSet": "routines-wa-5-judges",
+   "judges": {
+    "elements": [
+     "Moira NORDEN",
+     "Dinara IBRAGIMOVA",
+     "Nino GAMZARDIA",
+     "Jana MCDONNELL",
+     "Anna RINGLEROVA"
+    ],
+    "artisticImpression": [
+     "Kelly SLOLEY",
+     "Kerry NORDEN",
+     "Katrin EGGINBERGER",
+     "Lina KAMAL",
+     "Dalia ABDIN"
+    ],
+    "synchronisation": [
+     "Courtney MUSSON",
+     "Lucille PEQUENO"
+    ]
+   },
+   "elementFactors": {
+    "ACRO": "1.10",
+    "HYBRID": "0.20"
+   },
+   "artisticFactors": {
+    "choreography": "0.80",
+    "performance": "0.80",
+    "transitions": "1.30"
+   },
+   "entries": [
+    {
+     "rank": 1,
+     "draw": 2,
+     "club": "AQUABEAR SWIMMING CLUB",
+     "name": "FISHER Imogen / JACOBS Karlien",
+     "elements": [
+      {
+       "code": "ACRO",
+       "dd": "0.500",
+       "marks": ["5.00", "5.75", "3.50", "4.75", "5.75"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "1.300",
+       "marks": ["4.50", "4.50", "4.75", "4.50", "4.00"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "0.750",
+       "marks": ["4.50", "4.75", "4.25", "3.75", "3.50"],
+       "baseMark": true
+      },
+      {
+       "code": "HYBRID",
+       "dd": "0.600",
+       "marks": ["3.75", "3.50", "3.00", "3.00", "3.00"]
+      }
+     ],
+     "artisticImpression": {
+      "choreography": ["4.50", "4.25", "5.00", "4.25", "3.75"],
+      "performance": ["4.75", "4.25", "4.50", "4.00", "4.50"],
+      "transitions": ["4.25", "4.25", "4.75", "4.00", "4.25"]
+     },
+     "printed": {
+      "elementScores": ["2.8417", "1.1700", "0.4167", "0.3800"],
+      "elementsTotal": "4.8083",
+      "total": "37.5750",
+      "awardedDd": "2.900",
+      "declaredDd": "3.150",
+      "artisticScores": {
+       "choreography": "10.4000",
+       "performance": "10.6000",
+       "transitions": "16.5750"
+      },
+      "artisticTotal": "37.5750",
+      "syncScores": {
+       "small": "1.4000",
+       "obvious": "7.7500",
+       "major": "6.0000"
+      },
+      "syncDeduction": "4.8083"
+     },
+     "syncErrors": {
+      "small": [13, 15],
+      "obvious": [17, 14],
+      "major": [2, 2]
+     }
+    }
+   ]
+  },
+  {
+   "id": "rtn-age-group-12-and-under-women-duet-free",
+   "title": "Age Group 12 & Under Women Duet Free",
+   "source": "booklet",
+   "printed": "2026-12-19T16:30:40",
+   "date": "2026-12-16",
+   "ruleSet": "routines-wa-5-judges",
+   "judges": {
+    "elements": [
+     "Moira NORDEN",
+     "Dinara IBRAGIMOVA",
+     "Nino GAMZARDIA",
+     "Jana MCDONNELL",
+     "Anna RINGLEROVA"
+    ],
+    "artisticImpression": [
+     "Kelly SLOLEY",
+     "Kerry NORDEN",
+     "Katrin EGGINBERGER",
+     "Lina KAMAL",
+     "Dalia ABDIN"
+    ],
+    "synchronisation": [
+     "Courtney MUSSON",
+     "Lucille PEQUENO"
+    ]
+   },
+   "elementFactors": {
+    "HYBRID": "0.20",
+    "ACRO": "1.10"
+   },
+   "artisticFactors": {
+    "choreography": "0.80",
+    "performance": "0.80",
+    "transitions": "1.30"
+   },
+   "entries": [
+    {
+     "rank": 1,
+     "draw": 1,
+     "club": "AQUANOVA AQUATIC CLUB",
+     "name": "BUITENDAG Lacey / DU PLESSIS Ellie",
+     "elements": [
+      {
+       "code": "HYBRID",
+       "dd": "2.950",
+       "marks": ["4.75", "4.25", "5.50", "5.00", "5.00"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "2.000",
+       "marks": ["4.75", "4.50", "5.75", "4.75", "4.50"]
+      },
+      {
+       "code": "ACRO",
+       "dd": "0.900",
+       "marks": ["5.00", "4.00", "7.25", "5.25", "6.50"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "2.500",
+       "marks": ["4.75", "4.50", "4.25", "4.50", "4.75"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "1.450",
+       "marks": ["5.00", "5.00", "5.50", "5.25", "5.00"]
+      }
+     ],
+     "artisticImpression": {
+      "choreography": ["5.50", "5.25", "6.00", "5.50", "5.00"],
+      "performance": ["5.25", "4.50", "5.75", "5.00", "4.25"],
+      "transitions": ["5.00", "4.75", "5.50", "4.75", "4.25"]
+     },
+     "printed": {
+      "elementScores": ["2.9008", "1.8667", "5.5275", "2.2917", "1.4742"],
+      "elementsTotal": "14.0608",
+      "total": "45.0608",
+      "awardedDd": "9.800",
+      "declaredDd": "9.800",
+      "artisticScores": {
+       "choreography": "13.0000",
+       "performance": "11.8000",
+       "transitions": "18.8500"
+      },
+      "artisticTotal": "43.6500",
+      "syncScores": {
+       "small": "3.1500",
+       "obvious": "6.5000",
+       "major": "3.0000"
+      },
+      "syncDeduction": "12.6500"
+     },
+     "syncErrors": {
+      "small": [32, 31],
+      "obvious": [16, 10],
+      "major": [1, 1]
+     }
+    },
+    {
+     "rank": 2,
+     "draw": 2,
+     "club": "BARRACUDAS SYNCHRONISED SWIMMING CLUB",
+     "name": "MASHANDUDZE Matida / WALKER Penelope",
+     "elements": [
+      {
+       "code": "HYBRID",
+       "dd": "0.650",
+       "marks": ["4.50", "3.75", "3.75", "3.50", "3.50"]
+      },
+      {
+       "code": "ACRO",
+       "dd": "0.900",
+       "marks": ["4.50", "5.25", "5.00", "4.50", "5.25"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "1.300",
+       "marks": ["3.75", "4.00", "3.75", "4.00", "3.75"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "1.500",
+       "marks": ["4.00", "3.75", "3.00", "3.50", "3.50"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "1.550",
+       "marks": ["4.25", "3.75", "3.75", "3.00", "3.50"],
+       "baseMark": true
+      }
+     ],
+     "artisticImpression": {
+      "choreography": ["4.75", "4.50", "5.25", "4.50", "4.00"],
+      "performance": ["4.50", "4.25", "5.00", "4.00", "3.75"],
+      "transitions": ["4.25", "4.00", "5.25", "4.50", "4.00"]
+     },
+     "printed": {
+      "elementScores": ["0.4767", "4.8675", "0.9967", "1.0750", "0.3667"],
+      "elementsTotal": "7.7825",
+      "total": "29.7750",
+      "awardedDd": "4.850",
+      "declaredDd": "5.900",
+      "artisticScores": {
+       "choreography": "11.0000",
+       "performance": "10.2000",
+       "transitions": "16.5750"
+      },
+      "artisticTotal": "37.7750",
+      "syncScores": {
+       "small": "1.9000",
+       "obvious": "6.2500",
+       "major": "3.0000"
+      },
+      "syncDeduction": "7.7825"
+     },
+     "penalties": [
+      {
+       "element": 2,
+       "points": "8.00"
+      }
+     ],
+     "syncErrors": {
+      "small": [19, 19],
+      "obvious": [19, 6],
+      "major": [1, 1]
+     }
+    }
+   ]
+  },
+  {
+   "id": "rtn-youth-wa-women-duet-free",
+   "title": "Youth WA Women Duet Free",
+   "source": "booklet",
+   "printed": "2026-12-19T16:30:40",
+   "date": "2026-12-16",
+   "ruleSet": "routines-wa-5-judges",
+   "judges": {
+    "elements": [
+     "Moira NORDEN",
+     "Dinara IBRAGIMOVA",
+     "Nino GAMZARDIA",
+     "Jana MCDONNELL",
+     "Anna RINGLEROVA"
+    ],
+    "artisticImpression": [
+     "Kelly SLOLEY",
+     "Kerry NORDEN",
+     "Katrin EGGINBERGER",
+     "Lina KAMAL",
+     "Dalia ABDIN"
+    ],
+    "synchronisation": [
+     "Courtney MUSSON",
+     "Lucille PEQUENO"
+    ]
+   },
+   "elementFactors": {
+    "HYBRID": "0.20",
+    "ACRO": "1.10"
+   },
+   "artisticFactors": {
+    "choreography": "0.80",
+    "performance": "0.80",
+    "transitions": "1.30"
+   },
+   "entries": [
+    {
+     "rank": 1,
+     "draw": 1,
+     "club": "BARRACUDAS SYNCHRONISED SWIMMING CLUB",
+     "name": "COLEMAN Morgan / PARKER Leila",
+     "elements": [
+      {
+       "code": "HYBRID",
+       "dd": "3.050",
+       "marks": ["4.75", "5.75", "6.25", "5.50", "6.00"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "4.450",
+       "marks": ["5.00", "5.25", "5.25", "5.00", "5.50"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "4.400",
+       "marks": ["5.25", "5.00", "6.00", "4.50", "5.25"],
+       "baseMark": true
+      },
+      {
+       "code": "ACRO",
+       "dd": "1.300",
+       "marks": ["5.50", "6.00", "6.50", "5.75", "6.25"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "5.550",
+       "marks": ["5.00", "5.00", "6.25", "5.25", "5.00"],
+       "baseMark": true
+      }
+     ],
+     "artisticImpression": {
+      "choreography": ["5.75", "6.25", "6.00", "6.50", "6.25"],
+      "performance": ["6.00", "6.00", "6.25", "6.00", "6.00"],
+      "transitions": ["6.00", "6.00", "6.00", "5.75", "5.75"]
+     },
+     "printed": {
+      "elementScores": ["3.5075", "4.5983", "0.5167", "8.5800", "0.5083"],
+      "elementsTotal": "17.7108",
+      "total": "62.9358",
+      "awardedDd": "9.800",
+      "declaredDd": "18.750",
+      "artisticScores": {
+       "choreography": "14.8000",
+       "performance": "14.4000",
+       "transitions": "23.0750"
+      },
+      "artisticTotal": "52.2750",
+      "syncScores": {
+       "small": "3.5500",
+       "obvious": "3.5000",
+       "major": "0.0000"
+      },
+      "syncDeduction": "7.0500"
+     },
+     "syncErrors": {
+      "small": [36, 35],
+      "obvious": [12, 2],
+      "major": [0, 0]
+     }
+    },
+    {
+     "rank": 2,
+     "draw": 2,
+     "club": "AQUABEAR SWIMMING CLUB",
+     "name": "HIBBERT Jemima / YOUNG Emily",
+     "elements": [
+      {
+       "code": "HYBRID",
+       "dd": "0.900",
+       "marks": ["4.75", "3.75", "4.75", "4.00", "4.25"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "1.750",
+       "marks": ["5.00", "3.50", "3.75", "4.00", "4.50"]
+      },
+      {
+       "code": "ACRO",
+       "dd": "0.500",
+       "marks": ["5.00", "6.00", "4.00", "4.50", "5.25"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "1.850",
+       "marks": ["4.50", "4.25", "3.50", "3.50", "4.00"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "1.000",
+       "marks": ["4.50", "4.00", "4.00", "3.00", "3.00"],
+       "baseMark": true
+      }
+     ],
+     "artisticImpression": {
+      "choreography": ["4.75", "4.75", "5.75", "4.50", "4.25"],
+      "performance": ["4.75", "4.75", "5.25", "4.00", "4.25"],
+      "transitions": ["4.75", "4.75", "5.50", "3.75", "4.00"]
+     },
+     "printed": {
+      "elementScores": ["0.7800", "1.4292", "2.7042", "1.4492", "0.3667"],
+      "elementsTotal": "6.7292",
+      "total": "39.7500",
+      "awardedDd": "5.500",
+      "declaredDd": "6.000",
+      "artisticScores": {
+       "choreography": "11.2000",
+       "performance": "11.0000",
+       "transitions": "17.5500"
+      },
+      "artisticTotal": "39.7500",
+      "syncScores": {
+       "small": "2.6500",
+       "obvious": "3.7500",
+       "major": "9.0000"
+      },
+      "syncDeduction": "6.7292"
+     },
+     "syncErrors": {
+      "small": [25, 28],
+      "obvious": [8, 7],
+      "major": [3, 3]
+     }
+    }
+   ]
+  },
+  {
+   "id": "rtn-junior-wa-women-duet-free",
+   "title": "Junior WA Women Duet Free",
+   "source": "booklet",
+   "printed": "2026-12-19T16:30:41",
+   "date": "2026-12-16",
+   "ruleSet": "routines-wa-5-judges",
+   "judges": {
+    "elements": [
+     "Moira NORDEN",
+     "Dinara IBRAGIMOVA",
+     "Nino GAMZARDIA",
+     "Jana MCDONNELL",
+     "Anna RINGLEROVA"
+    ],
+    "artisticImpression": [
+     "Kelly SLOLEY",
+     "Kerry NORDEN",
+     "Katrin EGGINBERGER",
+     "Lina KAMAL",
+     "Dalia ABDIN"
+    ],
+    "synchronisation": [
+     "Courtney MUSSON",
+     "Lucille PEQUENO"
+    ]
+   },
+   "elementFactors": {
+    "ACRO": "1.30",
+    "HYBRID": "0.30"
+   },
+   "artisticFactors": {
+    "choreography": "1.50",
+    "performance": "1.60",
+    "transitions": "2.60"
+   },
+   "entries": [
+    {
+     "rank": 1,
+     "draw": 2,
+     "club": "BARRACUDAS SYNCHRONISED SWIMMING CLUB",
+     "name": "WILLIAMS Fatima / GRAHAM Carys",
+     "elements": [
+      {
+       "code": "ACRO",
+       "dd": "2.200",
+       "marks": ["5.50", "6.25", "5.75", "6.00", "6.25"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "3.850",
+       "marks": ["5.25", "5.00", "5.50", "5.50", "5.25"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "3.350",
+       "marks": ["5.25", "7.00", "4.75", "5.50", "4.75"]
+      },
+      {
+       "code": "ACRO",
+       "dd": "0.300",
+       "marks": ["5.50", "5.50", "6.75", "5.25", "6.75"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "3.000",
+       "marks": ["5.00", "6.00", "5.00", "5.00", "5.25"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "3.100",
+       "marks": ["4.75", "5.75", "4.75", "5.00", "5.00"]
+      }
+     ],
+     "artisticImpression": {
+      "choreography": ["5.50", "5.25", "6.00", "6.50", "6.00"],
+      "performance": ["5.75", "5.25", "5.75", "5.75", "5.25"],
+      "transitions": ["5.50", "5.25", "5.75", "6.00", "5.50"]
+     },
+     "printed": {
+      "elementScores": ["17.1600", "6.1600", "5.1925", "2.3075", "4.5750", "4.5725"],
+      "elementsTotal": "39.9675",
+      "total": "129.0175",
+      "awardedDd": "15.800",
+      "declaredDd": "15.800",
+      "artisticScores": {
+       "choreography": "26.2500",
+       "performance": "26.8000",
+       "transitions": "43.5500"
+      },
+      "artisticTotal": "96.6000",
+      "syncScores": {
+       "small": "3.8000",
+       "obvious": "3.7500",
+       "major": "0.0000"
+      },
+      "syncDeduction": "7.5500"
+     },
+     "syncErrors": {
+      "small": [36, 40],
+      "obvious": [12, 3],
+      "major": [0, 0]
+     }
+    },
+    {
+     "rank": 2,
+     "draw": 1,
+     "club": "AQUANOVA AQUATIC CLUB",
+     "name": "BERNDT Olivia / BUITENDAG Tori",
+     "elements": [
+      {
+       "code": "HYBRID",
+       "dd": "5.350",
+       "marks": ["5.50", "6.00", "5.25", "5.00", "5.75"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "3.950",
+       "marks": ["5.25", "6.25", "4.75", "5.25", "5.50"],
+       "baseMark": true
+      },
+      {
+       "code": "ACRO",
+       "dd": "1.100",
+       "marks": ["5.50", "7.25", "7.00", "6.25", "6.50"]
+      },
+      {
+       "code": "ACRO",
+       "dd": "0.700",
+       "marks": ["5.75", "8.00", "6.75", "5.75", "7.25"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "4.050",
+       "marks": ["5.25", "5.75", "5.00", "4.75", "5.00"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "4.050",
+       "marks": ["5.50", "5.25", "5.00", "4.50", "4.75"],
+       "baseMark": true
+      }
+     ],
+     "artisticImpression": {
+      "choreography": ["6.00", "6.25", "6.25", "5.75", "5.75"],
+      "performance": ["6.00", "5.75", "6.25", "5.50", "5.50"],
+      "transitions": ["5.75", "6.25", "6.00", "5.75", "5.50"]
+     },
+     "printed": {
+      "elementScores": ["8.8275", "0.8000", "9.4142", "5.9908", "6.1763", "0.7500"],
+      "elementsTotal": "31.9588",
+      "total": "110.9088",
+      "awardedDd": "12.200",
+      "declaredDd": "19.200",
+      "artisticScores": {
+       "choreography": "27.0000",
+       "performance": "27.6000",
+       "transitions": "45.5000"
+      },
+      "artisticTotal": "100.1000",
+      "syncScores": {
+       "small": "4.1500",
+       "obvious": "9.0000",
+       "major": "0.0000"
+      },
+      "syncDeduction": "13.1500"
+     },
+     "penalties": [
+      {
+       "element": 0,
+       "points": "8.00"
+      }
+     ],
+     "syncErrors": {
+      "small": [39, 44],
+      "obvious": [27, 9],
+      "major": [0, 0]
+     }
+    }
+   ]
+  },
+  {
+   "id": "rtn-senior-wa-women-duet-free",
+   "title": "Senior WA Women Duet Free",
+   "source": "booklet",
+   "printed": "2026-12-19T16:30:41",
+   "date": "2026-12-16",
+   "ruleSet": "routines-wa-5-judges",
+   "judges": {
+    "elements": [
+     "Moira NORDEN",
+     "Dinara IBRAGIMOVA",
+     "Nino GAMZARDIA",
+     "Jana MCDONNELL",
+     "Anna RINGLEROVA"
+    ],
+    "artisticImpression": [
+     "Kelly SLOLEY",
+     "Kerry NORDEN",
+     "Katrin EGGINBERGER",
+     "Lina KAMAL",
+     "Dalia ABDIN"
+    ],
+    "synchronisation": [
+     "Courtney MUSSON",
+     "Lucille PEQUENO"
+    ]
+   },
+   "elementFactors": {
+    "ACRO": "1.30",
+    "HYBRID": "0.30"
+   },
+   "artisticFactors": {
+    "choreography": "1.50",
+    "performance": "1.60",
+    "transitions": "2.60"
+   },
+   "entries": [
+    {
+     "rank": 1,
+     "draw": 1,
+     "club": "BARRACUDAS SYNCHRONISED SWIMMING CLUB",
+     "name": "MALAN Jadi / MALAN Kenzie",
+     "elements": [
+      {
+       "code": "ACRO",
+       "dd": "1.100",
+       "marks": ["6.25", "7.75", "8.50", "7.50", "7.50"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "8.100",
+       "marks": ["5.75", "6.50", "6.75", "5.75", "6.25"],
+       "baseMark": true
+      },
+      {
+       "code": "HYBRID",
+       "dd": "4.850",
+       "marks": ["5.75", "6.25", "6.50", "5.25", "6.00"]
+      },
+      {
+       "code": "ACRO",
+       "dd": "1.100",
+       "marks": ["5.50", "5.50", "5.50", "6.00", "6.00"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "6.100",
+       "marks": ["5.75", "5.75", "6.00", "5.25", "5.25"],
+       "baseMark": true
+      },
+      {
+       "code": "HYBRID",
+       "dd": "3.750",
+       "marks": ["5.25", "5.50", "4.75", "5.00", "5.00"]
+      }
+     ],
+     "artisticImpression": {
+      "choreography": ["6.50", "6.25", "6.75", "7.00", "6.25"],
+      "performance": ["6.25", "5.75", "6.50", "6.75", "6.00"],
+      "transitions": ["6.50", "6.25", "6.50", "6.50", "6.00"]
+     },
+     "printed": {
+      "elementScores": ["10.8442", "0.9250", "8.7300", "8.1033", "0.8375", "5.7188"],
+      "elementsTotal": "35.1588",
+      "total": "135.8588",
+      "awardedDd": "11.800",
+      "declaredDd": "25.000",
+      "artisticScores": {
+       "choreography": "29.2500",
+       "performance": "30.0000",
+       "transitions": "50.0500"
+      },
+      "artisticTotal": "109.3000",
+      "syncScores": {
+       "small": "3.6000",
+       "obvious": "5.0000",
+       "major": "0.0000"
+      },
+      "syncDeduction": "8.6000"
+     },
+     "syncErrors": {
+      "small": [35, 37],
+      "obvious": [13, 7],
+      "major": [0, 0]
+     }
+    }
+   ]
+  },
+  {
+   "id": "rtn-youth-wa-team-free",
+   "title": "Youth WA Team Free",
+   "source": "booklet",
+   "printed": "2026-12-19T16:30:42",
+   "date": "2026-12-16",
+   "ruleSet": "routines-wa-5-judges",
+   "judges": {
+    "elements": [
+     "Moira NORDEN",
+     "Lucille PEQUENO",
+     "Dinara IBRAGIMOVA",
+     "Nino GAMZARDIA",
+     "Lina KAMAL"
+    ],
+    "artisticImpression": [
+     "Kelly SLOLEY",
+     "Sarah CLARK",
+     "Kerry NORDEN",
+     "Katrin EGGINBERGER",
+     "Dalia ABDIN"
+    ],
+    "synchronisation": [
+     "Emma MANNERS-WOOD",
+     "Leilani TORRES"
+    ]
+   },
+   "elementFactors": {
+    "ACRO": "0.40",
+    "HYBRID": "0.15"
+   },
+   "artisticFactors": {
+    "choreography": "0.80",
+    "performance": "0.80",
+    "transitions": "1.30"
+   },
+   "entries": [
+    {
+     "rank": 1,
+     "draw": 2,
+     "club": "BARRACUDAS SYNCHRONISED SWIMMING CLUB",
+     "name": "BARRACUDAS SYNCHRONISED SWIMMING CLUB",
+     "elements": [
+      {
+       "code": "ACRO",
+       "dd": "2.150",
+       "marks": ["5.25", "5.00", "4.00", "6.50", "5.25"]
+      },
+      {
+       "code": "ACRO",
+       "dd": "2.375",
+       "marks": ["5.00", "5.25", "4.50", "4.00", "4.50"],
+       "baseMark": true
+      },
+      {
+       "code": "HYBRID",
+       "dd": "5.200",
+       "marks": ["4.50", "5.25", "4.50", "5.25", "5.00"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "3.000",
+       "marks": ["4.75", "5.50", "5.00", "5.00", "5.25"],
+       "baseMark": true
+      },
+      {
+       "code": "HYBRID",
+       "dd": "5.250",
+       "marks": ["5.00", "5.00", "4.50", "5.00", "5.00"]
+      },
+      {
+       "code": "ACRO",
+       "dd": "1.425",
+       "marks": ["5.50", "5.00", "4.00", "4.00", "4.50"],
+       "baseMark": true
+      },
+      {
+       "code": "HYBRID",
+       "dd": "3.200",
+       "marks": ["4.50", "5.50", "4.25", "4.50", "4.75"],
+       "baseMark": true
+      }
+     ],
+     "artisticImpression": {
+      "choreography": ["5.75", "6.25", "6.00", "5.50", "5.75"],
+      "performance": ["5.50", "5.75", "5.75", "5.50", "5.75"],
+      "transitions": ["5.75", "6.00", "5.75", "5.25", "6.00"]
+     },
+     "printed": {
+      "elementScores": ["4.4433", "0.9333", "3.8350", "0.3813", "3.9375", "0.9000", "0.3438"],
+      "elementsTotal": "14.7742",
+      "total": "52.9742",
+      "awardedDd": "14.600",
+      "declaredDd": "22.600",
+      "artisticScores": {
+       "choreography": "14.0000",
+       "performance": "13.6000",
+       "transitions": "22.7500"
+      },
+      "artisticTotal": "50.3500",
+      "syncScores": {
+       "small": "2.4000",
+       "obvious": "7.7500",
+       "major": "0.0000"
+      },
+      "syncDeduction": "10.1500"
+     },
+     "penalties": [
+      {
+       "element": 1,
+       "points": "2.0"
+      }
+     ],
+     "syncErrors": {
+      "small": [20, 28],
+      "obvious": [15, 16],
+      "major": [0, 0]
+     },
+     "members": [
+      "COLEMAN Morgan",
+      "FINCHAM Alasdair J",
+      "PARKER Leila",
+      "SIDAKI Mbali"
+     ]
+    },
+    {
+     "rank": 2,
+     "draw": 1,
+     "club": "AQUANOVA AQUATIC CLUB",
+     "name": "AQUANOVA AQUATIC CLUB",
+     "elements": [
+      {
+       "code": "ACRO",
+       "dd": "1.500",
+       "marks": ["5.25", "5.25", "6.00", "6.75", "5.25"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "2.850",
+       "marks": ["5.00", "5.00", "5.50", "4.75", "4.50"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "2.300",
+       "marks": ["4.75", "4.50", "5.25", "4.75", "4.50"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "1.600",
+       "marks": ["4.75", "4.75", "4.75", "4.50", "4.00"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "1.650",
+       "marks": ["4.50", "5.25", "4.75", "5.00", "4.25"]
+      },
+      {
+       "code": "ACRO",
+       "dd": "1.575",
+       "marks": ["4.75", "4.75", "5.75", "5.00", "4.75"]
+      },
+      {
+       "code": "ACRO",
+       "dd": "1.425",
+       "marks": ["5.25", "5.00", "5.75", "6.75", "4.00"]
+      }
+     ],
+     "artisticImpression": {
+      "choreography": ["4.75", "5.75", "5.00", "5.00", "5.00"],
+      "performance": ["5.00", "5.00", "5.25", "4.75", "4.75"],
+      "transitions": ["5.25", "5.25", "4.75", "4.75", "4.75"]
+     },
+     "printed": {
+      "elementScores": ["3.3000", "2.1019", "1.6100", "1.1200", "1.1756", "3.0450", "3.0400"],
+      "elementsTotal": "15.3925",
+      "total": "41.4750",
+      "awardedDd": "12.900",
+      "declaredDd": "12.900",
+      "artisticScores": {
+       "choreography": "12.0000",
+       "performance": "11.8000",
+       "transitions": "19.1750"
+      },
+      "artisticTotal": "42.9750",
+      "syncScores": {
+       "small": "3.0000",
+       "obvious": "16.2500",
+       "major": "0.0000"
+      },
+      "syncDeduction": "15.3925"
+     },
+     "penalties": [
+      {
+       "element": 1,
+       "points": "1.5"
+      }
+     ],
+     "syncErrors": {
+      "small": [34, 26],
+      "obvious": [34, 31],
+      "major": [0, 0]
+     },
+     "members": [
+      "BUITENDAG Lacey",
+      "DU PLESSIS Ellie",
+      "GONYA Qhamisa",
+      "KRIEL Anais",
+      "NEPGEN Zoe"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rtn-senior-wa-team-free",
+   "title": "Senior WA Team Free",
+   "source": "booklet",
+   "printed": "2026-12-19T16:30:43",
+   "date": "2026-12-16",
+   "ruleSet": "routines-wa-5-judges",
+   "judges": {
+    "elements": [
+     "Moira NORDEN",
+     "Lucille PEQUENO",
+     "Dinara IBRAGIMOVA",
+     "Nino GAMZARDIA",
+     "Lina KAMAL"
+    ],
+    "artisticImpression": [
+     "Kelly SLOLEY",
+     "Sarah CLARK",
+     "Kerry NORDEN",
+     "Katrin EGGINBERGER",
+     "Dalia ABDIN"
+    ],
+    "synchronisation": [
+     "Emma MANNERS-WOOD",
+     "Leilani TORRES"
+    ]
+   },
+   "elementFactors": {
+    "HYBRID": "0.20",
+    "ACRO": "0.60"
+   },
+   "artisticFactors": {
+    "choreography": "1.40",
+    "performance": "1.50",
+    "transitions": "2.40"
+   },
+   "entries": [
+    {
+     "rank": 1,
+     "draw": 1,
+     "club": "AQUANOVA AQUATIC CLUB",
+     "name": "AQUANOVA AQUATIC CLUB",
+     "elements": [
+      {
+       "code": "HYBRID",
+       "dd": "4.100",
+       "marks": ["5.25", "5.25", "6.00", "5.75", "5.50"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "2.050",
+       "marks": ["5.25", "5.00", "5.50", "5.50", "5.50"]
+      },
+      {
+       "code": "ACRO",
+       "dd": "2.000",
+       "marks": ["5.00", "5.50", "3.75", "4.75", "6.00"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "4.100",
+       "marks": ["5.00", "5.50", "4.00", "5.50", "4.75"]
+      },
+      {
+       "code": "ACRO",
+       "dd": "1.650",
+       "marks": ["4.75", "5.25", "4.75", "4.25", "4.50"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "2.790",
+       "marks": ["5.00", "5.00", "4.75", "4.00", "4.50"]
+      },
+      {
+       "code": "ACRO",
+       "dd": "1.425",
+       "marks": ["5.50", "5.50", "5.00", "4.25", "5.00"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "2.650",
+       "marks": ["5.00", "5.50", "5.25", "4.75", "4.75"]
+      }
+     ],
+     "artisticImpression": {
+      "choreography": ["5.75", "6.00", "6.50", "6.25", "6.00"],
+      "performance": ["5.50", "5.50", "6.50", "6.00", "5.75"],
+      "transitions": ["5.00", "5.75", "6.25", "6.00", "6.00"]
+     },
+     "printed": {
+      "elementScores": ["4.5100", "2.2208", "6.1000", "4.1683", "4.6200", "2.6505", "4.4175", "2.6500"],
+      "elementsTotal": "31.3372",
+      "total": "113.7622",
+      "awardedDd": "20.765",
+      "declaredDd": "20.765",
+      "artisticScores": {
+       "choreography": "25.5500",
+       "performance": "25.8750",
+       "transitions": "42.6000"
+      },
+      "artisticTotal": "94.0250",
+      "syncScores": {
+       "small": "3.3500",
+       "obvious": "7.2500",
+       "major": "0.0000"
+      },
+      "syncDeduction": "10.6000"
+     },
+     "penalties": [
+      {
+       "element": 1,
+       "points": "1.0"
+      }
+     ],
+     "syncErrors": {
+      "small": [34, 33],
+      "obvious": [19, 10],
+      "major": [0, 0]
+     },
+     "members": [
+      "BERNDT Olivia",
+      "BUITENDAG Tori",
+      "MTONGANA Oni",
+      "SAM Mischka",
+      "STERLING Mackenzie",
+      "VINE Marin"
+     ]
+    },
+    {
+     "rank": 2,
+     "draw": 2,
+     "club": "BARRACUDAS SYNCHRONISED SWIMMING CLUB",
+     "name": "BARRACUDAS SYNCHRONISED SWIMMING CLUB",
+     "elements": [
+      {
+       "code": "ACRO",
+       "dd": "2.000",
+       "marks": ["5.75", "6.00", "6.50", "6.50", "6.75"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "4.850",
+       "marks": ["5.25", "5.50", "5.75", "5.00", "5.00"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "2.600",
+       "marks": ["5.75", "5.75", "5.50", "5.25", "5.25"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "5.060",
+       "marks": ["5.50", "6.00", "5.00", "4.75", "4.75"],
+       "baseMark": true
+      },
+      {
+       "code": "ACRO",
+       "dd": "1.912",
+       "marks": ["4.75", "5.50", "3.75", "4.75", "6.50"],
+       "baseMark": true
+      },
+      {
+       "code": "ACRO",
+       "dd": "2.125",
+       "marks": ["4.50", "5.75", "4.75", "4.75", "4.75"]
+      },
+      {
+       "code": "HYBRID",
+       "dd": "4.400",
+       "marks": ["5.00", "5.75", "5.00", "5.00", "5.00"],
+       "baseMark": true
+      },
+      {
+       "code": "HYBRID",
+       "dd": "7.100",
+       "marks": ["4.75", "6.00", "4.75", "4.25", "4.50"],
+       "baseMark": true
+      }
+     ],
+     "artisticImpression": {
+      "choreography": ["6.00", "6.50", "6.00", "6.50", "6.50"],
+      "performance": ["5.50", "5.75", "6.00", "6.25", "6.00"],
+      "transitions": ["5.50", "6.00", "6.00", "6.25", "6.25"]
+     },
+     "printed": {
+      "elementScores": ["7.6000", "5.0925", "2.8600", "0.5083", "1.5000", "6.0563", "0.5000", "0.4667"],
+      "elementsTotal": "24.5838",
+      "total": "109.0588",
+      "awardedDd": "13.575",
+      "declaredDd": "30.047",
+      "artisticScores": {
+       "choreography": "26.6000",
+       "performance": "26.6250",
+       "transitions": "43.8000"
+      },
+      "artisticTotal": "97.0250",
+      "syncScores": {
+       "small": "3.0500",
+       "obvious": "8.5000",
+       "major": "0.0000"
+      },
+      "syncDeduction": "11.5500"
+     },
+     "penalties": [
+      {
+       "element": 1,
+       "points": "1.00"
+      }
+     ],
+     "syncErrors": {
+      "small": [24, 37],
+      "obvious": [21, 13],
+      "major": [0, 0]
+     },
+     "members": [
+      "AZRAN Jordana",
+      "GRAHAM Carys",
+      "MALAN Jadi",
+      "SCHENK Rebecca",
+      "VEGTER MAHARAJ Xera",
+      "WILLIAMS Fatima",
+      "MALAN Kenzie [R]"
+     ]
+    }
+   ]
+  }
+ ]
+}
