@@ -63,6 +63,14 @@ test("sync deductions stop at the elements score, penalties do not", () => {
   assert.equal(s.totalExact.toFixed(4), "37.0000");
 });
 
+test("a failed acrobatic gets base mark 0.1 in a duet (pair) and 0.5 in a team", () => {
+  const entry = routine("x", "5", "2", "5", "5", { elements: [{ code: "ACRO", dd: "1.5", baseMark: true, marks: five("5") }] });
+  const awarded = (acrobatics?: "pair" | "team") => scoreRoutine(entry, { ...event, elementFactors: { ACRO: "1.0" }, acrobatics }, rules).awardedDd.toFixed(3);
+  assert.equal(awarded("pair"), "0.100");
+  assert.equal(awarded("team"), "0.500");
+  assert.throws(() => awarded(), ScoringError);
+});
+
 test("penalties cannot take a routine below 0", () => {
   assert.equal(scoreRoutine(routine("x", "1", "1", "0", "0", { penalties: [{ points: "50" }] }), event, rules).totalExact.toFixed(4), "0.0000");
 });

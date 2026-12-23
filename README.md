@@ -6,9 +6,9 @@ done; Masters and championship ranking follow. TypeScript, no dependencies, runs
 
     npm test                  # unit tests, NAG 2026 regression, server end-to-end
     npm run verify:nag2026    # side-by-side report vs the printed ISS sheets
-    npm run demo              # figures prototype with the NAG 2026 events loaded
+    npm run demo              # scoring prototype with the NAG 2026 events loaded
 
-## Figures prototype (judge tablets + chief recorder)
+## Prototype (judge tablets + chief recorder)
 
 Run on the laptop: `npm run demo` (NAG 2026 events, no marks yet) or
 `node server/main.ts --data data --seed-nag2026 --with-marks` (all printed marks
@@ -39,6 +39,32 @@ Data lives in `data/state.json` (rewritten atomically on every change) and
 `npm run simulate http://<laptop>:8080` runs one simulated tablet per figure and seat
 (21 for the four NAG events) over a network that drops 30% of requests, publishes,
 and checks every published total against the ISS printouts.
+`node scripts/simulate-routines.ts http://<laptop>:8080` does the same for every
+technical and free routine event, on every printed value.
+
+### Routines
+
+Tablets log in to a panel seat, each person with their own PIN. A seat fills in one
+card per routine; the draft is saved on the tablet at every tap and can be changed
+until "Send", after which only the chief recorder can change it, with a reason.
+
+- **Elements**: one mark per element, in quarter points.
+- **Artistic Impression**: Choreography & Musicality, Performance, Transitions.
+- **Synchronisation** (duets and teams): tap for each small, obvious or major error.
+  One total per routine per judge, as ISS prints it.
+- **Difficulty**: each of the three controllers confirms each element or gives it the base
+  mark, on their own card. An element gets the base mark when at least 2 of them say so
+  (`baseMarkVotes` in the rule set; Courtney Musson, 2026-12-23).
+
+On the recorder screen, click a mark to correct it, or a judge's button to enter a whole
+card (for example from paper). `AVG` uses the average of the other judges, and a seat
+with no judge does that by itself. A missing difficulty controller is entered as "No
+decision"; the other two must then agree for a base mark, and with fewer than two
+decisions the event can't be published. If a tablet's card arrives after the recorder entered marks for that judge,
+the recorder's marks stay and any difference goes in the audit trail.
+
+Events, coach cards and panels still come from the test data; there is no setup screen yet.
+The rules for routines are in `server/routine-event.ts`.
 
 ### https on the pool network (do once)
 
@@ -87,7 +113,8 @@ NAG 2026 booklet matches (`npm run verify:nag2026`).
 
 1. Element = middle 3 of 5 marks averaged x DD x element factor. If the technical
    controllers do not confirm the element, the base mark replaces the DD
-   (`baseMark: true`): 0 for a TRE, 0.5 for a hybrid or acrobatic.
+   (`baseMark: true`): 0 for a TRE, 0.5 for a hybrid or team
+   acrobatic, 0.1 for a pair acrobatic (duets; confirmed by Courtney Musson).
 2. Artistic Impression component = middle 3 of 5 averaged x 3 x component factor.
 3. Synchronisation = average of the 2 judges' error counts x 0.1 / 0.5 / 3.0. The
    deduction stops at the elements score, so it can cancel the elements but never
@@ -125,8 +152,6 @@ official booklet, plus the senior tech solo sheet as printed before its correcti
 (photo 15). That correction happened because one judge's quarter points had been
 rounded to one decimal (6.25 as 6.3); the engine refuses such marks. Two sheets hold
 marks that are not quarter points, so they set `markStep` to be re-scored as printed.
-In the Youth mixed duet, one acrobatic has a base mark of 0.1 instead of 0.5
-(`baseMarkDd`); whether that was right is an open question.
 
 ## Entry status
 
