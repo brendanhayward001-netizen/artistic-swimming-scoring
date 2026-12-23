@@ -93,6 +93,7 @@ async function api(store: Store, req: IncomingMessage, res: ServerResponse, url:
     case "POST /api/recorder/penalty": store.addPenalty(store.auth(token, "recorder"), body); return send(res, 200, { ok: true });
     case "POST /api/recorder/penalty/remove": store.removePenalty(store.auth(token, "recorder"), body); return send(res, 200, { ok: true });
     case "POST /api/recorder/entry-status": store.setEntryStatus(store.auth(token, "recorder"), body); return send(res, 200, { ok: true });
+    case "POST /api/recorder/reset-pin": store.resetJudgePin(store.auth(token, "recorder"), body); return send(res, 200, { ok: true });
     case "POST /api/recorder/publish": return send(res, 200, { version: store.publish(store.auth(token, "recorder"), body) });
     case "GET /api/public/index": return send(res, 200, store.publicIndex());
     case "GET /api/public/sheet": {

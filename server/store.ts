@@ -5,7 +5,7 @@
 
 import { readFileSync, writeFileSync, renameSync, appendFileSync, existsSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
-import { randomUUID } from "node:crypto";
+import { randomUUID, randomInt } from "node:crypto";
 import { Q, RULE_SETS, scoreEvent, scoreFigure, ScoringError } from "../src/index.ts";
 import type { FigureDef, FiguresEntryInput } from "../src/index.ts";
 
@@ -63,7 +63,8 @@ export interface PublishedVersion { version: number; publishedAt: string; publis
 
 export interface State {
   competition: { name: string; venue: string };
-  judgePin: string;
+  /** Each judge's own PIN, keyed by judgeKey(name). A judge keeps the same PIN across events. */
+  judgePins: Record<string, string>;
   recorderPin: string;
   events: FiguresEvent[];
   marks: Record<string, MarkRec>;
@@ -128,7 +129,10 @@ export class Store {
     this.auditFile = join(dataDir, "audit.jsonl");
     this.state = existsSync(this.file)
       ? JSON.parse(readFileSync(this.file, "utf8"))
-      : { competition: { name: "New competition", venue: "" }, judgePin: "0000", recorderPin: "1234", events: [], marks: {}, audit: [], sessions: {}, seq: 0, rev: 0 };
+      : { competition: { name: "New competition", venue: "" }, judgePins: {}, recorderPin: "1234", events: [], marks: {}, audit: [], sessions: {}, seq: 0, rev: 0 };
+    delete (this.state as any).judgePin; // shared PIN from the first prototype
+    this.state.judgePins ??= {};
+    if (this.ensureJudgePins()) this.save();
   }
 
   save() {
@@ -184,17 +188,45 @@ export class Store {
       if (!name) throw new StoreError("enter your name");
       session = { token: randomUUID(), role: "recorder", name, device, createdAt: now(), lastSeen: now() };
     } else if (body.role === "judge") {
-      if (String(body.pin) !== s.judgePin) throw new StoreError("wrong PIN", 401);
       const ev = this.event(body.eventId);
       const seat = Number(body.seat);
       if (!(seat >= 1 && seat <= this.rules(ev).judges)) throw new StoreError("choose a judge seat");
-      const name = ev.judges[seat - 1] || `Judge ${seat}`;
+      const name = ev.judges[seat - 1];
+      if (!name) throw new StoreError("no judge is assigned to that seat yet");
+      const pin = s.judgePins[judgeKey(name)];
+      if (!pin || String(body.pin ?? "").trim() !== pin) throw new StoreError(`wrong PIN for ${name}`, 401);
       session = { token: randomUUID(), role: "judge", name, eventId: ev.id, seat, device, createdAt: now(), lastSeen: now() };
     } else throw new StoreError("unknown role");
     s.sessions[session.token] = session;
     this.log({ who: session.name, action: "login", eventId: session.eventId, detail: session.role === "judge" ? `Judge J${session.seat} logged in (${device})` : `Recorder logged in (${device})` });
     this.save();
     return session;
+  }
+
+  /** Give every judge on any panel a PIN of their own. Returns true if any were added. */
+  ensureJudgePins() {
+    let added = false;
+    const used = new Set(Object.values(this.state.judgePins));
+    for (const name of this.state.events.flatMap((ev) => ev.judges)) {
+      const k = judgeKey(name);
+      if (!name || this.state.judgePins[k]) continue;
+      this.state.judgePins[k] = newPin(used);
+      used.add(this.state.judgePins[k]);
+      added = true;
+    }
+    return added;
+  }
+
+  resetJudgePin(sess: Session, b: { judge: string; reason: string }) {
+    const reason = requireReason(b.reason);
+    const k = judgeKey(String(b.judge ?? ""));
+    if (!this.state.judgePins[k]) throw new StoreError("no such judge", 404);
+    const used = new Set(Object.values(this.state.judgePins));
+    this.state.judgePins[k] = newPin(used);
+    // Log out that judge's tablets: the old PIN might be known to someone else.
+    for (const [t, x] of Object.entries(this.state.sessions)) if (x.role === "judge" && judgeKey(x.name) === k) delete this.state.sessions[t];
+    this.log({ who: sess.name, action: "reset-pin", detail: `New PIN issued to judge ${b.judge}; their tablets were logged out`, reason });
+    this.save();
   }
 
   auth(token: string | undefined, role: Session["role"]) {
@@ -389,7 +421,7 @@ export class Store {
     return {
       rev: s.rev,
       competition: s.competition,
-      judgePin: s.judgePin,
+      judges: [...new Set(s.events.flatMap((ev) => ev.judges).filter(Boolean))].sort().map((name) => ({ name, pin: s.judgePins[judgeKey(name)] ?? null })),
       events: s.events.map((ev) => this.view(ev)),
       tablets: Object.values(s.sessions).filter((x) => x.role === "judge").map(({ token, ...x }) => ({ ...x, online: Date.parse(x.lastSeen) > cutoff })),
       audit: s.audit.filter((a) => a.action !== "login").slice(-300).reverse(),
@@ -409,6 +441,12 @@ export class Store {
     if (!v) throw new StoreError("not published yet", 404);
     return { version: v.version, publishedAt: v.publishedAt, publishedBy: v.publishedBy, note: v.note, latestVersion: ev.versions.at(-1)!.version, ...v.sheet };
   }
+}
+
+export const judgeKey = (name: string) => name.trim().replace(/\s+/g, " ").toUpperCase();
+
+function newPin(used: Set<string>) {
+  for (;;) { const p = String(randomInt(0, 10000)).padStart(4, "0"); if (!used.has(p)) return p; }
 }
 
 function requireReason(r: unknown) {

@@ -15,7 +15,7 @@ Run on the laptop: `npm run demo` (NAG 2026 events, no marks yet) or
 pre-filled). Plain `npm start` reopens whatever is in `./data`. No internet and no
 `npm install` needed; the server prints its Wi-Fi addresses on start.
 
-- `/judge` on each tablet: pick event and seat (J1..Jn), PIN (default 0000). One panel
+- `/judge` on each tablet: pick event and seat (J1..Jn), then the judge's own PIN. One panel
   judges every figure (as at NAG 2026): figure tabs along the top, swimmers in draw
   order; two taps for a mark (whole number, then tenth), Send.
   Every mark is saved on the tablet first and resent every 2 s until the server
@@ -58,7 +58,12 @@ No openssl needed: certificates are made with Node's own crypto (`server/cert.ts
 Without certificates the server runs plain http and tablets still save and resend
 marks, but only while the judge page stays open.
 
-Prototype limits: one PIN for all judges; the setup page assumes https port 8443.
+Judge PINs: every judge gets their own random 4-digit PIN, kept across events
+(Brendan, 2026-12-23). The recorder screen shows them (hidden until you tap Show)
+and can issue a new one, with a reason; that logs out the judge's tablets. The
+PIN itself is never written to the audit trail.
+
+Prototype limits: the setup page assumes https port 8443.
 
 ## How a figures total is worked out (confirmed against NAG 2026)
 

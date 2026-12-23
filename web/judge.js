@@ -40,7 +40,7 @@ async function showLogin(msg = "") {
     ${pending ? `<p class="pill warn">${pending} mark(s) on this tablet still waiting to be sent. Log in to the same seat to send them.</p>` : ""}
     <label>Event</label><select id="ev">${setup.events.map((e) => `<option value="${esc(e.id)}">${esc(e.title)}</option>`).join("")}</select>
     <label>Judge seat</label><select id="seat"></select>
-    <label>PIN</label><input id="pin" type="password" inputmode="numeric" autocomplete="off">
+    <label>Your PIN</label><input id="pin" type="password" inputmode="numeric" autocomplete="off">
     <button class="primary">Start judging</button>
     <div class="error" id="err">${esc(msg)}</div>
   </form>`;

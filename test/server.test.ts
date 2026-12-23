@@ -21,17 +21,27 @@ before(async () => {
 });
 after(() => { server.close(); rmSync(dir, { recursive: true, force: true }); });
 
+/** A judge's own PIN, as the recorder screen shows it. */
+const pinFor = async (eventId: string, seat: number) => {
+  const { body: { token } } = await call("POST", "/api/login", { role: "recorder", name: "Test", pin: "1234" });
+  const st = (await call("GET", "/api/recorder/state", undefined, token)).body;
+  const name = st.events.find((e: any) => e.id === eventId).judges[seat - 1];
+  return st.judges.find((j: any) => j.name === name).pin as string;
+};
+
 const call = async (method: string, path: string, body?: unknown, token?: string) => {
   const r = await fetch(base + path, { method, headers: { "content-type": "application/json", ...(token ? { authorization: `Bearer ${token}` } : {}) }, body: body ? JSON.stringify(body) : undefined });
   return { status: r.status, body: await r.json() };
 };
 
 test("bad marks are rejected", async () => {
-  const { body: { token } } = await call("POST", "/api/login", { role: "judge", eventId: "fig-novice-12u", seat: 1, pin: "0000" });
+  const { body: { token } } = await call("POST", "/api/login", { role: "judge", eventId: "fig-novice-12u", seat: 1, pin: await pinFor("fig-novice-12u", 1) });
   const r = await call("POST", "/api/judge/marks", { submissions: [{ submissionId: "x1", entryId: "nope", figure: 0, value: "5.0" }, { submissionId: "x2", entryId: "fig-novice-12u-1", figure: 0, value: "10.5" }, { submissionId: "x3", entryId: "fig-novice-12u-1", figure: 4, value: "5.0" }] }, token);
   assert.deepEqual(r.body.results.map((x: any) => x.status), ["rejected", "rejected", "rejected"]);
-  const wrongPin = await call("POST", "/api/login", { role: "judge", eventId: "fig-novice-12u", seat: 1, pin: "9999" });
+  // Each judge has their own PIN: J2's PIN does not open J1's seat.
+  const wrongPin = await call("POST", "/api/login", { role: "judge", eventId: "fig-novice-12u", seat: 1, pin: await pinFor("fig-novice-12u", 2) });
   assert.equal(wrongPin.status, 401);
+  assert.match(wrongPin.body.error, /wrong PIN for Moira NORDEN/);
 });
 
 test("cannot publish while marks are missing", async () => {
@@ -49,7 +59,7 @@ test("21 tablets (one per judge seat) over a flaky network: every mark lands onc
 });
 
 test("a judge cannot overwrite a confirmed mark; resending the same submission is fine", async () => {
-  const { body: { token } } = await call("POST", "/api/login", { role: "judge", eventId: "fig-novice-12u", seat: 1, pin: "0000" });
+  const { body: { token } } = await call("POST", "/api/login", { role: "judge", eventId: "fig-novice-12u", seat: 1, pin: await pinFor("fig-novice-12u", 1) });
   const lineup = (await call("GET", "/api/judge/lineup", undefined, token)).body;
   const en = lineup.entries[0];
   const mine = lineup.myMarks[`0|${en.id}`];
@@ -99,9 +109,36 @@ test("scratched entries stay on the sheet, unranked, and don't move others", asy
     ["LEO Leyla", "scratched", null, null],
   ]);
   // Scratched swimmers can't be sent marks from a tablet.
-  const { body: { token: jt } } = await call("POST", "/api/login", { role: "judge", eventId: "fig-novice-13o", seat: 1, pin: "0000" });
+  const { body: { token: jt } } = await call("POST", "/api/login", { role: "judge", eventId: "fig-novice-13o", seat: 1, pin: await pinFor("fig-novice-13o", 1) });
   const lineup = (await call("GET", "/api/judge/lineup", undefined, jt)).body;
   assert.equal(lineup.entries.find((e: any) => e.name === "LEO Leyla").scratched, true);
+});
+
+test("judges keep one PIN across events; a reset issues a new one, logs it and logs out their tablets", async () => {
+  const { body: { token } } = await call("POST", "/api/login", { role: "recorder", name: "Chief Recorder", pin: "1234" });
+  const st = (await call("GET", "/api/recorder/state", undefined, token)).body;
+  const pins = st.judges.map((j: any) => j.pin);
+  assert.equal(st.judges.length, 6); // 6 different judges across the 4 NAG events
+  assert.equal(new Set(pins).size, pins.length, "PINs are unique");
+  // Moira NORDEN is J1 in Novice 12U and J5 in Age Group 12U: same PIN.
+  assert.equal(await pinFor("fig-novice-12u", 1), await pinFor("fig-12u", 5));
+
+  const old = await pinFor("fig-12u", 5);
+  const judge = await call("POST", "/api/login", { role: "judge", eventId: "fig-12u", seat: 5, pin: old });
+  assert.equal(judge.status, 200);
+  const noReason = await call("POST", "/api/recorder/reset-pin", { judge: "Moira NORDEN", reason: "" }, token);
+  assert.equal(noReason.status, 400);
+  const reset = await call("POST", "/api/recorder/reset-pin", { judge: "Moira NORDEN", reason: "Judge forgot PIN" }, token);
+  assert.equal(reset.status, 200);
+  const fresh = await pinFor("fig-12u", 5);
+  assert.notEqual(fresh, old);
+  assert.equal((await call("GET", "/api/judge/lineup", undefined, judge.body.token)).status, 401, "old tablet session ends");
+  assert.equal((await call("POST", "/api/login", { role: "judge", eventId: "fig-12u", seat: 5, pin: old })).status, 401);
+  assert.equal((await call("POST", "/api/login", { role: "judge", eventId: "fig-12u", seat: 5, pin: fresh })).status, 200);
+  const audit = (await call("GET", "/api/recorder/state", undefined, token)).body.audit;
+  const rec = audit.find((a: any) => a.action === "reset-pin");
+  assert.equal(rec.reason, "Judge forgot PIN");
+  assert.ok(!rec.detail.includes(fresh), "the PIN itself is not written to the audit trail");
 });
 
 test("server restart keeps everything", () => {

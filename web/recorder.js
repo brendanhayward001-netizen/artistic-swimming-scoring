@@ -5,6 +5,7 @@ import { $, esc, api, fmtTime, fmtClock } from "/common.js";
 let token = sessionStorage.getItem("rec.token");
 let me = sessionStorage.getItem("rec.name");
 let data = null, rev = 0, active = sessionStorage.getItem("rec.event");
+let showPins = false;
 const app = $("#app");
 
 function showLogin(msg = "") {
@@ -71,6 +72,12 @@ function render() {
   app.querySelectorAll("[data-act]").forEach((b) => b.onclick = () => entryDialog(ev, b.dataset.entry, b.dataset.act));
   app.querySelectorAll("[data-rmpen]").forEach((b) => b.onclick = () => removePenaltyDialog(ev, b.dataset.entry, b.dataset.rmpen));
   $("#publish").onclick = () => publishDialog(ev);
+  $("#togglepins").onclick = () => { showPins = !showPins; render(); };
+  app.querySelectorAll("[data-resetpin]").forEach((b) => b.onclick = () => dialog(`
+    <h3>New PIN for ${esc(b.dataset.resetpin)}</h3>
+    <p class="muted small">The old PIN stops working and any tablet this judge is logged in on is logged out. Marks already sent are kept.</p>
+    <label>Reason</label><textarea id="why" rows="2" required minlength="3"></textarea>`,
+    async (d) => { await api("/api/recorder/reset-pin", { method: "POST", token, body: { judge: b.dataset.resetpin, reason: d.querySelector("#why").value } }); showPins = true; }));
 }
 
 function eventView(ev) {
@@ -117,7 +124,10 @@ function eventView(ev) {
         <p><button class="primary" id="publish" ${ev.problems.length || (last && !ev.changedSincePublish) ? "disabled" : ""}>${last ? `Publish version ${last.version + 1}` : "Publish version 1"}</button></p>
         <div class="links">${ev.versions.slice().reverse().map((v) => `<a href="/results?event=${encodeURIComponent(ev.id)}&v=${v.version}" target="_blank">Version ${v.version} · ${fmtTime(v.publishedAt)} · ${esc(v.publishedBy)}</a>`).join("") || `<span class="muted small">Nothing published yet.</span>`}</div>
       </div>
-      <div class="card"><h2>Tablets <span class="muted small">(judge PIN ${esc(data.judgePin)})</span></h2><div class="tablets" id="tablets"></div></div>
+      <div class="card"><h2>Tablets</h2><div class="tablets" id="tablets"></div></div>
+      <div class="card"><h2>Judge PINs <button id="togglepins" class="small">${showPins ? "Hide" : "Show"}</button></h2>
+        <div class="tablets">${data.judges.filter((j) => ev.judges.includes(j.name)).sort((a, b) => ev.judges.indexOf(a.name) - ev.judges.indexOf(b.name)).map((j) => `<div><span>J${ev.judges.indexOf(j.name) + 1} ${esc(j.name)}</span><span><strong>${showPins ? esc(j.pin) : "••••"}</strong> <button data-resetpin="${esc(j.name)}" class="small">New PIN</button></span></div>`).join("")}</div>
+        <p class="small muted">Each judge has their own PIN for every event. Give it to them privately.</p></div>
       <div class="card"><h2>Audit trail</h2><div class="audit">${audit.map((a) => `<div><span class="muted">${fmtClock(a.at)} · ${esc(a.who)}</span><br>${esc(a.detail)}${a.reason ? `<br><em>Why: ${esc(a.reason)}</em>` : ""}</div>`).join("") || `<span class="muted">No changes yet.</span>`}</div></div>
     </div>
   </div>`;

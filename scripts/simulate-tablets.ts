@@ -13,7 +13,7 @@ import { NAG_FIGURES } from "../server/seed.ts";
 
 export interface SimReport { tablets: number; marks: number; requests: number; dropped: number; mismatches: string[]; versions: Record<string, number> }
 
-export async function simulate(base: string, opts: { drop?: number; pin?: string; recorderPin?: string } = {}): Promise<SimReport> {
+export async function simulate(base: string, opts: { drop?: number; recorderPin?: string } = {}): Promise<SimReport> {
   const drop = opts.drop ?? 0.3;
   const data = JSON.parse(readFileSync(NAG_FIGURES, "utf8"));
   const setup = await (await fetch(`${base}/api/setup`)).json();
@@ -26,6 +26,11 @@ export async function simulate(base: string, opts: { drop?: number; pin?: string
     return j;
   };
 
+  // The recorder screen shows each judge's PIN; the simulated judges read theirs there.
+  const { token: rec } = await post("/api/login", { role: "recorder", name: "Simulator", pin: opts.recorderPin ?? "1234" });
+  const recState = await (await fetch(`${base}/api/recorder/state`, { headers: { authorization: `Bearer ${rec}` } })).json();
+  const pinOf = (name: string) => recState.judges.find((j: any) => j.name === name)?.pin;
+
   const tablets: Promise<void>[] = [];
   for (const ev of data.events) {
     const sev = setup.events.find((e: any) => e.id === ev.id);
@@ -34,7 +39,7 @@ export async function simulate(base: string, opts: { drop?: number; pin?: string
     for (let seat = 1; seat <= sev.seats; seat++) {
         report.tablets++;
         tablets.push((async () => {
-          const { token } = await post("/api/login", { role: "judge", eventId: ev.id, seat, pin: opts.pin ?? "0000" });
+          const { token } = await post("/api/login", { role: "judge", eventId: ev.id, seat, pin: pinOf(sev.judges[seat - 1]) });
           const lineup = await (await fetch(`${base}/api/judge/lineup`, { headers: { authorization: `Bearer ${token}` } })).json();
           // Outbox: each mark gets its id once, when the judge enters it, and keeps it across retries.
           const outbox = new Map<string, any>();
@@ -70,7 +75,6 @@ export async function simulate(base: string, opts: { drop?: number; pin?: string
 
   await Promise.all(tablets);
 
-  const { token: rec } = await post("/api/login", { role: "recorder", name: "Simulator", pin: opts.recorderPin ?? "1234" });
   for (const ev of data.events) {
     if (!setup.events.some((e: any) => e.id === ev.id)) continue;
     const { version } = await post("/api/recorder/publish", { eventId: ev.id }, rec);
