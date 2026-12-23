@@ -76,6 +76,8 @@ export interface RoutineRuleSet extends PanelRules {
   fillMissingMark: boolean;
   /** DD given when the technical controllers do not confirm the declared element. */
   baseMarks: Record<ElementType, string>;
+  /** An element gets the base mark when at least this many difficulty controllers say so. */
+  baseMarkVotes: number;
   /** Artistic component score = trimmed average x this x the component factor. */
   artisticScale: string;
   sync: {
@@ -102,6 +104,7 @@ export const ROUTINE_RULE_SETS: Record<string, RoutineRuleSet> = {
     trim: { highest: 1, lowest: 1 },
     fillMissingMark: true,
     baseMarks: { TRE: "0", HYBRID: "0.5", ACRO: "0.5", ChoHY: "0" },
+    baseMarkVotes: 2, // of 3 (Courtney Musson, 2026-12-23)
     artisticScale: "3",
     sync: { judges: 2, deductions: { small: "0.1", obvious: "0.5", major: "3.0" }, cappedAtElements: true },
     tieBreaks: ["elements", "choreography", "difficulty"],

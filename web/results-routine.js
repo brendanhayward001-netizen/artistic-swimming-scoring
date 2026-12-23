@@ -24,7 +24,7 @@ export function routineSheet(ev) {
         <td>${e.routine.elementsTotal ?? ""}</td><td>${e.routine.artisticTotal ?? ""}</td>${sync ? `<td>${e.routine.syncDeduction ? `-${e.routine.syncDeduction}` : ""}</td>` : ""}
         <td>${e.penalties.length ? `-${e.penaltyTotal}` : ""}</td><td class="tot">${e.total ?? ""}</td></tr>`).join("")}</tbody>
     </table>
-    <div class="panels">${Object.entries(PANEL_NAMES).filter(([p]) => ev.panels[p].length).map(([p, name]) => `<div><strong>${name}</strong><br>${ev.panels[p].map((j, i) => `${p === "D" ? "" : `J${i + 1} `}${esc(j || "average of the others")}`).join("<br>")}</div>`).join("")}</div>
+    <div class="panels">${Object.entries(PANEL_NAMES).filter(([p]) => ev.panels[p].length).map(([p, name]) => `<div><strong>${name}</strong><br>${ev.panels[p].map((j, i) => `${p === "D" ? "" : `J${i + 1} `}${esc(j || (p === "D" ? "" : "average of the others"))}`).join("<br>")}</div>`).join("")}</div>
     ${swam.map((e) => {
       const r = e.routine;
       return `<div class="routine-block">
@@ -41,4 +41,4 @@ export function routineSheet(ev) {
     }).join("")}`;
 }
 
-export const routineScoringNote = (rules) => `${rules}. Marks in brackets are cancelled; italic marks are the average of the other judges. BM = base mark, given when the difficulty controllers do not confirm the element. Total = elements − synchronisation + Artistic Impression − penalties, to 4 decimals.`;
+export const routineScoringNote = (rules) => `${rules}. Marks in brackets are cancelled; italic marks are the average of the other judges. BM = base mark, given when at least 2 difficulty controllers do not confirm the element. Total = elements − synchronisation + Artistic Impression − penalties, to 4 decimals.`;

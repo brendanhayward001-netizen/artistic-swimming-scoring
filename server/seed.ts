@@ -54,7 +54,7 @@ export function nagRoutines(): any[] {
   return JSON.parse(readFileSync(NAG_ROUTINES, "utf8")).events.filter((e: any) => !e.supersededBy);
 }
 
-/** The card each seat keyed for one routine, from the printed marks. */
+/** The card each seat keyed for one routine, from the printed marks. Only the controllers' final decision was printed. */
 export function printedCard(x: any, panel: Panel, seat: number): string[] {
   // One printed mark, 6.60, is not a quarter point. It was the cancelled high mark, so 6.50 gives the same result.
   const quarter = (m: string) => (m === "6.60" ? "6.50" : m);
@@ -72,7 +72,7 @@ export function seedNag2026Routines(store: Store, opts: { withMarks?: boolean; e
   for (const e of picked) {
     const ev: RoutineEvent = {
       kind: "routine", id: e.id, title: e.title, ruleSet: e.ruleSet, novice: e.id.includes("novice"),
-      elementFactors: e.elementFactors, artisticFactors: e.artisticFactors, versions: [],
+      elementFactors: e.elementFactors, artisticFactors: e.artisticFactors, acrobatics: e.acrobatics, versions: [],
       panels: { E: seats(e.judges.elements), A: seats(e.judges.artisticImpression), S: seats(e.judges.synchronisation), D: seats(e.judges.difficulty) },
       entries: e.entries.map((x: any, i: number) => ({
         id: `${e.id}-${i + 1}`, name: x.name, club: x.club ?? "", draw: x.draw ?? null, scratched: !!x.scratched, ranked: x.ranked !== false,
@@ -84,10 +84,9 @@ export function seedNag2026Routines(store: Store, opts: { withMarks?: boolean; e
     if (!opts.withMarks) continue;
     e.entries.forEach((x: any, i: number) => {
       if (x.scratched) return;
-      for (const panel of ["E", "A", "S", "D"] as Panel[]) (panel === "D" ? ["panel"] : ev.panels[panel]).forEach((name, s) => {
+      for (const panel of ["E", "A", "S", "D"] as Panel[]) ev.panels[panel].forEach((name, s) => {
         if (!name) return;
-        const values = printedCard(x, panel, s + 1).map((v, k) => (panel === "D" && x.elements[k].baseMarkDd ? `base:${x.elements[k].baseMarkDd}` : v));
-        values.forEach((value, k) => {
+        printedCard(x, panel, s + 1).forEach((value, k) => {
           store.state.marks[routineSlotKey(e.id, ev.entries[i].id, `${panel}${k}`, s + 1)] = { value, submissionId: `seed-${e.id}-${i}-${panel}${s}`, source: "tablet", by: `${name} (seed)`, enteredAt: at, receivedAt: at };
         });
       });

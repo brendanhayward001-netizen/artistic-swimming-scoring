@@ -52,13 +52,15 @@ until "Send", after which only the chief recorder can change it, with a reason.
 - **Artistic Impression**: Choreography & Musicality, Performance, Transitions.
 - **Synchronisation** (duets and teams): tap for each small, obvious or major error.
   One total per routine per judge, as ISS prints it.
-- **Difficulty**: confirm each element or give it the base mark. The three controllers
-  decide together and send one card between them, from any of their tablets.
+- **Difficulty**: each of the three controllers confirms each element or gives it the base
+  mark, on their own card. An element gets the base mark when at least 2 of them say so
+  (`baseMarkVotes` in the rule set; Courtney Musson, 2026-12-23).
 
 On the recorder screen, click a mark to correct it, or a judge's button to enter a whole
 card (for example from paper). `AVG` uses the average of the other judges, and a seat
-with no judge does that by itself. A base mark other than the usual value can only be
-set here. If a tablet's card arrives after the recorder entered marks for that judge,
+with no judge does that by itself. A missing difficulty controller is entered as "No
+decision"; the other two must then agree for a base mark, and with fewer than two
+decisions the event can't be published. If a tablet's card arrives after the recorder entered marks for that judge,
 the recorder's marks stay and any difference goes in the audit trail.
 
 Events, coach cards and panels still come from the test data; there is no setup screen yet.

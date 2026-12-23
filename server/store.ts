@@ -9,7 +9,7 @@ import { Q, RULE_SETS, scoreEvent, scoreFigure, ScoringError } from "../src/inde
 import type { FigureDef, FiguresEntryInput } from "../src/index.ts";
 import { StoreError } from "./errors.ts";
 import {
-  PANELS, cardSeat, cardSize, checkRoutineEvent, checkValue, isVacant, parseSlot, routineRules, routineSlotKey, showValue, slotLabel, viewRoutineEntries,
+  PANELS, cardSize, checkRoutineEvent, checkValue, isVacant, parseSlot, routineRules, routineSlotKey, seatLabel, showValue, slotLabel, viewRoutineEntries,
 } from "./routine-event.ts";
 import type { Panel, RoutineEntry, RoutineEvent, RoutineView } from "./routine-event.ts";
 
@@ -300,13 +300,13 @@ export class Store {
 
   /** What one seat needs for a routine event. A card is only listed once the server has all of it. */
   private routineLineup(sess: Session, ev: RoutineEvent) {
-    const panel = sess.panel!, seat = cardSeat(panel, sess.seat!);
-    const cards: Record<string, { values: (string | null)[]; submissionId?: string; by: string; note?: string }> = {};
+    const panel = sess.panel!, seat = sess.seat!;
+    const cards: Record<string, { values: (string | null)[]; submissionId?: string; note?: string }> = {};
     for (const en of ev.entries) {
       const recs = Array.from({ length: cardSize(panel, en) }, (_, i) => this.state.marks[routineSlotKey(ev.id, en.id, `${panel}${i}`, seat)]);
       const card = this.state.cards[cardKey(ev.id, en.id, panel, seat)];
       if (!card && (!recs.length || recs.some((x) => !x))) continue;
-      cards[en.id] = { values: recs.map((x) => x?.value ?? null), submissionId: card?.submissionId, by: card?.by ?? "chief recorder", note: card?.note };
+      cards[en.id] = { values: recs.map((x) => x?.value ?? null), submissionId: card?.submissionId, note: card?.note };
     }
     const rules = routineRules(ev);
     return {
@@ -328,7 +328,7 @@ export class Store {
    */
   submitCards(sess: Session, subs: { submissionId: string; entryId: string; values: string[]; enteredAt?: string }[]) {
     const ev = this.routineEvent(sess.eventId!);
-    const panel = sess.panel!, seat = cardSeat(panel, sess.seat!);
+    const panel = sess.panel!, seat = sess.seat!;
     const results: { submissionId: string; status: "accepted" | "conflict" | "rejected"; message?: string }[] = [];
     let changed = false;
     for (const sub of subs) {
@@ -340,13 +340,13 @@ export class Store {
         if (existing) {
           results.push(existing.submissionId === sub.submissionId
             ? { submissionId: sub.submissionId, status: "accepted" }
-            : { submissionId: sub.submissionId, status: "conflict", message: `The server already has this card, sent by ${existing.by}. Ask the chief recorder to correct it.` });
+            : { submissionId: sub.submissionId, status: "conflict", message: `The server already has this card. Ask the chief recorder to correct it.` });
           continue;
         }
         if (en.scratched) throw new StoreError(`${en.name} is scratched`);
         if (!Array.isArray(sub.values) || sub.values.length !== cardSize(panel, en) || !sub.values.length) throw new StoreError("the card is not complete");
         const values = sub.values.map((v) => checkValue(ev, panel, v, "tablet"));
-        const by = panel === "D" ? sess.name : `J${seat} ${sess.name}`;
+        const by = `${panel === "D" ? "" : "J"}${seat} ${sess.name}`;
         const stamp = { submissionId: sub.submissionId, by, enteredAt: sub.enteredAt ?? now(), receivedAt: now() };
         const kept: string[] = [];
         values.forEach((value, i) => {
@@ -357,7 +357,7 @@ export class Store {
         });
         const note = kept.length ? `The chief recorder had already entered marks for you. ${kept.join("; ")}.` : undefined;
         this.state.cards[key] = { ...stamp, note };
-        if (note) this.log({ who: by, action: "late-card", eventId: ev.id, entryId: en.id, detail: `${en.name}, ${PANELS[panel]}: card arrived after the recorder had entered marks. ${kept.join("; ")}` });
+        if (note) this.log({ who: by, action: "late-card", eventId: ev.id, entryId: en.id, detail: `${en.name}, ${seatLabel(panel, seat)}: card arrived after the recorder had entered marks. ${kept.join("; ")}` });
         changed = true;
         results.push({ submissionId: sub.submissionId, status: "accepted" });
       } catch (e) {
@@ -434,7 +434,7 @@ export class Store {
     const todo: { key: string; panel: Panel; index: number; seat: number; old: string | null; value: string | null }[] = [];
     for (const c of b.changes) {
       const { panel, index } = parseSlot(c.slot, en);
-      const seat = cardSeat(panel, Number(b.seat));
+      const seat = Number(b.seat);
       if (!(Number.isInteger(seat) && seat >= 1 && seat <= ev.panels[panel].length)) throw new StoreError("no such seat");
       const key = routineSlotKey(ev.id, en.id, `${panel}${index}`, seat);
       const old = this.state.marks[key]?.value ?? null;
@@ -447,9 +447,9 @@ export class Store {
       else this.state.marks[t.key] = { value: t.value, submissionId: randomUUID(), source: "recorder", by: sess.name, enteredAt: now(), receivedAt: now() };
     }
     const { panel, seat } = todo[0];
-    const from = (t: (typeof todo)[number]) => showValue(t.old ?? (isVacant(ev, t.panel, t.seat) ? "AVG" : null));
+    const from = (t: (typeof todo)[number]) => showValue(t.old ?? (isVacant(ev, t.panel, t.seat) ? (t.panel === "D" ? "absent" : "AVG") : null));
     this.log({ who: sess.name, action: todo.some((t) => t.old) ? "correct-mark" : "enter-mark", eventId: ev.id, entryId: en.id, reason,
-      detail: `${en.name}, ${PANELS[panel]}${panel === "D" ? "" : ` J${seat}`}: ${todo.map((t) => `${slotLabel(t.panel, t.index, en)} ${from(t)} -> ${showValue(t.value)}`).join("; ")}` });
+      detail: `${en.name}, ${seatLabel(panel, seat)}: ${todo.map((t) => `${slotLabel(t.panel, t.index, en)} ${from(t)} -> ${showValue(t.value)}`).join("; ")}` });
     this.save();
   }
 
