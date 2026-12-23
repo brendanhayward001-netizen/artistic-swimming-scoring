@@ -87,7 +87,8 @@ NAG 2026 booklet matches (`npm run verify:nag2026`).
 
 1. Element = middle 3 of 5 marks averaged x DD x element factor. If the technical
    controllers do not confirm the element, the base mark replaces the DD
-   (`baseMark: true`): 0 for a TRE, 0.5 for a hybrid or acrobatic.
+   (`baseMark: true`): 0 for a TRE, 0.5 for a hybrid or team
+   acrobatic, 0.1 for a pair acrobatic (duets; confirmed by Courtney Musson).
 2. Artistic Impression component = middle 3 of 5 averaged x 3 x component factor.
 3. Synchronisation = average of the 2 judges' error counts x 0.1 / 0.5 / 3.0. The
    deduction stops at the elements score, so it can cancel the elements but never
@@ -125,8 +126,6 @@ official booklet, plus the senior tech solo sheet as printed before its correcti
 (photo 15). That correction happened because one judge's quarter points had been
 rounded to one decimal (6.25 as 6.3); the engine refuses such marks. Two sheets hold
 marks that are not quarter points, so they set `markStep` to be re-scored as printed.
-In the Youth mixed duet, one acrobatic has a base mark of 0.1 instead of 0.5
-(`baseMarkDd`); whether that was right is an open question.
 
 ## Entry status
 

@@ -741,6 +741,7 @@
   {
    "id": "rtn-senior-wa-women-duet-technical",
    "title": "Senior WA Women Duet Technical",
+   "acrobatics": "pair",
    "source": "booklet",
    "printed": "2026-12-19T16:30:26",
    "date": "2026-12-15",
@@ -854,6 +855,7 @@
   {
    "id": "rtn-youth-wa-mixed-duet-free",
    "title": "Youth WA Mixed Duet Free",
+   "acrobatics": "pair",
    "source": "booklet",
    "printed": "2026-12-19T16:30:26",
    "date": "2026-12-15",
@@ -904,8 +906,7 @@
        "code": "ACRO",
        "dd": "1.500",
        "marks": ["6.50", "6.50", "7.25", "6.25", "6.00"],
-       "baseMark": true,
-       "baseMarkDd": "0.100"
+       "baseMark": true
       },
       {
        "code": "HYBRID",
@@ -965,6 +966,7 @@
   {
    "id": "rtn-senior-wa-team-technical",
    "title": "Senior WA Team Technical",
+   "acrobatics": "team",
    "source": "booklet",
    "printed": "2026-12-19T16:30:33",
    "date": "2026-12-15",
@@ -2210,6 +2212,7 @@
   {
    "id": "rtn-novice-12-and-under-women-duet-free",
    "title": "Novice 12 & Under Women Duet Free",
+   "acrobatics": "pair",
    "source": "booklet",
    "printed": "2026-12-19T16:49:34",
    "date": "2026-12-16",
@@ -2308,6 +2311,7 @@
   {
    "id": "rtn-novice-13-and-over-women-duet-free",
    "title": "Novice 13 & Over Women Duet Free",
+   "acrobatics": "pair",
    "source": "booklet",
    "printed": "2026-12-19T16:49:28",
    "date": "2026-12-16",
@@ -2405,6 +2409,7 @@
   {
    "id": "rtn-age-group-12-and-under-women-duet-free",
    "title": "Age Group 12 & Under Women Duet Free",
+   "acrobatics": "pair",
    "source": "booklet",
    "printed": "2026-12-19T16:30:40",
    "date": "2026-12-16",
@@ -2575,6 +2580,7 @@
   {
    "id": "rtn-youth-wa-women-duet-free",
    "title": "Youth WA Women Duet Free",
+   "acrobatics": "pair",
    "source": "booklet",
    "printed": "2026-12-19T16:30:40",
    "date": "2026-12-16",
@@ -2741,6 +2747,7 @@
   {
    "id": "rtn-junior-wa-women-duet-free",
    "title": "Junior WA Women Duet Free",
+   "acrobatics": "pair",
    "source": "booklet",
    "printed": "2026-12-19T16:30:41",
    "date": "2026-12-16",
@@ -2922,6 +2929,7 @@
   {
    "id": "rtn-senior-wa-women-duet-free",
    "title": "Senior WA Women Duet Free",
+   "acrobatics": "pair",
    "source": "booklet",
    "printed": "2026-12-19T16:30:41",
    "date": "2026-12-16",
@@ -3030,6 +3038,7 @@
   {
    "id": "rtn-youth-wa-team-free",
    "title": "Youth WA Team Free",
+   "acrobatics": "team",
    "source": "booklet",
    "printed": "2026-12-19T16:30:42",
    "date": "2026-12-16",
@@ -3242,6 +3251,7 @@
   {
    "id": "rtn-senior-wa-team-free",
    "title": "Senior WA Team Free",
+   "acrobatics": "team",
    "source": "booklet",
    "printed": "2026-12-19T16:30:43",
    "date": "2026-12-16",
