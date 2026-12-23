@@ -1,6 +1,6 @@
 import { ScoringError, checkMark, trimmedMean } from "./panel.ts";
 import { Q, sum } from "./rational.ts";
-import type { ArtisticComponent, ElementType, RoutineRuleSet, SyncError } from "./rulesets.ts";
+import type { AcrobaticKind, ArtisticComponent, ElementType, RoutineRuleSet, SyncError } from "./rulesets.ts";
 
 export const ARTISTIC_COMPONENTS: ArtisticComponent[] = ["choreography", "performance", "transitions"];
 export const SYNC_ERRORS: SyncError[] = ["small", "obvious", "major"];
@@ -9,6 +9,8 @@ export const SYNC_ERRORS: SyncError[] = ["small", "obvious", "major"];
 export interface RoutineEventConfig {
   elementFactors: Partial<Record<ElementType, string>>;
   artisticFactors: Record<ArtisticComponent, string>;
+  /** "pair" for duets, "team" for teams; sets the base mark of an acrobatic. */
+  acrobatics?: AcrobaticKind;
 }
 
 export interface RoutineElement {
@@ -18,8 +20,6 @@ export interface RoutineElement {
   dd: string;
   /** true = not confirmed by the technical controllers, so the base mark replaces the DD. */
   baseMark?: boolean;
-  /** Base mark for this element when it differs from the rule set's. */
-  baseMarkDd?: string;
   /** One mark per judge, as decimal strings; null = missing judge. */
   marks: (string | null)[];
 }
@@ -110,19 +110,31 @@ export function fillMissingMarks(marks: (string | null)[], rules: RoutineRuleSet
   return { marks: marks.map((m) => (m === null ? average : Q.parse(m))), filled };
 }
 
+/** Trimmed average x multiplier x factor for one row of marks. */
 function scoreMarks(raw: (string | null)[], factor: Q, multiplier: Q, rules: RoutineRuleSet): MarkedScore {
   const { marks, filled } = fillMissingMarks(raw, rules);
   const { mean, cancelled } = trimmedMean(marks, rules);
   return { marks, filled, cancelled, factor, score: mean.mul(multiplier).mul(factor) };
 }
 
-function scoreElement(el: RoutineElement, event: RoutineEventConfig, rules: RoutineRuleSet): ElementResult {
+/** DD an unconfirmed element of this type gets in this event. */
+export function baseMarkFor(type: ElementType, event: RoutineEventConfig, rules: RoutineRuleSet): Q {
+  if (type !== "ACRO") return Q.parse(rules.baseMarks[type]);
+  if (!event.acrobatics) throw new ScoringError("this event does not say whether its acrobatics are pair or team");
+  return Q.parse(rules.baseMarks.ACRO[event.acrobatics]);
+}
+
+export function scoreElement(el: RoutineElement, event: RoutineEventConfig, rules: RoutineRuleSet): ElementResult {
   const type = elementType(el.code);
   const factor = event.elementFactors[type];
   if (factor === undefined) throw new ScoringError(`this event has no factor for ${type} elements`);
   const declaredDd = Q.parse(el.dd);
-  const awardedDd = el.baseMark ? Q.parse(el.baseMarkDd ?? rules.baseMarks[type]) : declaredDd;
+  const awardedDd = el.baseMark ? baseMarkFor(type, event, rules) : declaredDd;
   return { code: el.code, type, declaredDd, awardedDd, ...scoreMarks(el.marks, Q.parse(factor), awardedDd, rules) };
+}
+
+export function scoreArtisticComponent(c: ArtisticComponent, marks: (string | null)[], event: RoutineEventConfig, rules: RoutineRuleSet): MarkedScore {
+  return scoreMarks(marks, Q.parse(event.artisticFactors[c]), Q.parse(rules.artisticScale), rules);
 }
 
 function scoreSync(errors: Record<SyncError, number[]>, rules: RoutineRuleSet): Record<SyncError, Q> {
@@ -144,8 +156,7 @@ export function scoreRoutine(entry: RoutineEntryInput, event: RoutineEventConfig
   const elements = entry.elements.map((el) => scoreElement(el, event, rules));
   const elementsTotal = sum(elements.map((e) => e.score));
 
-  const scale = Q.parse(rules.artisticScale);
-  const component = (c: ArtisticComponent) => scoreMarks(ai[c], Q.parse(event.artisticFactors[c]), scale, rules);
+  const component = (c: ArtisticComponent) => scoreArtisticComponent(c, ai[c], event, rules);
   const artistic = {
     choreography: component("choreography"),
     performance: component("performance"),

@@ -22,6 +22,11 @@
      "Nino GAMZARDIA",
      "Renata KOZENA",
      "Anna RINGLEROVA"
+    ],
+    "difficulty": [
+     "Courtney MUSSON",
+     "Emma MANNERS-WOOD",
+     "Csilla VANDOR"
     ]
    },
    "elementFactors": {
@@ -172,6 +177,11 @@
      "Nino GAMZARDIA",
      "Renata KOZENA",
      "Anna RINGLEROVA"
+    ],
+    "difficulty": [
+     "Courtney MUSSON",
+     "Emma MANNERS-WOOD",
+     "Csilla VANDOR"
     ]
    },
    "elementFactors": {
@@ -325,6 +335,11 @@
      "Nino GAMZARDIA",
      "Judge AVERAGE",
      "Anna RINGLEROVA"
+    ],
+    "difficulty": [
+     "Courtney MUSSON",
+     "Emma MANNERS-WOOD",
+     "Csilla VANDOR"
     ]
    },
    "elementFactors": {
@@ -741,6 +756,7 @@
   {
    "id": "rtn-senior-wa-women-duet-technical",
    "title": "Senior WA Women Duet Technical",
+   "acrobatics": "pair",
    "source": "booklet",
    "printed": "2026-12-19T16:30:26",
    "date": "2026-12-15",
@@ -763,6 +779,11 @@
     "synchronisation": [
      "Lucille PEQUENO",
      "Florencia CARDILE"
+    ],
+    "difficulty": [
+     "Courtney MUSSON",
+     "Emma MANNERS-WOOD",
+     "Katrin EGGINBERGER"
     ]
    },
    "elementFactors": {
@@ -854,6 +875,7 @@
   {
    "id": "rtn-youth-wa-mixed-duet-free",
    "title": "Youth WA Mixed Duet Free",
+   "acrobatics": "pair",
    "source": "booklet",
    "printed": "2026-12-19T16:30:26",
    "date": "2026-12-15",
@@ -876,6 +898,11 @@
     "synchronisation": [
      "Lucille PEQUENO",
      "Florencia CARDILE"
+    ],
+    "difficulty": [
+     "Courtney MUSSON",
+     "Emma MANNERS-WOOD",
+     "Katrin EGGINBERGER"
     ]
    },
    "elementFactors": {
@@ -904,8 +931,7 @@
        "code": "ACRO",
        "dd": "1.500",
        "marks": ["6.50", "6.50", "7.25", "6.25", "6.00"],
-       "baseMark": true,
-       "baseMarkDd": "0.100"
+       "baseMark": true
       },
       {
        "code": "HYBRID",
@@ -965,6 +991,7 @@
   {
    "id": "rtn-senior-wa-team-technical",
    "title": "Senior WA Team Technical",
+   "acrobatics": "team",
    "source": "booklet",
    "printed": "2026-12-19T16:30:33",
    "date": "2026-12-15",
@@ -987,6 +1014,11 @@
     "synchronisation": [
      "Wendy BUITENDAG",
      "Zuzana ZAKOVAL"
+    ],
+    "difficulty": [
+     "Courtney MUSSON",
+     "Emma MANNERS-WOOD",
+     "Csilla VANDOR"
     ]
    },
    "elementFactors": {
@@ -1212,6 +1244,11 @@
      "Courtney MUSSON",
      "Zuzana ZAKOVAL",
      "Dinara IBRAGIMOVA"
+    ],
+    "difficulty": [
+     "Wendy BUITENDAG",
+     "Emma MANNERS-WOOD",
+     "Renata KOZENA"
     ]
    },
    "elementFactors": {
@@ -1288,6 +1325,11 @@
      "Courtney MUSSON",
      "Zuzana ZAKOVAL",
      "Dinara IBRAGIMOVA"
+    ],
+    "difficulty": [
+     "Wendy BUITENDAG",
+     "Emma MANNERS-WOOD",
+     "Renata KOZENA"
     ]
    },
    "elementFactors": {
@@ -1364,6 +1406,11 @@
      "Courtney MUSSON",
      "Zuzana ZAKOVAL",
      "Dinara IBRAGIMOVA"
+    ],
+    "difficulty": [
+     "Wendy BUITENDAG",
+     "Emma MANNERS-WOOD",
+     "Renata KOZENA"
     ]
    },
    "elementFactors": {
@@ -1538,6 +1585,11 @@
      "Kerry NORDEN",
      "Iva SIMENC",
      "Jana MCDONNELL"
+    ],
+    "difficulty": [
+     "Courtney MUSSON",
+     "Wendy BUITENDAG",
+     "Leilani TORRES"
     ]
    },
    "elementFactors": {
@@ -1856,6 +1908,11 @@
      "Kerry NORDEN",
      "Iva SIMENC",
      "Jana MCDONNELL"
+    ],
+    "difficulty": [
+     "Courtney MUSSON",
+     "Wendy BUITENDAG",
+     "Leilani TORRES"
     ]
    },
    "elementFactors": {
@@ -1939,6 +1996,11 @@
      "Kerry NORDEN",
      "Iva SIMENC",
      "Jana MCDONNELL"
+    ],
+    "difficulty": [
+     "Courtney MUSSON",
+     "Wendy BUITENDAG",
+     "Leilani TORRES"
     ]
    },
    "elementFactors": {
@@ -2141,6 +2203,11 @@
      "Kerry NORDEN",
      "Iva SIMENC",
      "Jana MCDONNELL"
+    ],
+    "difficulty": [
+     "Courtney MUSSON",
+     "Wendy BUITENDAG",
+     "Leilani TORRES"
     ]
    },
    "elementFactors": {
@@ -2210,6 +2277,7 @@
   {
    "id": "rtn-novice-12-and-under-women-duet-free",
    "title": "Novice 12 & Under Women Duet Free",
+   "acrobatics": "pair",
    "source": "booklet",
    "printed": "2026-12-19T16:49:34",
    "date": "2026-12-16",
@@ -2232,6 +2300,11 @@
     "synchronisation": [
      "Courtney MUSSON",
      "Lucille PEQUENO"
+    ],
+    "difficulty": [
+     "Wendy BUITENDAG",
+     "Emma MANNERS-WOOD",
+     "Zuzana ZAKOVAL"
     ]
    },
    "elementFactors": {
@@ -2308,6 +2381,7 @@
   {
    "id": "rtn-novice-13-and-over-women-duet-free",
    "title": "Novice 13 & Over Women Duet Free",
+   "acrobatics": "pair",
    "source": "booklet",
    "printed": "2026-12-19T16:49:28",
    "date": "2026-12-16",
@@ -2330,6 +2404,11 @@
     "synchronisation": [
      "Courtney MUSSON",
      "Lucille PEQUENO"
+    ],
+    "difficulty": [
+     "Wendy BUITENDAG",
+     "Emma MANNERS-WOOD",
+     "Zuzana ZAKOVAL"
     ]
    },
    "elementFactors": {
@@ -2405,6 +2484,7 @@
   {
    "id": "rtn-age-group-12-and-under-women-duet-free",
    "title": "Age Group 12 & Under Women Duet Free",
+   "acrobatics": "pair",
    "source": "booklet",
    "printed": "2026-12-19T16:30:40",
    "date": "2026-12-16",
@@ -2427,6 +2507,11 @@
     "synchronisation": [
      "Courtney MUSSON",
      "Lucille PEQUENO"
+    ],
+    "difficulty": [
+     "Wendy BUITENDAG",
+     "Emma MANNERS-WOOD",
+     "Zuzana ZAKOVAL"
     ]
    },
    "elementFactors": {
@@ -2575,6 +2660,7 @@
   {
    "id": "rtn-youth-wa-women-duet-free",
    "title": "Youth WA Women Duet Free",
+   "acrobatics": "pair",
    "source": "booklet",
    "printed": "2026-12-19T16:30:40",
    "date": "2026-12-16",
@@ -2597,6 +2683,11 @@
     "synchronisation": [
      "Courtney MUSSON",
      "Lucille PEQUENO"
+    ],
+    "difficulty": [
+     "Wendy BUITENDAG",
+     "Emma MANNERS-WOOD",
+     "Zuzana ZAKOVAL"
     ]
    },
    "elementFactors": {
@@ -2741,6 +2832,7 @@
   {
    "id": "rtn-junior-wa-women-duet-free",
    "title": "Junior WA Women Duet Free",
+   "acrobatics": "pair",
    "source": "booklet",
    "printed": "2026-12-19T16:30:41",
    "date": "2026-12-16",
@@ -2763,6 +2855,11 @@
     "synchronisation": [
      "Courtney MUSSON",
      "Lucille PEQUENO"
+    ],
+    "difficulty": [
+     "Wendy BUITENDAG",
+     "Emma MANNERS-WOOD",
+     "Zuzana ZAKOVAL"
     ]
    },
    "elementFactors": {
@@ -2922,6 +3019,7 @@
   {
    "id": "rtn-senior-wa-women-duet-free",
    "title": "Senior WA Women Duet Free",
+   "acrobatics": "pair",
    "source": "booklet",
    "printed": "2026-12-19T16:30:41",
    "date": "2026-12-16",
@@ -2944,6 +3042,11 @@
     "synchronisation": [
      "Courtney MUSSON",
      "Lucille PEQUENO"
+    ],
+    "difficulty": [
+     "Wendy BUITENDAG",
+     "Emma MANNERS-WOOD",
+     "Zuzana ZAKOVAL"
     ]
    },
    "elementFactors": {
@@ -3030,6 +3133,7 @@
   {
    "id": "rtn-youth-wa-team-free",
    "title": "Youth WA Team Free",
+   "acrobatics": "team",
    "source": "booklet",
    "printed": "2026-12-19T16:30:42",
    "date": "2026-12-16",
@@ -3052,6 +3156,11 @@
     "synchronisation": [
      "Emma MANNERS-WOOD",
      "Leilani TORRES"
+    ],
+    "difficulty": [
+     "Courtney MUSSON",
+     "Wendy BUITENDAG",
+     "Csilla VANDOR"
     ]
    },
    "elementFactors": {
@@ -3242,6 +3351,7 @@
   {
    "id": "rtn-senior-wa-team-free",
    "title": "Senior WA Team Free",
+   "acrobatics": "team",
    "source": "booklet",
    "printed": "2026-12-19T16:30:43",
    "date": "2026-12-16",
@@ -3264,6 +3374,11 @@
     "synchronisation": [
      "Emma MANNERS-WOOD",
      "Leilani TORRES"
+    ],
+    "difficulty": [
+     "Courtney MUSSON",
+     "Wendy BUITENDAG",
+     "Csilla VANDOR"
     ]
    },
    "elementFactors": {

@@ -1,5 +1,4 @@
-// Competition state for the figures prototype: events, entries, judge marks,
-// recorder corrections, published versions and the audit trail.
+// Competition state: figures and routine events, entries, judge marks, recorder corrections, published versions and the audit trail.
 // Everything is kept in one JSON file (written atomically after every change)
 // plus an append-only audit log, so the laptop can be restarted mid-session.
 
@@ -8,7 +7,15 @@ import { join } from "node:path";
 import { randomUUID, randomInt } from "node:crypto";
 import { Q, RULE_SETS, scoreEvent, scoreFigure, ScoringError } from "../src/index.ts";
 import type { FigureDef, FiguresEntryInput } from "../src/index.ts";
+import { StoreError } from "./errors.ts";
+import {
+  PANELS, cardSize, checkRoutineEvent, checkValue, isVacant, parseSlot, routineRules, routineSlotKey, seatLabel, showValue, slotLabel, viewRoutineEntries,
+} from "./routine-event.ts";
+import type { Panel, RoutineEntry, RoutineEvent, RoutineView } from "./routine-event.ts";
 
+export { StoreError };
+
+/** `figure` is the figure, or in a routine the element, the penalty is listed against. */
 export interface PenaltyRec { id: string; figure: number | null; points: string; reason: string; by: string; at: string }
 
 export interface Entry {
@@ -24,6 +31,7 @@ export interface Entry {
 }
 
 export interface FiguresEvent {
+  kind?: "figures";
   id: string;
   title: string;
   ruleSet: string;
@@ -34,6 +42,9 @@ export interface FiguresEvent {
   entries: Entry[];
   versions: PublishedVersion[];
 }
+
+export type ScoringEvent = FiguresEvent | RoutineEvent;
+export const isRoutine = (ev: ScoringEvent): ev is RoutineEvent => ev.kind === "routine";
 
 export interface MarkRec {
   value: string;
@@ -46,6 +57,8 @@ export interface MarkRec {
   receivedAt: string;
 }
 
+export interface CardRec { submissionId: string; by: string; enteredAt: string; receivedAt: string; note?: string }
+
 export interface AuditRec {
   seq: number;
   at: string;
@@ -57,7 +70,7 @@ export interface AuditRec {
   reason?: string;
 }
 
-export interface Session { token: string; role: "judge" | "recorder"; name: string; eventId?: string; seat?: number; device?: string; createdAt: string; lastSeen: string }
+export interface Session { token: string; role: "judge" | "recorder"; name: string; eventId?: string; panel?: Panel; seat?: number; device?: string; createdAt: string; lastSeen: string }
 
 export interface PublishedVersion { version: number; publishedAt: string; publishedBy: string; note?: string; auditSeq: number; sheet: SheetSnapshot }
 
@@ -66,8 +79,10 @@ export interface State {
   /** Each judge's own PIN, keyed by judgeKey(name). A judge keeps the same PIN across events. */
   judgePins: Record<string, string>;
   recorderPin: string;
-  events: FiguresEvent[];
+  events: ScoringEvent[];
   marks: Record<string, MarkRec>;
+  /** Routine cards received from tablets, keyed event|entry|panel|seat. */
+  cards: Record<string, CardRec>;
   audit: AuditRec[];
   sessions: Record<string, Session>;
   seq: number;
@@ -82,7 +97,9 @@ export interface EntryView {
   status: "ranked" | "unranked" | "scratched" | "incomplete";
   rank: number | null;
   rankedNote?: string;
+  /** Empty for routines. */
   figures: { marks: (string | null)[]; cancelled: number[]; score: string | null }[];
+  routine?: RoutineView;
   penalties: PenaltyRec[];
   penaltyTotal: string;
   total: string | null;
@@ -90,7 +107,11 @@ export interface EntryView {
 }
 
 export interface EventView {
-  id: string; title: string; ruleSet: string; novice: boolean; figures: FigureDef[]; judges: string[];
+  kind: "figures" | "routine";
+  id: string; title: string; ruleSet: string; novice: boolean; figures: FigureDef[];
+  /** Figures: the panel by seat. Empty for routines, which have `panels`. */
+  judges: string[];
+  panels?: Record<Panel, string[]>;
   entries: EntryView[];
   missingMarks: number;
   problems: string[];
@@ -108,11 +129,6 @@ export interface SheetSnapshot {
 
 export const markKey = (eventId: string, entryId: string, figure: number, seat: number) => `${eventId}|${entryId}|${figure}|${seat}`;
 
-export class StoreError extends Error {
-  status: number;
-  constructor(message: string, status = 400) { super(message); this.status = status; }
-}
-
 const now = () => new Date().toISOString();
 
 export class Store {
@@ -129,9 +145,10 @@ export class Store {
     this.auditFile = join(dataDir, "audit.jsonl");
     this.state = existsSync(this.file)
       ? JSON.parse(readFileSync(this.file, "utf8"))
-      : { competition: { name: "New competition", venue: "" }, judgePins: {}, recorderPin: "1234", events: [], marks: {}, audit: [], sessions: {}, seq: 0, rev: 0 };
+      : blankState();
     delete (this.state as any).judgePin; // shared PIN from the first prototype
     this.state.judgePins ??= {};
+    this.state.cards ??= {};
     if (this.ensureJudgePins()) this.save();
   }
 
@@ -140,6 +157,24 @@ export class Store {
     const tmp = this.file + ".tmp";
     writeFileSync(tmp, JSON.stringify(this.state));
     renameSync(tmp, this.file);
+  }
+
+  /**
+   * Move this competition to an archive folder and start an empty one. The recorder PIN and
+   * recorder logins stay; judges get new PINs. Returns the archive folder. The caller saves.
+   */
+  startNew(competition: State["competition"]) {
+    const slug = this.state.competition.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40);
+    const folder = join(this.dataDir, "archive", `${now().replace(/[:.]/g, "-")}${slug ? `-${slug}` : ""}`);
+    mkdirSync(folder, { recursive: true });
+    writeFileSync(join(folder, "state.json"), JSON.stringify(this.state));
+    if (existsSync(this.auditFile)) renameSync(this.auditFile, join(folder, "audit.jsonl"));
+    const { recorderPin, sessions, rev } = this.state;
+    this.state = {
+      ...blankState(), competition, recorderPin, rev,
+      sessions: Object.fromEntries(Object.entries(sessions).filter(([, x]) => x.role === "recorder")),
+    };
+    return folder;
   }
 
   log(rec: Omit<AuditRec, "seq" | "at">) {
@@ -155,8 +190,27 @@ export class Store {
     return ev;
   }
 
-  entry(ev: FiguresEvent, id: string) {
-    const en = ev.entries.find((e) => e.id === id);
+  routineEvent(id: string) {
+    const ev = this.event(id);
+    if (!isRoutine(ev)) throw new StoreError(`${ev.title} is not a routine event`);
+    return ev;
+  }
+
+  figuresEvent(id: string) {
+    const ev = this.event(id);
+    if (isRoutine(ev)) throw new StoreError(`${ev.title} is not a figures event`);
+    return ev;
+  }
+
+  /** Add or replace a routine event, after checking its setup. */
+  putRoutineEvent(ev: RoutineEvent) {
+    checkRoutineEvent(ev);
+    const i = this.state.events.findIndex((e) => e.id === ev.id);
+    if (i >= 0) this.state.events[i] = ev; else this.state.events.push(ev);
+  }
+
+  entry<E extends ScoringEvent>(ev: E, id: string): E["entries"][number] {
+    const en = (ev.entries as Entry[]).find((e) => e.id === id) as E["entries"][number] | undefined;
     if (!en) throw new StoreError(`no entry ${id} in ${ev.title}`, 404);
     return en;
   }
@@ -190,15 +244,17 @@ export class Store {
     } else if (body.role === "judge") {
       const ev = this.event(body.eventId);
       const seat = Number(body.seat);
-      if (!(seat >= 1 && seat <= this.rules(ev).judges)) throw new StoreError("choose a judge seat");
-      const name = ev.judges[seat - 1];
+      const panel = isRoutine(ev) ? (body.panel as Panel) : undefined;
+      const names = isRoutine(ev) ? (Object.hasOwn(PANELS, String(panel)) ? ev.panels[panel!] : []) : ev.judges;
+      if (!(Number.isInteger(seat) && seat >= 1 && seat <= names.length)) throw new StoreError("choose a judge seat");
+      const name = names[seat - 1];
       if (!name) throw new StoreError("no judge is assigned to that seat yet");
       const pin = s.judgePins[judgeKey(name)];
       if (!pin || String(body.pin ?? "").trim() !== pin) throw new StoreError(`wrong PIN for ${name}`, 401);
-      session = { token: randomUUID(), role: "judge", name, eventId: ev.id, seat, device, createdAt: now(), lastSeen: now() };
+      session = { token: randomUUID(), role: "judge", name, eventId: ev.id, ...(panel ? { panel } : {}), seat, device, createdAt: now(), lastSeen: now() };
     } else throw new StoreError("unknown role");
     s.sessions[session.token] = session;
-    this.log({ who: session.name, action: "login", eventId: session.eventId, detail: session.role === "judge" ? `Judge J${session.seat} logged in (${device})` : `Recorder logged in (${device})` });
+    this.log({ who: session.name, action: "login", eventId: session.eventId, detail: session.role === "judge" ? `${session.panel ? `${PANELS[session.panel]} ${session.seat}` : `Judge J${session.seat}`} logged in (${device})` : `Recorder logged in (${device})` });
     this.save();
     return session;
   }
@@ -207,7 +263,7 @@ export class Store {
   ensureJudgePins() {
     let added = false;
     const used = new Set(Object.values(this.state.judgePins));
-    for (const name of this.state.events.flatMap((ev) => ev.judges)) {
+    for (const name of this.state.events.flatMap(judgeNames)) {
       const k = judgeKey(name);
       if (!name || this.state.judgePins[k]) continue;
       this.state.judgePins[k] = newPin(used);
@@ -240,6 +296,7 @@ export class Store {
 
   lineup(sess: Session) {
     const ev = this.event(sess.eventId!);
+    if (isRoutine(ev)) return this.routineLineup(sess, ev);
     // One panel judges every figure, so the tablet gets all of them. Keyed "figure|entryId".
     const myMarks: Record<string, { value: string; submissionId: string; source: string }> = {};
     ev.figures.forEach((_, f) => {
@@ -249,6 +306,7 @@ export class Store {
       }
     });
     return {
+      kind: "figures" as const,
       competition: this.state.competition,
       event: { id: ev.id, title: ev.title },
       figures: ev.figures,
@@ -258,13 +316,84 @@ export class Store {
     };
   }
 
+  /** What one seat needs for a routine event. A card is only listed once the server has all of it. */
+  private routineLineup(sess: Session, ev: RoutineEvent) {
+    const panel = sess.panel!, seat = sess.seat!;
+    const cards: Record<string, { values: (string | null)[]; submissionId?: string; note?: string }> = {};
+    for (const en of ev.entries) {
+      const recs = Array.from({ length: cardSize(panel, en) }, (_, i) => this.state.marks[routineSlotKey(ev.id, en.id, `${panel}${i}`, seat)]);
+      const card = this.state.cards[cardKey(ev.id, en.id, panel, seat)];
+      if (!card && (!recs.length || recs.some((x) => !x))) continue;
+      cards[en.id] = { values: recs.map((x) => x?.value ?? null), submissionId: card?.submissionId, note: card?.note };
+    }
+    const rules = routineRules(ev);
+    return {
+      kind: "routine" as const,
+      competition: this.state.competition,
+      event: { id: ev.id, title: ev.title },
+      panel, panelName: PANELS[panel], seat: sess.seat!, judge: sess.name,
+      marks: rules.marks, syncDeductions: rules.sync.deductions,
+      entries: [...ev.entries].sort(byDraw).map((e) => ({ id: e.id, name: e.name, club: e.club, draw: e.draw, scratched: e.scratched, elements: e.elements })),
+      cards,
+    };
+  }
+
+  /**
+   * Store whole routine cards sent from a tablet. A resend of a stored card is
+   * acknowledged again; a second, different card for the same seat is refused.
+   * Marks the recorder already entered for this judge are kept, and any
+   * difference is logged.
+   */
+  submitCards(sess: Session, subs: { submissionId: string; entryId: string; values: string[]; enteredAt?: string }[]) {
+    const ev = this.routineEvent(sess.eventId!);
+    const panel = sess.panel!, seat = sess.seat!;
+    const results: { submissionId: string; status: "accepted" | "conflict" | "rejected"; message?: string }[] = [];
+    let changed = false;
+    for (const sub of subs) {
+      try {
+        if (!sub.submissionId) throw new StoreError("missing submission id");
+        const en = this.entry(ev, sub.entryId);
+        const key = cardKey(ev.id, en.id, panel, seat);
+        const existing = this.state.cards[key];
+        if (existing) {
+          results.push(existing.submissionId === sub.submissionId
+            ? { submissionId: sub.submissionId, status: "accepted" }
+            : { submissionId: sub.submissionId, status: "conflict", message: `The server already has this card. Ask the chief recorder to correct it.` });
+          continue;
+        }
+        if (en.scratched) throw new StoreError(`${en.name} is scratched`);
+        if (!Array.isArray(sub.values) || sub.values.length !== cardSize(panel, en) || !sub.values.length) throw new StoreError("the card is not complete");
+        const values = sub.values.map((v) => checkValue(ev, panel, v, "tablet"));
+        const by = `${panel === "D" ? "" : "J"}${seat} ${sess.name}`;
+        const stamp = { submissionId: sub.submissionId, by, enteredAt: sub.enteredAt ?? now(), receivedAt: now() };
+        const kept: string[] = [];
+        values.forEach((value, i) => {
+          const k = routineSlotKey(ev.id, en.id, `${panel}${i}`, seat);
+          const old = this.state.marks[k];
+          if (!old) this.state.marks[k] = { value, source: "tablet", ...stamp };
+          else if (old.value !== value) kept.push(`${slotLabel(panel, i, en)}: ${showValue(old.value)} kept, tablet sent ${showValue(value)}`);
+        });
+        const note = kept.length ? `The chief recorder had already entered marks for you. ${kept.join("; ")}.` : undefined;
+        this.state.cards[key] = { ...stamp, note };
+        if (note) this.log({ who: by, action: "late-card", eventId: ev.id, entryId: en.id, detail: `${en.name}, ${seatLabel(panel, seat)}: card arrived after the recorder had entered marks. ${kept.join("; ")}` });
+        changed = true;
+        results.push({ submissionId: sub.submissionId, status: "accepted" });
+      } catch (e) {
+        if (!(e instanceof StoreError)) throw e;
+        results.push({ submissionId: sub.submissionId, status: "rejected", message: e.message });
+      }
+    }
+    if (changed) this.save();
+    return results;
+  }
+
   /**
    * Store marks sent from a tablet. Safe to call again with the same submissions
    * (a tablet that lost the reply just resends): duplicates are acknowledged, not doubled.
    * A judge cannot overwrite a mark the server already holds; that needs the recorder.
    */
   submitMarks(sess: Session, subs: { submissionId: string; entryId: string; figure: number; value: string; enteredAt?: string }[]) {
-    const ev = this.event(sess.eventId!);
+    const ev = this.figuresEvent(sess.eventId!);
     const results = [];
     let changed = false;
     for (const sub of subs) {
@@ -298,7 +427,7 @@ export class Store {
 
   correctMark(sess: Session, b: { eventId: string; entryId: string; figure: number; seat: number; value: string | null; reason: string }) {
     const reason = requireReason(b.reason);
-    const ev = this.event(b.eventId), en = this.entry(ev, b.entryId);
+    const ev = this.figuresEvent(b.eventId), en = this.entry(ev, b.entryId);
     const figure = Number(b.figure), seat = Number(b.seat);
     if (!(figure >= 0 && figure < ev.figures.length) || !(seat >= 1 && seat <= this.rules(ev).judges)) throw new StoreError("bad figure or seat");
     const key = markKey(ev.id, en.id, figure, seat);
@@ -312,6 +441,36 @@ export class Store {
     this.save();
   }
 
+  /**
+   * Correct or enter values on one seat's routine card, with one reason. All or
+   * nothing: one bad value leaves the card as it was. null removes a value.
+   */
+  correctCard(sess: Session, b: { eventId: string; entryId: string; seat: number; changes: { slot: string; value: string | null }[]; reason: string }) {
+    const reason = requireReason(b.reason);
+    const ev = this.routineEvent(b.eventId), en = this.entry(ev, b.entryId);
+    if (!Array.isArray(b.changes)) throw new StoreError("changes must be a list");
+    const todo: { key: string; panel: Panel; index: number; seat: number; old: string | null; value: string | null }[] = [];
+    for (const c of b.changes) {
+      const { panel, index } = parseSlot(c.slot, en);
+      const seat = Number(b.seat);
+      if (!(Number.isInteger(seat) && seat >= 1 && seat <= ev.panels[panel].length)) throw new StoreError("no such seat");
+      const key = routineSlotKey(ev.id, en.id, `${panel}${index}`, seat);
+      const old = this.state.marks[key]?.value ?? null;
+      const value = c.value === null || c.value === "" ? null : checkValue(ev, panel, c.value, "recorder");
+      if (old !== value) todo.push({ key, panel, index, seat, old, value });
+    }
+    if (!todo.length) throw new StoreError("nothing changed");
+    for (const t of todo) {
+      if (t.value === null) delete this.state.marks[t.key];
+      else this.state.marks[t.key] = { value: t.value, submissionId: randomUUID(), source: "recorder", by: sess.name, enteredAt: now(), receivedAt: now() };
+    }
+    const { panel, seat } = todo[0];
+    const from = (t: (typeof todo)[number]) => showValue(t.old ?? (isVacant(ev, t.panel, t.seat) ? (t.panel === "D" ? "absent" : "AVG") : null));
+    this.log({ who: sess.name, action: todo.some((t) => t.old) ? "correct-mark" : "enter-mark", eventId: ev.id, entryId: en.id, reason,
+      detail: `${en.name}, ${seatLabel(panel, seat)}: ${todo.map((t) => `${slotLabel(t.panel, t.index, en)} ${from(t)} -> ${showValue(t.value)}`).join("; ")}` });
+    this.save();
+  }
+
   addPenalty(sess: Session, b: { eventId: string; entryId: string; figure: number | null; points: string; reason: string }) {
     const reason = requireReason(b.reason);
     const ev = this.event(b.eventId), en = this.entry(ev, b.entryId);
@@ -319,9 +478,12 @@ export class Store {
     try { pts = Q.parse(String(b.points)); } catch { throw new StoreError("penalty must be a number of points"); }
     if (pts.cmp(Q.int(0)) <= 0) throw new StoreError("penalty must be more than 0");
     const figure = b.figure === null || b.figure === undefined || (b.figure as any) === "" ? null : Number(b.figure);
+    const rows = isRoutine(ev) ? (en as RoutineEntry).elements.length : ev.figures.length;
+    const row = isRoutine(ev) ? "element" : "figure";
+    if (figure !== null && !(Number.isInteger(figure) && figure >= 0 && figure < rows)) throw new StoreError(`no such ${row}`);
     const p: PenaltyRec = { id: randomUUID(), figure, points: pts.toFixed(1), reason, by: sess.name, at: now() };
     en.penalties.push(p);
-    this.log({ who: sess.name, action: "add-penalty", eventId: ev.id, entryId: en.id, reason, detail: `${en.name}: penalty -${p.points}${figure !== null ? ` on figure ${figure + 1}` : ""}` });
+    this.log({ who: sess.name, action: "add-penalty", eventId: ev.id, entryId: en.id, reason, detail: `${en.name}: penalty -${p.points}${figure !== null ? ` on ${row} ${figure + 1}` : ""}` });
     this.save();
   }
 
@@ -360,7 +522,8 @@ export class Store {
     const { versions, changedSincePublish, missingMarks, problems, ...event } = view;
     ev.versions.push({
       version, publishedAt: rec.at, publishedBy: sess.name, note: b.note || undefined, auditSeq: rec.seq,
-      sheet: { competition: this.state.competition, event, rules: this.rules(ev).description, changes },
+      // A copy: later changes to the event must not reach a published version.
+      sheet: structuredClone({ competition: this.state.competition, event, rules: isRoutine(ev) ? routineRules(ev).description : this.rules(ev).description, changes }),
     });
     this.save();
     return version;
@@ -368,7 +531,14 @@ export class Store {
 
   // ---------- views ----------
 
-  view(ev: FiguresEvent): EventView {
+  view(ev: ScoringEvent): EventView {
+    if (isRoutine(ev)) {
+      const { entries, missingMarks, problems } = viewRoutineEntries(ev, this.state.marks);
+      return {
+        kind: "routine", id: ev.id, title: ev.title, ruleSet: ev.ruleSet, novice: ev.novice, figures: [], judges: [], panels: ev.panels,
+        entries, missingMarks, problems: ev.entries.length ? problems : ["no routines entered"], ...versionInfo(ev, entries),
+      };
+    }
     const rules = this.rules(ev);
     const seats = Array.from({ length: rules.judges }, (_, i) => i + 1);
     const marksOf = (en: Entry) => ev.figures.map((_, f) => seats.map((s) => this.state.marks[markKey(ev.id, en.id, f, s)]?.value ?? null));
@@ -393,6 +563,7 @@ export class Store {
         penalties: en.penalties, penaltyTotal: sumPts(en.penalties), total: null, missing,
       });
     }
+    if (!ev.entries.length) problems.push("no swimmers entered");
     if (missingMarks) problems.push(`${missingMarks} judge mark${missingMarks === 1 ? "" : "s"} missing`);
     const results = scoreEvent(complete, ev.figures, rules);
     const entries: EntryView[] = results.map((r) => {
@@ -406,26 +577,27 @@ export class Store {
     // Ranked and unranked first, then entries still being scored, then scratched.
     const scratched = entries.filter((e) => e.status === "scratched");
     const ordered = [...entries.filter((e) => e.status !== "scratched"), ...incomplete.sort((a, b) => (a.draw ?? 99) - (b.draw ?? 99)), ...scratched];
-    const last = ev.versions.at(-1);
-    const changedSincePublish = !!last && JSON.stringify(stripForCompare(last.sheet.event.entries)) !== JSON.stringify(stripForCompare(ordered));
     return {
-      id: ev.id, title: ev.title, ruleSet: ev.ruleSet, novice: ev.novice, figures: ev.figures, judges: ev.judges,
-      entries: ordered, missingMarks, problems,
-      versions: ev.versions.map(({ sheet, auditSeq, ...v }) => v), changedSincePublish,
+      kind: "figures", id: ev.id, title: ev.title, ruleSet: ev.ruleSet, novice: ev.novice, figures: ev.figures, judges: ev.judges,
+      entries: ordered, missingMarks, problems, ...versionInfo(ev, ordered),
     };
   }
 
   recorderState() {
     const s = this.state;
-    const cutoff = Date.now() - 60_000;
     return {
       rev: s.rev,
       competition: s.competition,
-      judges: [...new Set(s.events.flatMap((ev) => ev.judges).filter(Boolean))].sort().map((name) => ({ name, pin: s.judgePins[judgeKey(name)] ?? null })),
+      judges: [...new Set(s.events.flatMap(judgeNames))].sort().map((name) => ({ name, pin: s.judgePins[judgeKey(name)] ?? null })),
       events: s.events.map((ev) => this.view(ev)),
-      tablets: Object.values(s.sessions).filter((x) => x.role === "judge").map(({ token, ...x }) => ({ ...x, online: Date.parse(x.lastSeen) > cutoff })),
+      tablets: this.tablets(),
       audit: s.audit.filter((a) => a.action !== "login").slice(-300).reverse(),
     };
+  }
+
+  tablets() {
+    const cutoff = Date.now() - 60_000;
+    return Object.values(this.state.sessions).filter((x) => x.role === "judge").map(({ token, ...x }) => ({ ...x, online: Date.parse(x.lastSeen) > cutoff }));
   }
 
   publicIndex() {
@@ -443,20 +615,38 @@ export class Store {
   }
 }
 
+const blankState = (): State => ({
+  competition: { name: "New competition", venue: "" }, judgePins: {}, recorderPin: "1234", events: [], marks: {}, cards: {}, audit: [], sessions: {}, seq: 0, rev: 0,
+});
+
 export const judgeKey = (name: string) => name.trim().replace(/\s+/g, " ").toUpperCase();
 
 function newPin(used: Set<string>) {
   for (;;) { const p = String(randomInt(0, 10000)).padStart(4, "0"); if (!used.has(p)) return p; }
 }
 
-function requireReason(r: unknown) {
+export function requireReason(r: unknown) {
   const s = String(r ?? "").trim();
   if (s.length < 3) throw new StoreError("give a reason (it goes in the audit trail)");
   return s;
 }
 
 const sumPts = (ps: PenaltyRec[]) => ps.reduce((a, p) => a.add(Q.parse(p.points)), Q.int(0)).toFixed(1);
+const cardKey = (eventId: string, entryId: string, panel: Panel, seat: number) => `${eventId}|${entryId}|${panel}|${seat}`;
+/** Everyone who needs a PIN for this event. */
+export const judgeNames = (ev: ScoringEvent) => (isRoutine(ev) ? Object.values(ev.panels).flat() : ev.judges).filter(Boolean);
+
+function versionInfo(ev: ScoringEvent, entries: EntryView[]) {
+  const last = ev.versions.at(-1);
+  const heading = (e: { title: string; figures?: unknown; judges?: unknown; panels?: unknown }) => [e.title, e.figures ?? [], e.judges ?? [], e.panels ?? null];
+  const printed = (e: Parameters<typeof heading>[0], es: EntryView[]) => JSON.stringify([heading(e), stripForCompare(es)]);
+  return {
+    versions: ev.versions.map(({ sheet, auditSeq, ...v }) => v),
+    changedSincePublish: !!last && printed(last.sheet.event, last.sheet.event.entries) !== printed(ev, entries),
+  };
+}
+
 const byDraw = (a: Entry, b: Entry) => (a.draw ?? 999) - (b.draw ?? 999) || a.name.localeCompare(b.name);
-const stripForCompare = (es: EntryView[]) => es.map((e) => [e.id, e.status, e.rank, e.total, e.figures.map((f) => f.marks), e.penaltyTotal]);
+const stripForCompare = (es: EntryView[]) => es.map((e) => [e.id, e.name, e.club, e.draw, e.status, e.rank, e.total, e.figures.map((f) => f.marks), e.routine ? [e.routine.elements, e.routine.artistic, e.routine.sync] : null, e.penaltyTotal]);
 
 export { ScoringError };

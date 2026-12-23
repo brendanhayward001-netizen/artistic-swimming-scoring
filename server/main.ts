@@ -9,7 +9,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { Store } from "./store.ts";
 import { createApp, createSetupApp } from "./app.ts";
-import { seedNag2026 } from "./seed.ts";
+import { seedNag2026, seedNag2026Routines } from "./seed.ts";
 import { certPaths, makeCerts } from "./cert.ts";
 
 const args = process.argv.slice(2);
@@ -40,6 +40,7 @@ if (args.includes("--seed-nag2026")) {
     process.exit(1);
   }
   seedNag2026(store, { withMarks: args.includes("--with-marks") });
+  seedNag2026Routines(store, { withMarks: args.includes("--with-marks") });
 }
 
 const cp = certPaths(certDir);

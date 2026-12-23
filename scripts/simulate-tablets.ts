@@ -17,6 +17,8 @@ export async function simulate(base: string, opts: { drop?: number; recorderPin?
   const drop = opts.drop ?? 0.3;
   const data = JSON.parse(readFileSync(NAG_FIGURES, "utf8"));
   const setup = await (await fetch(`${base}/api/setup`)).json();
+  // A competition typed in on the setup screen has its own ids: match events by title.
+  data.events = data.events.flatMap((ev: any) => setup.events.filter((e: any) => e.title === ev.title).map((e: any) => ({ ...ev, id: e.id })));
   const report: SimReport = { tablets: 0, marks: 0, requests: 0, dropped: 0, mismatches: [], versions: {} };
 
   const post = async (path: string, body: unknown, token?: string) => {

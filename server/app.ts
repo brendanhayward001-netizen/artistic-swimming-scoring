@@ -1,4 +1,4 @@
-// HTTP server for the figures prototype. No dependencies: node:http only, so the
+// HTTP server for the scoring screens. No dependencies: node:http only, so the
 // laptop needs nothing but Node and works with no internet at all.
 
 import { createServer, type IncomingMessage, type ServerResponse, type RequestListener } from "node:http";
@@ -6,14 +6,16 @@ import { createServer as createHttpsServer } from "node:https";
 import { readFile } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
-import { Store, StoreError } from "./store.ts";
+import { Store, StoreError, isRoutine } from "./store.ts";
+import { deleteEvent, newCompetition, renameJudge, saveCoachCard, saveCompetition, saveEntries, saveEvent, savePanel, setupState } from "./setup.ts";
+import { PANELS, type Panel } from "./routine-event.ts";
 
 const WEB = fileURLToPath(new URL("../web/", import.meta.url));
 const TYPES: Record<string, string> = {
   ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
   ".json": "application/json", ".svg": "image/svg+xml", ".webmanifest": "application/manifest+json",
 };
-const PAGES: Record<string, string> = { "/": "index.html", "/tablet-setup": "tablet-setup.html", "/judge": "judge.html", "/recorder": "recorder.html", "/results": "results.html", "/live": "live.html" };
+const PAGES: Record<string, string> = { "/": "index.html", "/tablet-setup": "tablet-setup.html", "/judge": "judge.html", "/recorder": "recorder.html", "/setup": "setup.html", "/results": "results.html", "/live": "live.html" };
 
 export interface AppOptions {
   /** Serve https with this certificate and key (PEM). */
@@ -71,11 +73,13 @@ async function api(store: Store, req: IncomingMessage, res: ServerResponse, url:
     case "GET /api/setup": // what the login screens need: events, figures, seats
       return send(res, 200, {
         competition: store.state.competition,
-        events: store.state.events.map((ev) => ({ id: ev.id, title: ev.title, figures: ev.figures, judges: ev.judges, seats: store.rules(ev).judges })),
+        events: store.state.events.map((ev) => (isRoutine(ev)
+          ? { kind: "routine", id: ev.id, title: ev.title, panels: (Object.keys(PANELS) as Panel[]).map((id) => ({ id, name: PANELS[id], judges: ev.panels[id] })) }
+          : { kind: "figures", id: ev.id, title: ev.title, figures: ev.figures, judges: ev.judges, seats: store.rules(ev).judges })),
       });
     case "POST /api/login": {
       const s = store.login(body, device);
-      return send(res, 200, { token: s.token, role: s.role, name: s.name, eventId: s.eventId, figure: s.figure, seat: s.seat });
+      return send(res, 200, { token: s.token, role: s.role, name: s.name, eventId: s.eventId, panel: s.panel, seat: s.seat });
     }
     case "GET /api/judge/lineup": return send(res, 200, store.lineup(store.auth(token, "judge")));
     case "POST /api/judge/marks": {
@@ -83,18 +87,33 @@ async function api(store: Store, req: IncomingMessage, res: ServerResponse, url:
       if (!Array.isArray(body.submissions)) throw new StoreError("submissions must be a list");
       return send(res, 200, { results: store.submitMarks(sess, body.submissions) });
     }
+    case "POST /api/judge/cards": {
+      const sess = store.auth(token, "judge");
+      if (!Array.isArray(body.submissions)) throw new StoreError("submissions must be a list");
+      return send(res, 200, { results: store.submitCards(sess, body.submissions) });
+    }
     case "GET /api/recorder/state": {
       store.auth(token, "recorder");
       const since = Number(url.searchParams.get("since"));
-      if (since && since === store.state.rev) return send(res, 200, { rev: store.state.rev, unchanged: true, tablets: store.recorderState().tablets });
+      if (since && since === store.state.rev) return send(res, 200, { rev: store.state.rev, unchanged: true, tablets: store.tablets() });
       return send(res, 200, store.recorderState());
     }
     case "POST /api/recorder/correct": store.correctMark(store.auth(token, "recorder"), body); return send(res, 200, { ok: true });
+    case "POST /api/recorder/correct-card": store.correctCard(store.auth(token, "recorder"), body); return send(res, 200, { ok: true });
     case "POST /api/recorder/penalty": store.addPenalty(store.auth(token, "recorder"), body); return send(res, 200, { ok: true });
     case "POST /api/recorder/penalty/remove": store.removePenalty(store.auth(token, "recorder"), body); return send(res, 200, { ok: true });
     case "POST /api/recorder/entry-status": store.setEntryStatus(store.auth(token, "recorder"), body); return send(res, 200, { ok: true });
     case "POST /api/recorder/reset-pin": store.resetJudgePin(store.auth(token, "recorder"), body); return send(res, 200, { ok: true });
     case "POST /api/recorder/publish": return send(res, 200, { version: store.publish(store.auth(token, "recorder"), body) });
+    case "GET /api/recorder/setup": store.auth(token, "recorder"); return send(res, 200, setupState(store));
+    case "POST /api/recorder/setup/competition": saveCompetition(store, store.auth(token, "recorder"), body); return send(res, 200, { ok: true });
+    case "POST /api/recorder/setup/new-competition": return send(res, 200, { folder: newCompetition(store, store.auth(token, "recorder"), body) });
+    case "POST /api/recorder/setup/event": return send(res, 200, saveEvent(store, store.auth(token, "recorder"), body));
+    case "POST /api/recorder/setup/event/delete": deleteEvent(store, store.auth(token, "recorder"), body); return send(res, 200, { ok: true });
+    case "POST /api/recorder/setup/panel": savePanel(store, store.auth(token, "recorder"), body); return send(res, 200, { ok: true });
+    case "POST /api/recorder/setup/rename-judge": renameJudge(store, store.auth(token, "recorder"), body); return send(res, 200, { ok: true });
+    case "POST /api/recorder/setup/entries": return send(res, 200, { messages: saveEntries(store, store.auth(token, "recorder"), body) });
+    case "POST /api/recorder/setup/coach-card": saveCoachCard(store, store.auth(token, "recorder"), body); return send(res, 200, { ok: true });
     case "GET /api/public/index": return send(res, 200, store.publicIndex());
     case "GET /api/public/sheet": {
       const v = url.searchParams.get("v");
