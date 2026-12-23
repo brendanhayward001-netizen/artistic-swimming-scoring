@@ -7,6 +7,7 @@ import { readFile } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 import { Store, StoreError, isRoutine } from "./store.ts";
+import { deleteEvent, newCompetition, renameJudge, saveCoachCard, saveCompetition, saveEntries, saveEvent, savePanel, setupState } from "./setup.ts";
 import { PANELS, type Panel } from "./routine-event.ts";
 
 const WEB = fileURLToPath(new URL("../web/", import.meta.url));
@@ -14,7 +15,7 @@ const TYPES: Record<string, string> = {
   ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
   ".json": "application/json", ".svg": "image/svg+xml", ".webmanifest": "application/manifest+json",
 };
-const PAGES: Record<string, string> = { "/": "index.html", "/tablet-setup": "tablet-setup.html", "/judge": "judge.html", "/recorder": "recorder.html", "/results": "results.html", "/live": "live.html" };
+const PAGES: Record<string, string> = { "/": "index.html", "/tablet-setup": "tablet-setup.html", "/judge": "judge.html", "/recorder": "recorder.html", "/setup": "setup.html", "/results": "results.html", "/live": "live.html" };
 
 export interface AppOptions {
   /** Serve https with this certificate and key (PEM). */
@@ -104,6 +105,15 @@ async function api(store: Store, req: IncomingMessage, res: ServerResponse, url:
     case "POST /api/recorder/entry-status": store.setEntryStatus(store.auth(token, "recorder"), body); return send(res, 200, { ok: true });
     case "POST /api/recorder/reset-pin": store.resetJudgePin(store.auth(token, "recorder"), body); return send(res, 200, { ok: true });
     case "POST /api/recorder/publish": return send(res, 200, { version: store.publish(store.auth(token, "recorder"), body) });
+    case "GET /api/recorder/setup": store.auth(token, "recorder"); return send(res, 200, setupState(store));
+    case "POST /api/recorder/setup/competition": saveCompetition(store, store.auth(token, "recorder"), body); return send(res, 200, { ok: true });
+    case "POST /api/recorder/setup/new-competition": return send(res, 200, { folder: newCompetition(store, store.auth(token, "recorder"), body) });
+    case "POST /api/recorder/setup/event": return send(res, 200, saveEvent(store, store.auth(token, "recorder"), body));
+    case "POST /api/recorder/setup/event/delete": deleteEvent(store, store.auth(token, "recorder"), body); return send(res, 200, { ok: true });
+    case "POST /api/recorder/setup/panel": savePanel(store, store.auth(token, "recorder"), body); return send(res, 200, { ok: true });
+    case "POST /api/recorder/setup/rename-judge": renameJudge(store, store.auth(token, "recorder"), body); return send(res, 200, { ok: true });
+    case "POST /api/recorder/setup/entries": return send(res, 200, { messages: saveEntries(store, store.auth(token, "recorder"), body) });
+    case "POST /api/recorder/setup/coach-card": saveCoachCard(store, store.auth(token, "recorder"), body); return send(res, 200, { ok: true });
     case "GET /api/public/index": return send(res, 200, store.publicIndex());
     case "GET /api/public/sheet": {
       const v = url.searchParams.get("v");

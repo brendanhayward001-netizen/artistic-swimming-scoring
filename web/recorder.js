@@ -2,33 +2,15 @@
 // penalties, scratches, publish versioned results.
 import { $, esc, api, fmtTime, fmtClock } from "/common.js";
 import { PANEL_NAMES } from "/routine-common.js";
+import { openDialog, session, showLogin } from "/recorder-common.js";
 import { bindRoutine, routineMain } from "/recorder-routine.js";
 
-let token = sessionStorage.getItem("rec.token");
-let me = sessionStorage.getItem("rec.name");
+let token = session.token;
 let data = null, rev = 0, active = sessionStorage.getItem("rec.event");
 let showPins = false;
 const app = $("#app");
-
-function showLogin(msg = "") {
-  app.innerHTML = `
-  <form class="login card" id="f">
-    <h1>Chief recorder</h1>
-    <label>Your name (goes on the audit trail)</label><input id="name" value="${esc(me ?? "")}" autocomplete="name">
-    <label>Recorder PIN</label><input id="pin" type="password" autocomplete="off">
-    <button class="primary">Log in</button>
-    <div class="error">${esc(msg)}</div>
-  </form>`;
-  $("#f").onsubmit = async (e) => {
-    e.preventDefault();
-    try {
-      const r = await api("/api/login", { method: "POST", body: { role: "recorder", name: $("#name").value, pin: $("#pin").value } });
-      token = r.token; me = r.name;
-      sessionStorage.setItem("rec.token", token); sessionStorage.setItem("rec.name", me);
-      poll(true);
-    } catch (err) { showLogin(err.message); }
-  };
-}
+const dialog = (html, onSave) => openDialog(html, onSave, () => poll(true));
+const login = (msg) => { token = null; session.clear(); showLogin(app, () => { token = session.token; poll(true); }, msg); };
 
 async function poll(force = false) {
   if (!token) return;
@@ -40,7 +22,7 @@ async function poll(force = false) {
     render();
     setConn(true);
   } catch (e) {
-    if (e.status === 401) { token = null; sessionStorage.removeItem("rec.token"); return showLogin("Please log in again."); }
+    if (e.status === 401) return login("Please log in again.");
     setConn(false);
   }
 }
@@ -53,8 +35,9 @@ function render() {
   const changed = data.events.filter((e) => e.id !== active && e.changedSincePublish);
   app.innerHTML = `
   <div class="topbar">
-    <h1>${esc(data.competition.name)}</h1><span class="muted">Chief recorder: ${esc(me)}</span>
+    <h1>${esc(data.competition.name)}</h1><span class="muted">Chief recorder: ${esc(session.name)}</span>
     <div class="spacer"></div><span id="conn"></span>
+    <a href="/setup">Setup</a>
     <a href="/live" target="_blank">Live results</a>
     <button id="logout">Log out</button>
   </div>
@@ -63,13 +46,13 @@ function render() {
     <div class="spacer"></div>
     ${changed.length ? `<span class="small">Changed, not republished:</span>${changed.map((e) => `<button data-ev="${esc(e.id)}" class="small">${esc(e.title)}</button>`).join("")}` : ""}
   </div>` : ""}
-  ${ev ? eventView(ev) : `<div class="card" style="margin:14px">No events loaded.</div>`}`;
+  ${ev ? eventView(ev) : `<div class="card" style="margin:14px">No events yet. <a href="/setup">Set up the competition</a> to add events, swimmers and judges.</div>`}`;
   setConn(true);
   renderTablets();
   const choose = (id) => { active = id; sessionStorage.setItem("rec.event", active); render(); };
   app.querySelectorAll("[data-ev]").forEach((b) => b.onclick = () => choose(b.dataset.ev));
   if ($("#pick")) $("#pick").onclick = () => eventList(choose);
-  $("#logout").onclick = () => { token = null; sessionStorage.removeItem("rec.token"); showLogin(); };
+  $("#logout").onclick = () => login();
   if (!ev) return;
   if (ev.kind === "routine") bindRoutine(app, ev, { dialog, token: () => token, render });
   else app.querySelectorAll("td.m").forEach((td) => td.onclick = () => markDialog(ev, td.dataset.entry, Number(td.dataset.f), Number(td.dataset.s)));
@@ -186,21 +169,6 @@ function renderTablets() {
 
 // ---------- dialogs ----------
 
-function dialog(html, onSave) {
-  const d = document.createElement("dialog");
-  d.innerHTML = `<form method="dialog">${html}<div class="error" id="derr"></div><div class="row"><button value="cancel" formnovalidate>Cancel</button><button class="primary" value="ok">Save</button></div></form>`;
-  document.body.append(d);
-  d.querySelector("form").onsubmit = async (e) => {
-    if (e.submitter?.value !== "ok") return;
-    e.preventDefault();
-    try { await onSave(d); d.close(); await poll(true); } catch (err) { d.querySelector("#derr").textContent = err.message; }
-  };
-  d.onclose = () => d.remove();
-  d.showModal();
-  d.querySelector("input,textarea,select")?.focus();
-  return d;
-}
-
 const entryOf = (ev, id) => ev.entries.find((e) => e.id === id);
 
 function markDialog(ev, entryId, f, s) {
@@ -256,4 +224,4 @@ function publishDialog(ev) {
   d.querySelector("button.primary").textContent = "Publish";
 }
 
-if (token) poll(true); else showLogin();
+if (token) poll(true); else login();

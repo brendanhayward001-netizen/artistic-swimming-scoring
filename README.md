@@ -10,6 +10,8 @@ done; Masters and championship ranking follow. TypeScript, no dependencies, runs
 
 ## Prototype (judge tablets + chief recorder)
 
+For your own competition, run `npm start` and open `/setup` (see Competition setup below).
+
 Run on the laptop: `npm run demo` (NAG 2026 events, no marks yet) or
 `node server/main.ts --data data --seed-nag2026 --with-marks` (all printed marks
 pre-filled). Plain `npm start` reopens whatever is in `./data`. No internet and no
@@ -61,8 +63,34 @@ with no judge does that by itself. A base mark other than the usual value can on
 set here. If a tablet's card arrives after the recorder entered marks for that judge,
 the recorder's marks stay and any difference goes in the audit trail.
 
-Events, coach cards and panels still come from the test data; there is no setup screen yet.
 The rules for routines are in `server/routine-event.ts`.
+
+### Competition setup (`/setup`)
+
+Uses the chief recorder login. Each card on the screen saves on its own.
+
+1. **Edit name**: the competition's name and venue, as printed on the sheets.
+2. **Add event**: figures (each with its DD, and 5, 6 or 7 judges) or a technical or free
+   routine. Choosing the type of routine fills in the factors used at NAG 2026
+   (`src/presets.ts`); check them against the rules, or type others.
+3. **Judges**: a name per seat. New judges get a PIN, shown on the recorder screen. An empty
+   Elements or Artistic Impression seat uses the average of the other judges.
+4. **Entries**: name, club and draw, typed or pasted from Excel. Draw lots numbers them at random.
+5. **Coach cards** (routines): elements in order with the declared DD, typed or pasted.
+
+Decimal commas are accepted. The top of each event lists what is still missing.
+
+Once an event has marks or a published version, every change needs a reason and is listed on
+the next version of the sheet. Changes that would drop marks or match them to the wrong
+element are refused: a swimmer with marks can only be scratched, and elements can only be
+added or removed at the end. Replacing a judge logs out the old judge's tablet; "Fix name"
+corrects a spelling everywhere and keeps the PIN.
+
+**New competition** moves the current one to `data/archive/<time>-<name>/` and starts empty.
+To reopen an archived one, stop the server and start it with `--data` pointing at that folder.
+
+Entering a swimmer in a Novice figures event sets them to not rank in other figures events
+(see Eligibility). The recorder can reverse that. The rules are in `server/setup.ts`.
 
 ### https on the pool network (do once)
 

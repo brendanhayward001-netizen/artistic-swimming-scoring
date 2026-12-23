@@ -116,13 +116,19 @@ export function checkValue(ev: RoutineEvent, panel: Panel, raw: unknown, by: "ta
   return q.toFixed(2);
 }
 
-/** Problems with an event's setup, checked when it is loaded. */
+/** Problems with an event's setup, checked when a finished event is loaded. */
 export function checkRoutineEvent(ev: RoutineEvent) {
+  checkRoutineShape(ev);
+  if (ev.panels.S.some((n) => !n)) throw new StoreError(`${ev.title}: synchronisation needs ${ev.panels.S.length} named judges`);
+  if (!ev.panels.D.some(Boolean)) throw new StoreError(`${ev.title}: no difficulty controller`);
+}
+
+/** What must hold even while an event is still being set up, or it can't be scored. */
+export function checkRoutineShape(ev: RoutineEvent) {
   const rules = routineRules(ev);
   const fail = (m: string): never => { throw new StoreError(`${ev.title}: ${m}`); };
   for (const p of ["E", "A"] as const) if (ev.panels[p].length !== rules.judges) fail(`the ${PANELS[p]} panel needs ${rules.judges} seats`);
-  if (ev.panels.S.length && (ev.panels.S.length !== rules.sync.judges || ev.panels.S.some((n) => !n))) fail(`synchronisation needs ${rules.sync.judges} named judges`);
-  if (!ev.panels.D.some(Boolean)) fail("no difficulty controller");
+  if (ev.panels.S.length && ev.panels.S.length !== rules.sync.judges) fail(`synchronisation needs ${rules.sync.judges} judges`);
   for (const en of ev.entries) for (const el of en.elements) {
     if (ev.elementFactors[elementType(el.code)] === undefined) fail(`no factor for ${el.code}`);
   }

@@ -33,6 +33,11 @@ async function showLogin(msg = "") {
     $("#retry").onclick = () => showLogin();
     return;
   }
+  if (!setup.events.length) {
+    app.innerHTML = `<div class="login card"><h1>Judge login</h1><p>No events have been set up yet. The chief recorder adds them on the laptop.</p><button class="primary" id="retry">Try again</button></div>`;
+    $("#retry").onclick = () => showLogin();
+    return;
+  }
   const pending = outbox.length;
   app.innerHTML = `
   <form class="login card" id="f">
@@ -51,11 +56,12 @@ async function showLogin(msg = "") {
       $("#seat").innerHTML = ev.panels.filter((p) => p.judges.some(Boolean)).map((p) => `<optgroup label="${esc(p.name)}">${p.judges.map((n, i) => (n ? `<option value="${p.id}${i + 1}">${esc(p.name)} ${p.id === "D" ? "controller " : "J"}${i + 1}: ${esc(n)}</option>` : "")).join("")}</optgroup>`).join("");
       return;
     }
-    $("#seat").innerHTML = Array.from({ length: ev.seats }, (_, i) => `<option value="${i + 1}">J${i + 1} ${esc(ev.judges[i] ?? "")}</option>`).join("");
+    $("#seat").innerHTML = ev.judges.map((n, i) => (n ? `<option value="${i + 1}">J${i + 1} ${esc(n)}</option>` : "")).join("");
   };
   $("#ev").onchange = fill; fill();
   $("#f").onsubmit = async (e) => {
     e.preventDefault();
+    if (!$("#seat").value) { $("#err").textContent = "No judges have been assigned to this event yet. Ask the chief recorder."; return; }
     const [, panel, seat] = /^([EASD]?)(\d+)$/.exec($("#seat").value);
     try {
       const r = await api("/api/login", { method: "POST", body: { role: "judge", eventId: $("#ev").value, ...(panel ? { panel } : {}), seat: Number(seat), pin: $("#pin").value } });

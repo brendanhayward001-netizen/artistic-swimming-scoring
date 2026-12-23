@@ -182,3 +182,50 @@ table.detail td.base { color: var(--bad); font-weight: 700; }
 .sheet .routine-block td, .sheet .routine-block th { padding: 2px 4px; }
 .sheet .routine-block tr.sum td { font-weight: 700; border-bottom: 1.5px solid #8b97a3; }
 .sheet .panels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; font-size: 12px; margin-top: 10px; }
+
+/* ---------- competition setup ---------- */
+#status:empty { display: none; }
+.setup { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 14px; padding: 14px; align-items: start; max-width: 1400px; margin: 0 auto; }
+.setup h2 { font-size: 17px; margin: 0 0 6px; }
+.setup h3 { font-size: 15px; margin: 16px 0 4px; }
+.setup button.small, .setup select.small, table.typing + button { padding: 5px 10px; font-size: 14px; }
+.setup .buttons { display: flex; gap: 8px; margin-top: 10px; }
+.setup button.ev { display: flex; justify-content: space-between; align-items: center; gap: 8px; width: 100%; margin: 4px 0; padding: 8px 10px; text-align: left; font-size: 14px; }
+.setup button.ev .pill { flex: none; }
+.setup button.ev.active { border-color: var(--brand); background: #e8f1fb; }
+.setup button.wide { width: 100%; margin-top: 10px; }
+.judgerow { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 4px 0; font-size: 14px; }
+.cardhead { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.cardhead h2, .cardhead h3 { margin: 0; }
+.setup .cardhead h3 { margin: 14px 0 4px; }
+.cardhead select { max-width: 240px; }
+.fields { display: flex; flex-wrap: wrap; gap: 0 12px; }
+.fields > div { flex: 1 1 150px; }
+.fields > .grow { flex: 5 1 320px; }
+.fields input, .fields select, #preset { width: 100%; }
+label.check { display: flex; align-items: center; gap: 8px; color: var(--ink); font-size: 15px; }
+label.check input { width: 18px; height: 18px; }
+.choice { display: flex; gap: 8px; margin: 10px 0 4px; }
+.choice button.on { background: #e8f1fb; border-color: var(--brand); font-weight: 600; }
+.panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 4px 18px; }
+.panels > div { max-width: 420px; }
+.seat { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
+.seat span { width: 22px; flex: none; }
+.seat input { flex: 1; min-width: 0; }
+table.typing, table.coach { width: 100%; border-collapse: collapse; }
+table.typing { margin-bottom: 8px; }
+table.typing th { text-align: left; font-size: 13px; font-weight: 600; color: var(--muted); padding: 4px; }
+table.typing td { padding: 2px 3px; }
+table.typing input { width: 100%; padding: 7px 9px; }
+table.typing .no, table.coach .no { width: 26px; color: var(--muted); font-size: 13px; text-align: right; padding-right: 6px; }
+table.typing .tools { width: 1%; white-space: nowrap; }
+table.typing .tools button { padding: 4px 10px; margin-left: 4px; }
+table.coach td { padding: 8px 6px; border-top: 1px solid var(--line); vertical-align: middle; }
+table.coach .right { text-align: right; white-space: nowrap; }
+.savebar { display: flex; align-items: center; gap: 12px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+.savebar .why { flex: 1; min-width: 160px; }
+.savebar .msg { flex: 2; font-size: 14px; margin: 0; }
+.good { color: var(--ok); }
+.ddsum { margin-top: 10px; font-weight: 600; }
+dialog.wide { width: min(560px, 94vw); }
+@media (max-width: 900px) { .setup { grid-template-columns: 1fr; } }

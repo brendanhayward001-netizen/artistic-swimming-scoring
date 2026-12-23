@@ -24,7 +24,7 @@ export async function simulateRoutines(base: string, opts: { drop?: number; reco
   const { token: rec } = await call("/api/login", undefined, { role: "recorder", name: "Simulator", pin: opts.recorderPin ?? "1234" });
   const { judges } = await call("/api/recorder/state", rec);
   const { events } = await call("/api/setup");
-  const loaded = nagRoutines().filter((e) => events.some((s: any) => s.id === e.id));
+  const loaded = nagRoutines().flatMap((e) => events.filter((s: any) => s.title === e.title).map((s: any) => ({ ...e, id: s.id })));
 
   const tablet = async (ev: any, panel: Panel, seat: number, name: string) => {
     report.tablets++;
@@ -65,9 +65,10 @@ export async function simulateRoutines(base: string, opts: { drop?: number; reco
 
   for (const ev of loaded) {
     // The one base mark at NAG that was not the usual value is a recorder entry.
-    for (const [i, x] of ev.entries.entries()) {
+    const { entries } = (await call("/api/recorder/state", rec)).events.find((e: any) => e.id === ev.id);
+    for (const x of ev.entries) {
       const changes = (x.elements ?? []).flatMap((el: any, k: number) => (el.baseMarkDd ? [{ slot: `D${k}`, value: `base:${el.baseMarkDd}` }] : []));
-      if (changes.length) await call("/api/recorder/correct-card", rec, { eventId: ev.id, entryId: `${ev.id}-${i + 1}`, seat: 1, changes, reason: "As on the ISS printout" });
+      if (changes.length) await call("/api/recorder/correct-card", rec, { eventId: ev.id, entryId: entries.find((e: any) => e.name === x.name).id, seat: 1, changes, reason: "As on the ISS printout" });
     }
     const { version } = await call("/api/recorder/publish", rec, { eventId: ev.id });
     const sheet = await call(`/api/public/sheet?event=${ev.id}&v=${version}`);

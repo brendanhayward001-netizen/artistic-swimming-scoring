@@ -145,7 +145,7 @@ export class Store {
     this.auditFile = join(dataDir, "audit.jsonl");
     this.state = existsSync(this.file)
       ? JSON.parse(readFileSync(this.file, "utf8"))
-      : { competition: { name: "New competition", venue: "" }, judgePins: {}, recorderPin: "1234", events: [], marks: {}, cards: {}, audit: [], sessions: {}, seq: 0, rev: 0 };
+      : blankState();
     delete (this.state as any).judgePin; // shared PIN from the first prototype
     this.state.judgePins ??= {};
     this.state.cards ??= {};
@@ -157,6 +157,24 @@ export class Store {
     const tmp = this.file + ".tmp";
     writeFileSync(tmp, JSON.stringify(this.state));
     renameSync(tmp, this.file);
+  }
+
+  /**
+   * Move this competition to an archive folder and start an empty one. The recorder PIN and
+   * recorder logins stay; judges get new PINs. Returns the archive folder. The caller saves.
+   */
+  startNew(competition: State["competition"]) {
+    const slug = this.state.competition.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40);
+    const folder = join(this.dataDir, "archive", `${now().replace(/[:.]/g, "-")}${slug ? `-${slug}` : ""}`);
+    mkdirSync(folder, { recursive: true });
+    writeFileSync(join(folder, "state.json"), JSON.stringify(this.state));
+    if (existsSync(this.auditFile)) renameSync(this.auditFile, join(folder, "audit.jsonl"));
+    const { recorderPin, sessions, rev } = this.state;
+    this.state = {
+      ...blankState(), competition, recorderPin, rev,
+      sessions: Object.fromEntries(Object.entries(sessions).filter(([, x]) => x.role === "recorder")),
+    };
+    return folder;
   }
 
   log(rec: Omit<AuditRec, "seq" | "at">) {
@@ -504,7 +522,8 @@ export class Store {
     const { versions, changedSincePublish, missingMarks, problems, ...event } = view;
     ev.versions.push({
       version, publishedAt: rec.at, publishedBy: sess.name, note: b.note || undefined, auditSeq: rec.seq,
-      sheet: { competition: this.state.competition, event, rules: isRoutine(ev) ? routineRules(ev).description : this.rules(ev).description, changes },
+      // A copy: later changes to the event must not reach a published version.
+      sheet: structuredClone({ competition: this.state.competition, event, rules: isRoutine(ev) ? routineRules(ev).description : this.rules(ev).description, changes }),
     });
     this.save();
     return version;
@@ -517,7 +536,7 @@ export class Store {
       const { entries, missingMarks, problems } = viewRoutineEntries(ev, this.state.marks);
       return {
         kind: "routine", id: ev.id, title: ev.title, ruleSet: ev.ruleSet, novice: ev.novice, figures: [], judges: [], panels: ev.panels,
-        entries, missingMarks, problems, ...versionInfo(ev, entries),
+        entries, missingMarks, problems: ev.entries.length ? problems : ["no routines entered"], ...versionInfo(ev, entries),
       };
     }
     const rules = this.rules(ev);
@@ -544,6 +563,7 @@ export class Store {
         penalties: en.penalties, penaltyTotal: sumPts(en.penalties), total: null, missing,
       });
     }
+    if (!ev.entries.length) problems.push("no swimmers entered");
     if (missingMarks) problems.push(`${missingMarks} judge mark${missingMarks === 1 ? "" : "s"} missing`);
     const results = scoreEvent(complete, ev.figures, rules);
     const entries: EntryView[] = results.map((r) => {
@@ -595,13 +615,17 @@ export class Store {
   }
 }
 
+const blankState = (): State => ({
+  competition: { name: "New competition", venue: "" }, judgePins: {}, recorderPin: "1234", events: [], marks: {}, cards: {}, audit: [], sessions: {}, seq: 0, rev: 0,
+});
+
 export const judgeKey = (name: string) => name.trim().replace(/\s+/g, " ").toUpperCase();
 
 function newPin(used: Set<string>) {
   for (;;) { const p = String(randomInt(0, 10000)).padStart(4, "0"); if (!used.has(p)) return p; }
 }
 
-function requireReason(r: unknown) {
+export function requireReason(r: unknown) {
   const s = String(r ?? "").trim();
   if (s.length < 3) throw new StoreError("give a reason (it goes in the audit trail)");
   return s;
@@ -610,17 +634,19 @@ function requireReason(r: unknown) {
 const sumPts = (ps: PenaltyRec[]) => ps.reduce((a, p) => a.add(Q.parse(p.points)), Q.int(0)).toFixed(1);
 const cardKey = (eventId: string, entryId: string, panel: Panel, seat: number) => `${eventId}|${entryId}|${panel}|${seat}`;
 /** Everyone who needs a PIN for this event. */
-const judgeNames = (ev: ScoringEvent) => (isRoutine(ev) ? Object.values(ev.panels).flat() : ev.judges).filter(Boolean);
+export const judgeNames = (ev: ScoringEvent) => (isRoutine(ev) ? Object.values(ev.panels).flat() : ev.judges).filter(Boolean);
 
 function versionInfo(ev: ScoringEvent, entries: EntryView[]) {
   const last = ev.versions.at(-1);
+  const heading = (e: { title: string; figures?: unknown; judges?: unknown; panels?: unknown }) => [e.title, e.figures ?? [], e.judges ?? [], e.panels ?? null];
+  const printed = (e: Parameters<typeof heading>[0], es: EntryView[]) => JSON.stringify([heading(e), stripForCompare(es)]);
   return {
     versions: ev.versions.map(({ sheet, auditSeq, ...v }) => v),
-    changedSincePublish: !!last && JSON.stringify(stripForCompare(last.sheet.event.entries)) !== JSON.stringify(stripForCompare(entries)),
+    changedSincePublish: !!last && printed(last.sheet.event, last.sheet.event.entries) !== printed(ev, entries),
   };
 }
 
 const byDraw = (a: Entry, b: Entry) => (a.draw ?? 999) - (b.draw ?? 999) || a.name.localeCompare(b.name);
-const stripForCompare = (es: EntryView[]) => es.map((e) => [e.id, e.status, e.rank, e.total, e.figures.map((f) => f.marks), e.routine ? [e.routine.elements, e.routine.artistic, e.routine.sync] : null, e.penaltyTotal]);
+const stripForCompare = (es: EntryView[]) => es.map((e) => [e.id, e.name, e.club, e.draw, e.status, e.rank, e.total, e.figures.map((f) => f.marks), e.routine ? [e.routine.elements, e.routine.artistic, e.routine.sync] : null, e.penaltyTotal]);
 
 export { ScoringError };
