@@ -230,7 +230,7 @@ function routineView(ev: RoutineEvent, en: RoutineEntry, rows: Rows, rules: Rout
       // The marks alone show the cancelled high and low; the score needs the difficulty decision too.
       const s = rowReady(rows.E[i]) ? scoreElement(engineElement(el, rows.E[i], decision ?? "confirmed"), ev, rules) : null;
       const row = rowView(rows.E[i], ev.elementFactors[elementType(el.code)]!, s);
-      const awarded = decision === null ? null : decision === "confirmed" ? el.dd : baseMarkFor(elementType(el.code), ev, rules);
+      const awarded = decision === null ? null : decision === "confirmed" ? el.dd : baseMarkFor(elementType(el.code), ev, rules).toFixed(1);
       return { ...row, score: decision === null ? null : row.score, code: el.code, dd: el.dd, votes: rows.D[i], decision, awardedDd: awarded };
     }),
     artistic: ARTISTIC_COMPONENTS.map((c, i) => ({

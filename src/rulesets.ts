@@ -60,6 +60,7 @@ export const RULE_SETS: Record<string, FiguresRuleSet> = {
 };
 
 export type ElementType = "TRE" | "HYBRID" | "ACRO" | "ChoHY";
+export type AcrobaticKind = "pair" | "team";
 export type ArtisticComponent = "choreography" | "performance" | "transitions";
 export type SyncError = "small" | "obvious" | "major";
 export type TieBreak = "elements" | "choreography" | "difficulty";
@@ -75,7 +76,10 @@ export interface RoutineRuleSet extends PanelRules {
   /** A missing judge's mark is the average of the other judges, rounded to the mark step. */
   fillMissingMark: boolean;
   /** DD given when the technical controllers do not confirm the declared element. */
-  baseMarks: Record<ElementType, string>;
+  baseMarks: Record<Exclude<ElementType, "ACRO">, string> & {
+    /** Pair acrobatics (duets) have a lower base mark than team ones (Courtney Musson, 2026-12-23). */
+    ACRO: Record<AcrobaticKind, string>;
+  };
   /** An element gets the base mark when at least this many difficulty controllers say so. */
   baseMarkVotes: number;
   /** Artistic component score = trimmed average x this x the component factor. */
@@ -103,7 +107,7 @@ export const ROUTINE_RULE_SETS: Record<string, RoutineRuleSet> = {
     marks: { min: "0", max: "10", step: "0.25" },
     trim: { highest: 1, lowest: 1 },
     fillMissingMark: true,
-    baseMarks: { TRE: "0", HYBRID: "0.5", ACRO: "0.5", ChoHY: "0" },
+    baseMarks: { TRE: "0", HYBRID: "0.5", ACRO: { pair: "0.1", team: "0.5" }, ChoHY: "0" },
     baseMarkVotes: 2, // of 3 (Courtney Musson, 2026-12-23)
     artisticScale: "3",
     sync: { judges: 2, deductions: { small: "0.1", obvious: "0.5", major: "3.0" }, cappedAtElements: true },

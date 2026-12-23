@@ -45,8 +45,8 @@ test("incomplete or invalid cards are refused whole", async () => {
     assert.equal((await send(t, XERA, values)).status, "rejected", values.join());
   }
   const d = await login(SOLO, "D", 1);
-  assert.equal((await send(d, XERA, ["base:0.1", ...Array(5).fill("confirmed")])).status, "rejected", "only the recorder sets a special base mark");
-  assert.equal((await entry(SOLO, XERA)).missing, 5 * 6 + 5 * 3 + 6);
+  assert.equal((await send(d, XERA, ["absent", ...Array(5).fill("confirmed")])).status, "rejected", "only the recorder marks a controller absent");
+  assert.equal((await entry(SOLO, XERA)).missing, 5 * 6 + 5 * 3 + 3 * 6);
   assert.equal((await recorder("publish", { eventId: SOLO })).status, 409);
 });
 
@@ -85,25 +85,46 @@ test("every NAG 2026 routine panel over a flaky network: published sheets match 
   assert.deepEqual(r.mismatches, []);
 });
 
-test("the difficulty controllers share one card; a card is final once sent", async () => {
-  const other = await login(SOLO, "D", 3);
-  const lineup = (await call("GET", "/api/judge/lineup", undefined, other)).body;
-  assert.equal(lineup.cards[XERA].by, "Emma MANNERS-WOOD");
-  assert.equal((await send(other, XERA, Array(6).fill("confirmed"))).status, "conflict");
+test("each controller has their own card, final once sent", async () => {
+  // In the replay controller 1 was outvoted on element 1, which printed as a base mark.
+  const el = (await entry(SOLO, XERA)).routine.elements[0];
+  assert.deepEqual(el.votes, ["confirmed", "base", "base"]);
+  assert.equal(el.decision, "base");
+  const third = await login(SOLO, "D", 3);
+  const lineup = (await call("GET", "/api/judge/lineup", undefined, third)).body;
+  assert.equal(lineup.cards[XERA].values[0], "base");
+  assert.equal((await send(third, XERA, Array(6).fill("confirmed"))).status, "conflict");
   const e1 = await login(SOLO, "E", 1);
   assert.equal((await send(e1, XERA, Array(6).fill("9.00"))).status, "conflict");
 });
 
-test("a difficulty correction is logged, changes the total, and shows on version 2", async () => {
-  assert.equal((await recorder("correct-card", { eventId: SOLO, entryId: XERA, seat: 1, changes: [{ slot: "D0", value: "confirmed" }], reason: "Review: element confirmed" })).status, 200);
+test("one controller out of three is not enough for a base mark", async () => {
+  assert.equal((await recorder("correct-card", { eventId: SOLO, entryId: XERA, seat: 2, changes: [{ slot: "D0", value: "confirmed" }], reason: "Keyed the wrong element" })).status, 200);
   assert.equal((await state(SOLO)).changedSincePublish, true);
+  const e = await entry(SOLO, XERA);
+  assert.deepEqual([e.routine.elements[0].votes, e.routine.elements[0].decision], [["confirmed", "confirmed", "base"], "confirmed"]);
   // TRE1a: middle three of 6.75 7.75 5.75 5.75 6.00, x 2.7 = 16.65.
-  assert.equal((await entry(SOLO, XERA)).total, "190.7033");
+  assert.equal(e.total, "190.7033");
   await recorder("publish", { eventId: SOLO });
   const sheet = (await call("GET", `/api/public/sheet?event=${SOLO}`)).body;
   assert.equal(sheet.version, 2);
-  assert.match(sheet.changes[0].detail, /Difficulty: element 1 \(TRE1a\) base mark -> confirmed/);
+  assert.match(sheet.changes[0].detail, /Difficulty 2: element 1 \(TRE1a\) base mark -> confirmed/);
   assert.equal((await call("GET", `/api/public/sheet?event=${SOLO}&v=1`)).body.event.entries[0].total, "174.0533");
+});
+
+test("a missing controller: the other two must agree; with one left the event can't be published", async () => {
+  const vote = (seat: number, value: string | null) => recorder("correct-card", { eventId: SOLO, entryId: XERA, seat, changes: [{ slot: "D0", value }], reason: "Controller missing" });
+  const first = async () => (await entry(SOLO, XERA)).routine.elements[0].decision;
+  await vote(1, null);
+  assert.equal(await first(), null, "no decision until every controller is in");
+  await vote(1, "absent");
+  assert.equal(await first(), "confirmed", "one base mark, one confirmed");
+  await vote(2, "base");
+  assert.equal(await first(), "base");
+  await vote(2, "absent");
+  assert.match((await state(SOLO)).problems.join(), /at least 2 difficulty controllers/);
+  assert.equal((await recorder("publish", { eventId: SOLO })).status, 409);
+  await vote(1, "confirmed"); await vote(2, "confirmed");
 });
 
 test("a judge who drops out is replaced by the average of the others", async () => {
