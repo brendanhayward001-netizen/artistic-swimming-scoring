@@ -116,7 +116,8 @@ function scoreMarks(raw: (string | null)[], factor: Q, multiplier: Q, rules: Rou
   return { marks, filled, cancelled, factor, score: mean.mul(multiplier).mul(factor) };
 }
 
-function baseMark(type: ElementType, event: RoutineEventConfig, rules: RoutineRuleSet): Q {
+/** DD an unconfirmed element of this type gets in this event. */
+export function baseMarkFor(type: ElementType, event: RoutineEventConfig, rules: RoutineRuleSet): Q {
   if (type !== "ACRO") return Q.parse(rules.baseMarks[type]);
   if (!event.acrobatics) throw new ScoringError("this event does not say whether its acrobatics are pair or team");
   return Q.parse(rules.baseMarks.ACRO[event.acrobatics]);
@@ -127,7 +128,7 @@ function scoreElement(el: RoutineElement, event: RoutineEventConfig, rules: Rout
   const factor = event.elementFactors[type];
   if (factor === undefined) throw new ScoringError(`this event has no factor for ${type} elements`);
   const declaredDd = Q.parse(el.dd);
-  const awardedDd = el.baseMark ? baseMark(type, event, rules) : declaredDd;
+  const awardedDd = el.baseMark ? baseMarkFor(type, event, rules) : declaredDd;
   return { code: el.code, type, declaredDd, awardedDd, ...scoreMarks(el.marks, Q.parse(factor), awardedDd, rules) };
 }
 
