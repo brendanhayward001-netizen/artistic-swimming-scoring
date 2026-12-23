@@ -1,7 +1,7 @@
 # Artistic swimming scoring engine
 
-Scoring core for the ISS replacement. Figures first; routines, Masters and
-championship ranking follow. TypeScript, no dependencies, runs on Node 22.18+
+Scoring core for the ISS replacement. Figures and routines (technical and free) are
+done; Masters and championship ranking follow. TypeScript, no dependencies, runs on Node 22.18+
 (native type stripping), and the same code can run in the browser on the tablets.
 
     npm test                  # unit tests, NAG 2026 regression, server end-to-end
@@ -80,6 +80,35 @@ Penalties are listed against a figure on the sheet but subtracted from the total
 All arithmetic is exact (BigInt rationals in `src/rational.ts`); rounding only
 happens where the rule set says.
 
+## Routines formula (confirmed against ISS)
+
+`src/routines.ts`, technical and free routines. Every value printed for them in the
+NAG 2026 booklet matches (`npm run verify:nag2026`).
+
+1. Element = middle 3 of 5 marks averaged x DD x element factor. If the technical
+   controllers do not confirm the element, the base mark replaces the DD
+   (`baseMark: true`): 0 for a TRE, 0.5 for a hybrid or acrobatic.
+2. Artistic Impression component = middle 3 of 5 averaged x 3 x component factor.
+3. Synchronisation = average of the 2 judges' error counts x 0.1 / 0.5 / 3.0. The
+   deduction stops at the elements score, so it can cancel the elements but never
+   eats into Artistic Impression.
+4. Total = elements - synchronisation + Artistic Impression - penalties. Penalties are
+   listed against an element but come off the total, outside the cap.
+5. Nothing is rounded before the elements total and the routine total (4 decimals,
+   half-up). Adding up rounded element scores, truncating, or half-even all give
+   wrong values somewhere in the booklet.
+
+A missing judge (`null` mark, "Judge AVERAGE" on the ISS sheets) gets the average of the
+other judges to the nearest quarter point, before the high and low are cancelled.
+
+Equal totals (WA Part Seven, 7.3): higher elements score, then Choreography and
+Musicality, then difficulty, then a shared rank. No NAG 2026 routine tied, so ISS
+does not confirm this. The engine reads "elements score" as after synchronisation
+deductions and "difficulty" as the awarded DD.
+
+Factors differ per event, so they belong to the event (`elementFactors`,
+`artisticFactors`), not the rule set.
+
 ## Rule sets
 
 `src/rulesets.ts` holds the rule sets as data: panel size, trim, mark range and
@@ -90,6 +119,14 @@ New competitions or provincial variations should be a new rule set, not new code
 
 `testdata/nag2026/figures.json`: all four NAG 2026 figures events (sheets 01-06),
 transcribed by hand from the photos, with the printed figure scores and totals.
+
+`testdata/nag2026/routines.json`: every technical and free routine (no Masters) in the
+official booklet, plus the senior tech solo sheet as printed before its correction
+(photo 15). That correction happened because one judge's quarter points had been
+rounded to one decimal (6.25 as 6.3); the engine refuses such marks. Two sheets hold
+marks that are not quarter points, so they set `markStep` to be re-scored as printed.
+In the Youth mixed duet, one acrobatic has a base mark of 0.1 instead of 0.5
+(`baseMarkDd`); whether that was right is an open question.
 
 ## Entry status
 

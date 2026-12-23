@@ -1,4 +1,5 @@
 import { Q, sum } from "./rational.ts";
+import { ScoringError, trimmedMean } from "./panel.ts";
 import type { FiguresRuleSet } from "./rulesets.ts";
 
 export interface FigureDef { name: string; dd: string }
@@ -49,27 +50,10 @@ export interface FiguresEntryResult {
   status: "ranked" | "unranked" | "scratched";
 }
 
-export class ScoringError extends Error {}
-
 /** Trimmed mean of one figure's marks. Returns the score and which judges were cancelled. */
 export function scoreFigure(marks: Q[], rules: FiguresRuleSet): { score: Q; cancelled: number[] } {
-  if (marks.length !== rules.judges) {
-    throw new ScoringError(`expected ${rules.judges} marks, got ${marks.length}`);
-  }
-  const min = Q.parse(rules.marks.min), max = Q.parse(rules.marks.max), step = Q.parse(rules.marks.step);
-  for (const m of marks) {
-    if (m.cmp(min) < 0 || m.cmp(max) > 0) throw new ScoringError(`mark ${m.toFixed(1)} outside ${rules.marks.min}-${rules.marks.max}`);
-    if (m.div(step).d !== 1n) throw new ScoringError(`mark ${m.toFixed(2)} is not a multiple of ${rules.marks.step}`);
-  }
-  // Sort judge indexes by mark; ties keep judge order, which only affects which
-  // judge is flagged as cancelled, never the score.
-  const order = marks.map((m, i) => i).sort((a, b) => marks[a].cmp(marks[b]) || a - b);
-  const cancelled = [
-    ...order.slice(0, rules.trim.lowest),
-    ...order.slice(order.length - rules.trim.highest),
-  ].sort((a, b) => a - b);
-  const kept = order.slice(rules.trim.lowest, order.length - rules.trim.highest).map((i) => marks[i]);
-  let score = sum(kept).div(Q.int(kept.length));
+  const { mean, cancelled } = trimmedMean(marks, rules);
+  let score = mean;
   if (rules.figureScorePlaces !== null) score = score.round(rules.figureScorePlaces, rules.rounding);
   return { score, cancelled };
 }

@@ -9,7 +9,7 @@
     "start": "node server/main.ts",
     "demo": "node server/main.ts --data data-demo --seed-nag2026 --force",
     "simulate": "node scripts/simulate-tablets.ts",
-    "verify:nag2026": "node scripts/verify-nag2026-figures.ts"
+    "verify:nag2026": "node scripts/verify-nag2026-figures.ts && node scripts/verify-nag2026-routines.ts"
   },
   "engines": { "node": ">=22.18" }
 }
