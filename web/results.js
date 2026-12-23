@@ -1,6 +1,7 @@
 // Printable results sheet for one published version. Every sheet carries its
 // version number and publish time, and lists the corrections since the last version.
 import { $, esc, api, fmtTime } from "/common.js";
+import { routineScoringNote, routineSheet } from "/results-routine.js";
 
 const q = new URLSearchParams(location.search);
 const app = $("#app");
@@ -11,12 +12,21 @@ const app = $("#app");
   catch (e) { app.innerHTML = `<div class="sheet"><p class="error">${esc(e.message)}</p><a href="/live">All results</a></div>`; return; }
   const ev = s.event;
   document.title = `${ev.title} v${s.version}`;
+  const routine = ev.kind === "routine";
   const nSeats = ev.entries.find((e) => e.figures.length)?.figures[0].marks.length ?? ev.judges.length;
   const ranked = ev.entries.filter((e) => e.status !== "scratched");
   const scratched = ev.entries.filter((e) => e.status === "scratched");
   const stamp = `Version ${s.version} · published ${fmtTime(s.publishedAt)}`;
 
-  const rows = ranked.map((e) => e.figures.map((f, fi) => `
+  if (routine) {
+    // Routine sheets are long: portrait, with the event, version and page number on every page.
+    const style = document.createElement("style");
+    const text = JSON.stringify(`${ev.title} · ${stamp} · page `).replace(/</g, "\\3c ");
+    style.textContent = `@page { size: A4 portrait; margin: 10mm 10mm 14mm; @bottom-center { content: ${text} counter(page) " of " counter(pages); font: 9px system-ui, sans-serif; color: #5d6b7a; } } @media print { .pagefoot { display: none !important; } }`;
+    document.head.append(style);
+  }
+
+  const rows = routine ? "" : ranked.map((e) => e.figures.map((f, fi) => `
     <tr class="${fi === 0 ? "first" : ""}">
       ${fi === 0 ? `<td rowspan="${e.figures.length}" class="tot">${e.status === "ranked" ? e.rank : "NR"}</td>
         <td rowspan="${e.figures.length}">${e.draw ?? ""}</td>
@@ -38,17 +48,17 @@ const app = $("#app");
     </header>
     ${s.version !== s.latestVersion ? `<div class="banner">Out of date: version ${s.latestVersion} has been published since.</div>` : ""}
     ${s.note ? `<p><strong>Note:</strong> ${esc(s.note)}</p>` : ""}
-    <table>
+    ${routine ? routineSheet(ev) : `<table>
       <thead><tr><th>Rank</th><th>Draw</th><th class="l">Swimmer / Club</th><th class="l">Figure</th><th>DD</th>
         ${Array.from({ length: nSeats }, (_, i) => `<th>J${i + 1}</th>`).join("")}<th>Score</th><th>Pen</th><th>Total</th></tr></thead>
       <tbody>${rows}</tbody>
-    </table>
+    </table>`}
     ${scratched.length ? `<p><strong>Scratched:</strong> ${scratched.map((e) => `${esc(e.name)} (${esc(e.club)})`).join("; ")}</p>` : ""}
     ${s.changes.length ? `<div class="changes"><strong>Changes since version ${s.version - 1}</strong>
       ${s.changes.map((c) => `<div>${fmtTime(c.at)} · ${esc(c.who)}: ${esc(c.detail)}${c.reason ? ` · <em>Why: ${esc(c.reason)}</em>` : ""}</div>`).join("")}</div>` : ""}
     <footer>
-      <div><strong>Judges</strong><br>${ev.judges.map((j, i) => `J${i + 1} ${esc(j)}`).join("<br>")}</div>
-      <div><strong>Scoring</strong><br>${esc(s.rules)}. Marks in brackets are cancelled. Total = sum(score × DD) / sum(DD) × 10 − penalties, to 4 decimals.${ranked.some((e) => e.status === "unranked") ? " NR = scored but not ranked." : ""}</div>
+      ${routine ? "" : `<div><strong>Judges</strong><br>${ev.judges.map((j, i) => `J${i + 1} ${esc(j)}`).join("<br>")}</div>`}
+      <div><strong>Scoring</strong><br>${routine ? esc(routineScoringNote(s.rules)) : `${esc(s.rules)}. Marks in brackets are cancelled. Total = sum(score × DD) / sum(DD) × 10 − penalties, to 4 decimals.`}${ranked.some((e) => e.status === "unranked") ? " NR = scored but not ranked." : ""}</div>
     </footer>
     <div class="pagefoot"><span>${esc(ev.title)}</span><span>${stamp}</span></div>
   </div>`;

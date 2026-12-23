@@ -110,19 +110,24 @@ export function fillMissingMarks(marks: (string | null)[], rules: RoutineRuleSet
   return { marks: marks.map((m) => (m === null ? average : Q.parse(m))), filled };
 }
 
+/** Trimmed average x multiplier x factor for one row of marks. */
 function scoreMarks(raw: (string | null)[], factor: Q, multiplier: Q, rules: RoutineRuleSet): MarkedScore {
   const { marks, filled } = fillMissingMarks(raw, rules);
   const { mean, cancelled } = trimmedMean(marks, rules);
   return { marks, filled, cancelled, factor, score: mean.mul(multiplier).mul(factor) };
 }
 
-function scoreElement(el: RoutineElement, event: RoutineEventConfig, rules: RoutineRuleSet): ElementResult {
+export function scoreElement(el: RoutineElement, event: RoutineEventConfig, rules: RoutineRuleSet): ElementResult {
   const type = elementType(el.code);
   const factor = event.elementFactors[type];
   if (factor === undefined) throw new ScoringError(`this event has no factor for ${type} elements`);
   const declaredDd = Q.parse(el.dd);
   const awardedDd = el.baseMark ? Q.parse(el.baseMarkDd ?? rules.baseMarks[type]) : declaredDd;
   return { code: el.code, type, declaredDd, awardedDd, ...scoreMarks(el.marks, Q.parse(factor), awardedDd, rules) };
+}
+
+export function scoreArtisticComponent(c: ArtisticComponent, marks: (string | null)[], event: RoutineEventConfig, rules: RoutineRuleSet): MarkedScore {
+  return scoreMarks(marks, Q.parse(event.artisticFactors[c]), Q.parse(rules.artisticScale), rules);
 }
 
 function scoreSync(errors: Record<SyncError, number[]>, rules: RoutineRuleSet): Record<SyncError, Q> {
@@ -144,8 +149,7 @@ export function scoreRoutine(entry: RoutineEntryInput, event: RoutineEventConfig
   const elements = entry.elements.map((el) => scoreElement(el, event, rules));
   const elementsTotal = sum(elements.map((e) => e.score));
 
-  const scale = Q.parse(rules.artisticScale);
-  const component = (c: ArtisticComponent) => scoreMarks(ai[c], Q.parse(event.artisticFactors[c]), scale, rules);
+  const component = (c: ArtisticComponent) => scoreArtisticComponent(c, ai[c], event, rules);
   const artistic = {
     choreography: component("choreography"),
     performance: component("performance"),

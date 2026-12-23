@@ -6,9 +6,9 @@ done; Masters and championship ranking follow. TypeScript, no dependencies, runs
 
     npm test                  # unit tests, NAG 2026 regression, server end-to-end
     npm run verify:nag2026    # side-by-side report vs the printed ISS sheets
-    npm run demo              # figures prototype with the NAG 2026 events loaded
+    npm run demo              # scoring prototype with the NAG 2026 events loaded
 
-## Figures prototype (judge tablets + chief recorder)
+## Prototype (judge tablets + chief recorder)
 
 Run on the laptop: `npm run demo` (NAG 2026 events, no marks yet) or
 `node server/main.ts --data data --seed-nag2026 --with-marks` (all printed marks
@@ -39,6 +39,30 @@ Data lives in `data/state.json` (rewritten atomically on every change) and
 `npm run simulate http://<laptop>:8080` runs one simulated tablet per figure and seat
 (21 for the four NAG events) over a network that drops 30% of requests, publishes,
 and checks every published total against the ISS printouts.
+`node scripts/simulate-routines.ts http://<laptop>:8080` does the same for every
+technical and free routine event, on every printed value.
+
+### Routines
+
+Tablets log in to a panel seat, each person with their own PIN. A seat fills in one
+card per routine; the draft is saved on the tablet at every tap and can be changed
+until "Send", after which only the chief recorder can change it, with a reason.
+
+- **Elements**: one mark per element, in quarter points.
+- **Artistic Impression**: Choreography & Musicality, Performance, Transitions.
+- **Synchronisation** (duets and teams): tap for each small, obvious or major error.
+  One total per routine per judge, as ISS prints it.
+- **Difficulty**: confirm each element or give it the base mark. The three controllers
+  decide together and send one card between them, from any of their tablets.
+
+On the recorder screen, click a mark to correct it, or a judge's button to enter a whole
+card (for example from paper). `AVG` uses the average of the other judges, and a seat
+with no judge does that by itself. A base mark other than the usual value can only be
+set here. If a tablet's card arrives after the recorder entered marks for that judge,
+the recorder's marks stay and any difference goes in the audit trail.
+
+Events, coach cards and panels still come from the test data; there is no setup screen yet.
+The rules for routines are in `server/routine-event.ts`.
 
 ### https on the pool network (do once)
 
